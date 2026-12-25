@@ -2,12 +2,13 @@
 import { Image } from "astro:assets";
 import { clinic, tel } from "../../data/clinic";
 import bejarat from "../../assets/photos/bejarat.jpg";
+const { family = true } = Astro.props;
 ---
 <section class="door" aria-labelledby="ide">
   <Image src={bejarat} alt="A rendelő bejárata a Nyár utca 11. sárga falú házában, néhány lépcső vezet fel a fehér ajtóhoz, mellette a falon a réztábla" widths={[750, 1200, 1920]} sizes="(width < 64rem) 100vw, 58vw" />
   <div class="door-text">
     <h2 id="ide">Ezt az ajtót keresse</h2>
-    <p class="lead">Nyár utca 11., földszint 1. A bejárat mellett a család réztáblája. Újpest-Központtól gyalog néhány perc.</p>
+    <p class="lead">Nyár utca 11., földszint 1. {family && "A bejárat mellett a család réztáblája. "}Újpest-Központtól gyalog néhány perc.</p>
     <div class="door-act">
       <a href={clinic.map} class="btn" rel="noopener">Útvonal a Google Térképen</a>
       <a href={tel(clinic.phone)} class="btn btn-plain">{clinic.phone}</a>

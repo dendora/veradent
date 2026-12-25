@@ -1,0 +1,18 @@
+/* Rendelő: photographs and a quiet serif, plum from the dots on the scrubs. */
+[data-look="rendelo"] {
+  --radius: 0.25rem;
+  --color-apricot: #ecdcd5;
+  --color-apricot-soft: #f7f0ec;
+  --color-ink: #2f1c26;
+  --color-ink-soft: #6a5560;
+  --color-teal: #7a3a57;
+  --color-deep: #4a2235;
+  --color-deep-soft: #e2ccd5;
+  --color-blind: #f3efec;
+  --color-tint-on-deep: #ecdcd5;
+  --btn: #642f47;
+  --btn-hover: #471f31;
+  --font-display: "Source Serif 4 Variable", serif;
+  --weight-display: 400;
+}
+[data-look="rendelo"] .mouth { --ring-shadow: #7d5a55; }

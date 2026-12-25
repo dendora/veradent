@@ -1,14 +1,18 @@
 ---
 import "../styles/global.css";
+import LookSwitch from "../components/LookSwitch.astro";
+import type { Look } from "../data/looks";
 import figtree from "@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { clinic } from "../data/clinic";
 
-type Props = { title: string; description: string; bare?: boolean; schema?: object; };
-const { title, description, bare = false, schema } = Astro.props;
+type Props = { title: string; description: string; bare?: boolean; schema?: object;
+  /** Set on the three homepages; the other pages keep the option the visitor came with. */
+  look?: Look; };
+const { title, description, bare = false, schema, look } = Astro.props;
 const path = Astro.url.pathname.replace(/(\/index)?\.html$/, "").replace(/(.)\/$/, "$1") || "/";
-const canonical = new URL(path, Astro.site);
+const canonical = new URL(look ? "/" : path, Astro.site);
 // Anything that is not the real domain is a preview and stays out of search.
 const live = Astro.site?.hostname === "veradent.hu";
 const dentist = {
@@ -28,7 +32,7 @@ const dentist = {
 };
 ---
 <!doctype html>
-<html lang="hu">
+<html lang="hu" data-look={look}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -36,6 +40,7 @@ const dentist = {
     <meta name="description" content={description} />
     {!live && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
+    <script is:inline src="/look.js"></script>
     <link rel="preload" href={figtree} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -50,10 +55,11 @@ const dentist = {
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(schema ? [dentist, schema] : dentist)} />
   </head>
-  <body>
+  <body data-home={look}>
     <a href="#tartalom" class="btn skip">Ugrás a tartalomhoz</a>
-    <Header path={path} />
+    <Header path={look ? "/" : path} />
     <main id="tartalom" tabindex="-1" class="outline-none"><slot /></main>
     <Footer bare={bare} />
+    <LookSwitch />
   </body>
 </html>

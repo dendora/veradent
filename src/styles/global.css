@@ -1,5 +1,9 @@
 @import "tailwindcss";
 @import "@fontsource-variable/figtree/wght.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
+@import "@fontsource-variable/source-serif-4/opsz.css";
+@import "./looks/fogak.css";
+@import "./looks/rendelo.css";
 
 /* The teal of the chairs and the apricot of the surgery wall, in calm tones. */
 @theme {

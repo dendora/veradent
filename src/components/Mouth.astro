@@ -3,12 +3,15 @@
 import { clinic, tel } from "../data/clinic";
 import Sheet from "./Sheet.astro";
 import PickByName from "./PickByName.astro";
+/** On the page that opens with the teeth, the question is the main heading. */
+const { first = false } = Astro.props;
+const Title = first ? "h1" : "h2";
 ---
-<section class="mouth" data-teeth aria-labelledby="kerdes">
+<section class:list={["mouth", first && "first"]} data-teeth aria-labelledby="kerdes">
   <canvas aria-hidden="true"></canvas>
   <div class="inside">
     <div class="ask" data-ask>
-      <h2 id="kerdes" class="ask-title">Melyik foga fáj?</h2>
+      <Title id="kerdes" class="ask-title">Melyik foga fáj?</Title>
       <p class="hint">Koppintson rá, mintha tükörbe nézne, és látja, mennyibe kerül nálunk a kezelése.</p>
       <div class="ask-act">
         <a href="/bejelentkezes" class="btn">Időpontot kérek</a>
@@ -48,6 +51,7 @@ import PickByName from "./PickByName.astro";
     display: grid; place-items: center;
     background: var(--color-apricot);
   }
+  .first { height: calc(100svh - 4.5rem); }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
   .inside { width: calc(100% - 2 * var(--ring-x) - 74px); margin-top: calc(var(--ring-top) - var(--ring-bottom)); text-align: center; }
   .ask-title { font-size: clamp(2.7rem, 13vw, 4rem); line-height: 0.96; letter-spacing: -0.04em; }
