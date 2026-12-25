@@ -1,8 +1,8 @@
 ---
 import "../styles/global.css";
-import latin from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2?url";
-import gabarito from "@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2?url";
-import geologica from "@fontsource-variable/geologica/files/geologica-latin-wght-normal.woff2?url";
+import caslon from "@fontsource/libre-caslon-display/files/libre-caslon-display-latin-400-normal.woff2?url";
+import bodoni from "@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2?url";
+import oldStandard from "@fontsource/old-standard-tt/files/old-standard-tt-latin-400-normal.woff2?url";
 import LookSwitch from "../components/LookSwitch.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -15,8 +15,8 @@ type Props = { title: string; description: string; tone?: "apricot" | "paper"; b
 const { title, description, tone = "paper", bare = false, schema, look } = Astro.props;
 const path = Astro.url.pathname.replace(/(\/index)?\.html$/, "").replace(/(.)\/$/, "$1") || "/";
 const canonical = new URL(look ? "/" : path, Astro.site);
-const font = { mosoly: latin, pottyos: gabarito, rontgen: geologica };
-const bar = look ? { mosoly: "#ffb183", pottyos: "#ffffff", rontgen: "#06161f" }[look] : "#ffffff";
+const font = { reztabla: caslon, album: bodoni, kartotek: oldStandard };
+const bar = look ? { reztabla: "#d79f45", album: "#2a2624", kartotek: "#d5decf" }[look] : "#ffffff";
 // Anything that is not the real domain is a preview and stays out of search.
 const live = Astro.site?.hostname === "veradent.hu";
 const dentist = {

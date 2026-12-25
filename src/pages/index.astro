@@ -1,23 +1,22 @@
 ---
 import Page from "../layouts/Page.astro";
-import Mouth from "../components/Mouth.astro";
+import Plate from "../components/home/Plate.astro";
 import Story from "../components/home/Story.astro";
 import Treat from "../components/home/Treat.astro";
-import Work from "../components/home/Work.astro";
-import Xray from "../components/home/Xray.astro";
+import Mouth from "../components/Mouth.astro";
 import Fear from "../components/home/Fear.astro";
 import When from "../components/home/When.astro";
 import First from "../components/home/First.astro";
 import Door from "../components/home/Door.astro";
 import { HOME } from "../data/looks";
 ---
-<Page {...HOME} look="mosoly" tone="apricot">
-  <Mouth />
+<Page {...HOME} look="reztabla" tone="apricot">
+  <Plate />
   <Story />
   <Treat />
-  <Work><Xray /></Work>
-  <Fear />
+  <Mouth />
   <When />
+  <Fear />
   <First />
   <Door />
 </Page>

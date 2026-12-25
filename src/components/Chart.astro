@@ -1,0 +1,199 @@
+---
+/** The patient card with its engraved tooth chart. Pick a tooth and its prices are written in. */
+import Sheet from "./Sheet.astro";
+import PickByName from "./PickByName.astro";
+import { clinic, tel } from "../data/clinic";
+import { TEETH } from "../lib/teeth";
+import { engrave, UNIT, type Engraving } from "../lib/engrave";
+
+const plates = new Map<string, Engraving>();
+for (const jaw of ["upper", "lower"] as const) for (let i = 0; i < 8; i++) plates.set(jaw + i, engrave(jaw, i));
+const view = ({ box: [x, y, w, h] }: Engraving) => [x, y, w, h].map((v) => Math.round(v * UNIT)).join(" ");
+/** As the dentist sees it: the patient's right is on the left of the chart. */
+const rows = ([["upper", 1, 2], ["lower", 4, 3]] as const).map(([jaw, right, left]) => ({
+  jaw,
+  teeth: [...[8, 7, 6, 5, 4, 3, 2, 1].map((n) => right * 10 + n), ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => left * 10 + n)].map((fdi) => {
+    const shape = jaw + ((fdi % 10) - 1), plate = plates.get(shape)!;
+    return { fdi, shape, w: plate.box[2], h: plate.box[3], mirrored: Math.floor(fdi / 10) === left, name: TEETH.find((t) => t.fdi === fdi)!.name };
+  }),
+}));
+/** Width of the wider row in millimetres, with the gap at the midline. */
+const wide = Math.max(...rows.map((r) => r.teeth.reduce((sum, t) => sum + t.w, 1.8)));
+---
+<section class="desk" id="kerdes" data-teeth aria-labelledby="fogak">
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    {[...plates].map(([key, p]) => (
+      <symbol id={`fog-${key}`} viewBox={view(p)}>
+        <path class="fog-body" d={p.outline} /><path class="fog-neck" d={p.neck} /><path class="fog-cut" d={p.cut} />
+      </symbol>
+    ))}
+    <filter id="ceruza" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="4" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" /></filter>
+  </svg>
+  <div class="card">
+    <p class="card-head"><span>Orvoscsalád Újpesten</span> <span>Dr. Hammersberg Vera fogszakorvos</span> <span>Budapest IV., Nyár utca 11.</span></p>
+    <div class="side">
+      <h1 id="fogak">Melyik foga fáj?</h1>
+      <div data-ask>
+        <p class="hint">Koppintson rá a rajzon, és beírjuk a kezelések teljes árát.</p>
+        <PickByName />
+        <div class="ask-act"><a href="/bejelentkezes" class="btn">Időpontot kérek</a><a href={tel(clinic.phone)} class="btn btn-plain">{clinic.phone}</a></div>
+      </div>
+      <div data-answer aria-live="polite" hidden><div data-slot></div><Sheet level={2} /></div>
+    </div>
+    <div class="chart" data-chart data-clip>
+      <div class="cross" style={`--wide:${wide.toFixed(1)}`} role="group" aria-label="Fogtérkép. A nyilakkal lépkedhet a fogak között.">
+        {rows.map((row) => (
+          <div class={`row ${row.jaw}`}>
+            {row.teeth.map((t) => (
+              <button type="button" data-fdi={t.fdi} aria-label={t.name} aria-pressed="false" tabindex="-1" style={`--w:${t.w.toFixed(2)};--h:${t.h.toFixed(2)}`} class:list={[t.mirrored && "mirrored"]}>
+                <svg aria-hidden="true"><use href={`#fog-${t.shape}`} /></svg>
+                <span>{t.fdi}</span>
+              </button>
+            ))}
+          </div>
+        ))}
+        <p class="sides" aria-hidden="true"><span>jobb oldal</span><span>bal oldal</span></p>
+        <svg class="pencil" data-ring viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M63 5C34-3 6 14 4 48c-2 33 18 50 46 49 30-1 48-20 46-52C94 17 74 2 45 4 34 5 24 9 17 17" /></svg>
+      </div>
+    </div>
+  </div>
+  <span class="tip" data-tip aria-hidden="true"></span>
+</section>
+<script>
+  import { wireAnswer } from "../lib/answer";
+  import { toothByFdi } from "../lib/teeth";
+  const root = document.querySelector<HTMLElement>("[data-teeth]")!;
+  const chart = root.querySelector<HTMLElement>("[data-chart]")!, ring = root.querySelector<SVGElement>("[data-ring]")!;
+  const buttons = [...chart.querySelectorAll<HTMLButtonElement>("[data-fdi]")];
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  // On a phone the chart is wider than the screen; it opens at the front teeth.
+  chart.scrollLeft = (chart.scrollWidth - chart.clientWidth) / 2;
+  buttons[7].tabIndex = 0;
+
+  wireAnswer(root, async ({ onPick, onHover }) => {
+    for (const [i, button] of buttons.entries()) {
+      const tooth = toothByFdi(Number(button.dataset.fdi))!;
+      button.addEventListener("click", () => onPick(tooth));
+      button.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && onHover(tooth));
+      button.addEventListener("pointerleave", () => onHover(null));
+      button.addEventListener("keydown", (e) => {
+        const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -16, ArrowDown: 16 }[e.key];
+        const to = step && buttons[i + step];
+        if (!to || (Math.abs(step) === 1 && i >> 4 !== (i + step) >> 4)) return;
+        e.preventDefault();
+        button.tabIndex = -1;
+        to.tabIndex = 0;
+        to.focus();
+      });
+    }
+    return {
+      pick(fdi) {
+        const smooth = still.matches ? "instant" : "smooth";
+        for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.fdi === String(fdi)));
+        ring.classList.remove("on");
+        const picked = buttons.find((b) => b.dataset.fdi === String(fdi));
+        if (!picked) return;
+        for (const b of buttons) b.tabIndex = b === picked ? 0 : -1;
+        const cross = ring.parentElement!.getBoundingClientRect(), at = picked.querySelector("svg")!.getBoundingClientRect();
+        const x = at.left - cross.left, w = at.width;
+        Object.assign(ring.style, { left: `${x - w * 0.12 - 5}px`, top: `${at.top - cross.top - 9}px`, width: `${w * 1.24 + 10}px`, height: `${at.height + 18}px` });
+        void ring.getBoundingClientRect();
+        ring.classList.add("on");
+        chart.scrollTo({ left: x + w / 2 - chart.clientWidth / 2, behavior: smooth });
+        if (matchMedia("(width < 64rem)").matches) chart.scrollIntoView({ block: "start", behavior: smooth });
+      },
+      follow() {},
+    };
+  });
+</script>
+<style>
+  .desk { position: relative; overflow: clip; display: grid; padding: 5rem 0.75rem 6rem; background: var(--color-apricot); }
+  .defs { position: absolute; }
+  .card { position: relative; display: grid; align-content: start; background: var(--color-card); border-radius: 4px; box-shadow: 0 1px 2px #1f2a2440, 0 18px 30px -18px #1f2a2466; padding: 0.9rem 0 1.2rem; min-width: 0; }
+  /* The cards filed behind this one. */
+  .card::before, .card::after { content: ""; position: absolute; z-index: -1; inset: -7px 10px auto 6px; height: 2rem; border-radius: 4px; background: #f3f1e2; box-shadow: 0 0 2px #1f2a2455; }
+  .card::after { inset: -13px 4px auto 16px; z-index: -2; background: #e9e8d4; }
+  .desk { isolation: isolate; }
+  .card-head { display: flex; justify-content: space-between; gap: 1.5rem; margin-inline: 1.1rem; padding-bottom: 0.6rem; border-bottom: 1.5px solid var(--color-ink); font-family: var(--font-display); font-size: 1.0625rem; line-height: 1.3; }
+  .card-head span:not(:first-child) { display: none; }
+  .side { display: contents; }
+  h1 { order: 0; font-size: clamp(2.9rem, 15.4vw, 5rem); line-height: 0.92; padding: 1.1rem 1.1rem 0.4rem; }
+  .chart { order: 1; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; touch-action: pan-x pan-y; }
+  .sides { position: absolute; bottom: 0.2rem; left: 50%; translate: -50% 0; display: grid; grid-template-columns: 6rem 6rem; gap: 1.6rem; font-family: var(--font-display); font-style: italic; font-size: 1.0625rem; color: var(--color-ink-soft); }
+  .sides span:first-child { text-align: right; }
+  [data-ask], [data-answer] { order: 3; padding: 0.9rem 1.1rem 0; }
+  .side > :global([hidden]) { display: none; }
+  .hint { font-size: 1.125rem; line-height: 1.4; }
+  .ask-act { display: none; }
+  [data-ask] :global(.pick) { position: static; translate: none; margin-top: 0.9rem; }
+  [data-ask] :global(.pick span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  [data-ask] :global(.pick select) { width: 100%; }
+
+  .cross { --mm: 5.4px; position: relative; width: fit-content; margin-inline: auto; padding: 0.8rem 1.2rem 1.6rem; }
+  /* The dentist's cross: upper and lower, right and left. */
+  .cross::before, .cross::after { content: ""; position: absolute; background: var(--color-ink); }
+  .cross::before { left: 0.6rem; right: 0.6rem; top: calc(50% - 0.4rem); height: 1.5px; }
+  .cross::after { top: 0.6rem; bottom: 0.5rem; left: 50%; width: 1.5px; }
+  .row { display: flex; justify-content: center; height: calc(var(--mm) * 27 + 2.2rem); }
+  .row button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: calc(var(--w) * var(--mm)); color: var(--color-ink); }
+  .lower button { flex-direction: column-reverse; }
+  .row button:nth-child(8) { margin-right: calc(var(--mm) * 0.9); }
+  .row button:nth-child(9) { margin-left: calc(var(--mm) * 0.9); }
+  .row button svg { width: 100%; height: calc(var(--h) * var(--mm)); overflow: visible; }
+  .mirrored svg { transform: scaleX(-1); }
+  .row span { font-family: var(--font-display); font-size: 1.0625rem; line-height: 2.2rem; height: 2.2rem; font-variant-numeric: lining-nums tabular-nums; }
+  /* Copies made by <use> only match selectors that name the shape itself. */
+  :global(.fog-body) { fill: var(--color-card); stroke: currentColor; stroke-width: 3.6; stroke-linejoin: round; }
+  :global(.fog-neck) { fill: none; stroke: currentColor; stroke-width: 2.4; }
+  :global(.fog-cut) { fill: currentColor; }
+  .row button:focus-visible { outline-offset: -2px; z-index: 1; }
+  .row button[aria-pressed="true"] span { font-weight: 700; color: var(--pencil); }
+  .pencil { position: absolute; z-index: 2; pointer-events: none; overflow: visible; opacity: 0; filter: url(#ceruza); }
+  .pencil path { fill: none; stroke: var(--pencil); stroke-width: 3.4px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .pencil.on { opacity: 0.88; }
+  .tip { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; padding: 0.4rem 0.85rem; margin: 1.4rem 0 0 1rem; background: var(--color-ink); color: var(--color-on-ink); font-size: var(--text-small); font-weight: 600; white-space: nowrap; opacity: 0; }
+  .tip.on { opacity: 1; }
+
+  /* Written in by hand. */
+  [data-answer] :global(.sheet::before) { display: none; }
+  [data-answer] :global(.jobs strong) { font-family: "Playwrite HU Variable", cursive; font-weight: 400; font-size: 0.86em; line-height: 2; color: var(--ink-blue); }
+  [data-answer] :global(.jobs > li) { border-bottom: 1.5px dotted color-mix(in oklab, var(--color-ink) 45%, transparent); }
+  [data-answer] :global(.jobs :is(summary, li:not(:has(details)))) { padding-block: 0.1rem; align-items: baseline; }
+
+  @media (hover: hover) {
+    .row button:hover { color: var(--ink-blue); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pencil.on path { stroke-dasharray: 1; animation: draw 0.75s cubic-bezier(0.5, 0.1, 0.3, 1) both; }
+    [data-answer] :global(.jobs > li strong) { animation: write 0.6s steps(14) both; }
+    [data-answer] :global(.jobs > li:nth-child(1) strong) { animation-delay: 0.55s; }
+    [data-answer] :global(.jobs > li:nth-child(2) strong) { animation-delay: 0.8s; }
+    [data-answer] :global(.jobs > li:nth-child(n + 3) strong) { animation-delay: 1.05s; }
+    [data-answer] :global(.jobs > li:nth-child(n + 5) strong) { animation-delay: 1.3s; }
+  }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes write { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
+
+  @media (width >= 48rem) {
+    .chart { container-type: inline-size; }
+    .cross { --mm: calc((100cqw - 4rem) / var(--wide)); }
+    .card-head span:nth-child(2) { display: inline; }
+  }
+  @media (width >= 64rem) {
+    .desk { min-height: 100svh; padding: 6.2rem 2.5rem 2.5rem; }
+    .card { width: 100%; max-width: 106rem; margin-inline: auto; grid-template-columns: minmax(21rem, 30fr) 70fr; grid-template-rows: auto 1fr; padding: 1.4rem 0 1.6rem; column-gap: 1rem; }
+    .card-head { grid-column: 1 / -1; margin-inline: 2.5rem; padding-bottom: 0.8rem; font-size: 1.1875rem; }
+    .card-head span:not(:first-child) { display: inline; }
+    .side { display: grid; align-content: center; padding: 1rem 0 1rem 2.5rem; gap: 1.6rem; }
+    h1 { padding: 0; font-size: clamp(4rem, 7vw, 8rem); }
+    .has-tooth h1 { font-size: 2rem; color: var(--color-ink-soft); }
+    .has-tooth .side { gap: 1rem; }
+    [data-ask], [data-answer] { padding: 0; }
+    .hint { font-size: var(--text-lead); max-width: 19rem; }
+    [data-ask] :global(.pick) { margin-top: 1.4rem; }
+    [data-ask] :global(.pick select) { width: 17rem; }
+    .ask-act { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .chart { display: grid; place-items: center; overflow: visible; }
+    .cross { --mm: min((100cqw - 5rem) / var(--wide), (100svh - 20rem) / 54, 10px); }
+  }
+</style>

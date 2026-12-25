@@ -1,0 +1,30 @@
+/* Kartoték: the paper patient card, engraved plates, ink and a red pencil. */
+[data-look="kartotek"] {
+  --radius: 3px;
+  --pencil: #c02f26;
+  --ink-blue: #22397f;
+  --color-apricot: #d5decf;
+  --color-apricot-soft: #eaeee3;
+  --color-card: #fcfcf6;
+  --color-paper: #fcfcf6;
+  --color-ink: #1b2620;
+  --color-ink-soft: #4e5b52;
+  --color-teal: #22397f;
+  --color-deep: #22397f;
+  --color-deep-soft: #ccd5ef;
+  --color-blind: #e6ebdf;
+  --color-tint-on-deep: #f0d98a;
+  --btn: #22397f;
+  --btn-hover: #17285c;
+  --font-display: "Old Standard TT", serif;
+  --font-sans: "Work Sans Variable", system-ui, sans-serif;
+  --weight-display: 400;
+}
+[data-look="kartotek"] :is(h1, h2, h3, .display) { letter-spacing: -0.03em; }
+[data-look="kartotek"] h3 { letter-spacing: -0.01em; }
+[data-look="kartotek"] .brand { font-family: var(--font-display); font-size: 1.6rem; letter-spacing: -0.02em; }
+[data-look="kartotek"] .t-name { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.45rem, 1.1rem + 1.7vw, 2.5rem); letter-spacing: -0.02em; }
+[data-look="kartotek"] .sign { font-family: "Playwrite HU Variable", cursive; font-weight: 400; color: var(--ink-blue); }
+
+/* The card is as light as the bar, so the bar turns solid at once. */
+[data-look="kartotek"] .head-over { animation-range: 0 1.5rem; }

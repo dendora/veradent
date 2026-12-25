@@ -59,7 +59,7 @@ const schema = {
   h1 { font-size: clamp(2.7rem, 1.5rem + 4.6vw, 6rem); margin-top: 1rem; overflow-wrap: break-word; hyphens: manual; }
   .lead { font-size: var(--text-lead); line-height: 1.45; margin-top: 1.4rem; max-width: 34rem; }
   .act { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 1.8rem; }
-  article > :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 65% 30%; border-radius: 1.75rem; }
+  article > :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 65% 30%; border-radius: var(--radius); }
   .prose section + section { margin-top: 0; }
   .prose section:first-child h2 { margin-top: 0; }
   .prose section h2 + * { margin-top: 0.5rem; }
@@ -71,7 +71,7 @@ const schema = {
   .more { background: var(--color-apricot-soft); padding-block: clamp(3rem, 6vw, 5rem); }
   .more h2 { font-size: var(--text-h3); }
   .more ul { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
-  .more a { display: block; padding: 0.65rem 1.2rem; border-radius: 99px; background: var(--color-card); font-weight: 600; transition: background-color 0.2s; }
+  .more a { display: block; padding: 0.65rem 1.2rem; border-radius: var(--radius); background: var(--color-card); font-weight: 600; transition: background-color 0.2s; }
   .more a:hover { background: var(--color-apricot); }
   @media (width >= 64rem) {
     article { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }

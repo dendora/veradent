@@ -1,0 +1,50 @@
+---
+/** The prices of the picked tooth. Filled in by src/lib/answer.ts. */
+import { from } from "../data/prices";
+const { level = 3 } = Astro.props;
+const Name = `h${level}` as "h3";
+---
+<div class="sheet" data-solid>
+  <Name data-name class="tooth-name" tabindex="-1"></Name>
+  <ul class="jobs" data-prices></ul>
+  <p class="fine">A vizsgálat ({from("ellenorzes")}) dönti el, mire van szükség. Az ideiglenes gyökértömés és a csap külön tétel.</p>
+  <div class="answer-act">
+    <a href="/bejelentkezes" class="btn" data-book>Időpontot kérek</a>
+    <button type="button" class="btn btn-plain" data-back>Másik fog</button>
+  </div>
+</div>
+
+<style>
+  .sheet { position: relative; isolation: isolate; }
+  .sheet::before { content: ""; position: absolute; z-index: -1; inset: -0.4rem -0.5rem; border-radius: var(--radius); background: color-mix(in oklab, var(--color-apricot) 88%, transparent); }
+  .tooth-name { font-size: 1.45rem; line-height: 1.05; outline: none; }
+  .jobs { margin-top: 0.6rem; font-size: 1.0625rem; line-height: 1.35; }
+  .jobs :global(:is(summary, li:not(:has(details)))) { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 0.4rem; padding-block: 0.24rem; text-align: left; }
+  .jobs :global(strong) { font-weight: 700; font-variant-numeric: tabular-nums; margin-left: auto; white-space: nowrap; }
+  .jobs :global(summary) { list-style: none; border-radius: var(--radius); }
+  .jobs :global(summary::-webkit-details-marker) { display: none; }
+  .jobs :global(summary span) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .jobs :global(summary span::after) { content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin: 0 0.1em 0.18em 0.35em; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate 0.2s; }
+  .jobs :global([open] summary span::after) { rotate: 225deg; margin-bottom: -0.05em; }
+  .jobs :global(details ul) { padding: 0.15rem 0 0.35rem 0.9rem; font-size: 0.9375rem; }
+  .jobs :global(details strong) { font-weight: 550; }
+  .jobs :global(details summary strong) { font-weight: 700; }
+  .fine { font-size: 0.9375rem; line-height: 1.35; margin-top: 0.5rem; }
+  .answer-act .btn { min-height: 2.9rem; font-size: 1rem; }
+  .answer-act [data-book] { display: none; }
+  @media (width >= 48rem) {
+    .tooth-name { font-size: clamp(2rem, 3vw, 3rem); line-height: 0.98; }
+    .jobs { font-size: 1.125rem; margin-top: 1.1rem; }
+    .jobs :global(:is(summary, li:not(:has(details)))) { padding-block: 0.4rem; }
+    .jobs :global(details li:not(:has(details))) { padding-block: 0.15rem; }
+    .fine { font-size: 0.9375rem; margin-top: 0.8rem; max-width: 24rem; }
+    .answer-act { display: flex; gap: 0.5rem; margin-top: 1.2rem; }
+    .answer-act [data-book] { display: inline-flex; }
+  }
+  @media (width >= 48rem) and (width < 64rem) {
+    .jobs { font-size: 1rem; }
+    .answer-act [data-book] { display: none; }
+    .answer-act .btn-plain { padding-inline: 0; }
+  }
+  @media (width < 24rem) { .jobs { font-size: 1rem; } }
+</style>

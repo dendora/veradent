@@ -1,23 +1,19 @@
 ---
 import Page from "../layouts/Page.astro";
-import Mouth from "../components/Mouth.astro";
+import Chart from "../components/Chart.astro";
 import Story from "../components/home/Story.astro";
 import Treat from "../components/home/Treat.astro";
-import Work from "../components/home/Work.astro";
-import Xray from "../components/home/Xray.astro";
 import Fear from "../components/home/Fear.astro";
 import When from "../components/home/When.astro";
 import First from "../components/home/First.astro";
 import Door from "../components/home/Door.astro";
 import { HOME } from "../data/looks";
 ---
-<Page {...HOME} look="rontgen" tone="apricot">
-  <Mouth view="film" title="Nálunk az ár is átlátható" />
+<Page {...HOME} look="kartotek" tone="apricot">
+  <Chart />
+  <Story family />
   <Treat />
-  <Xray level={2} />
-  <Story />
   <When />
-  <Work />
   <Fear />
   <First />
   <Door />

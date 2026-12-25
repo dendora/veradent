@@ -18,9 +18,10 @@ import { TREATMENTS, listPrice } from "../../data/treatments";
 </section>
 <style>
   h2 { font-size: var(--text-h2); }
-  .treat { padding-bottom: clamp(5rem, 10vw, 9rem); }
+  .treat { padding-block: clamp(4rem, 8vw, 7rem) clamp(5rem, 10vw, 9rem); }
+  :global(.vera) + .treat { padding-top: 0; }
   .treat ul { margin: clamp(2rem, 4vw, 3.5rem) 0 2rem; }
-  .treat li a { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; align-items: baseline; padding: 1rem 1.25rem; margin-inline: -1.25rem; border-radius: 1.4rem; transition: background-color 0.2s; }
+  .treat li a { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; align-items: baseline; padding: 1rem 1.25rem; margin-inline: -1.25rem; border-radius: var(--radius); transition: background-color 0.2s; }
   .treat li a:hover { background: var(--color-apricot); }
   .t-name { font-family: var(--font-display); font-weight: var(--weight-display, 700); font-size: clamp(1.45rem, 1.1rem + 1.9vw, 2.75rem); letter-spacing: -0.03em; line-height: 1.1; }
   .t-line { grid-column: 1 / -1; color: var(--color-ink-soft); }

@@ -1,0 +1,30 @@
+/* Családi album: black card pages, oxblood leather, cream linen. */
+[data-look="album"] {
+  --radius: 0;
+  --color-apricot: #e4d9c6;
+  --color-apricot-soft: #f3ede1;
+  --color-ink: #231f1d;
+  --color-ink-soft: #5e554d;
+  --color-teal: #8c2f36;
+  --color-deep: #5c1c23;
+  --color-deep-soft: #ecd3cd;
+  --color-blind: #ece8e1;
+  --color-tint-on-deep: #f0d9a8;
+  --btn: #7a262e;
+  --btn-hover: #5c1c23;
+  --font-display: "Bodoni Moda Variable", "Bodoni Moda", serif;
+  --weight-display: 500;
+  /* A sturdier cut than Bodoni picks for large sizes: its hairlines vanish on a screen. */
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 13;
+}
+[data-look="album"] :is(h1, h2, h3, .display, .t-name, .brand, dt, figcaption) { letter-spacing: -0.02em; }
+[data-look="album"] .brand { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; }
+[data-look="album"] .t-name { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.4rem, 1.1rem + 1.6vw, 2.4rem); letter-spacing: -0.025em; }
+
+/* The mouth sits on the album's black card. */
+[data-look="album"] .mouth { --color-apricot: #2a2624; --color-ink: #f5efe4; --color-on-ink: #231f1d; --btn: #f5efe4; --btn-hover: #ffffff; --ring-shadow: #000000; color: var(--color-ink); }
+[data-look="album"] .mouth select { background-color: #453e3a; }
+
+/* The bar turns solid only after the last page of the album. */
+[data-look="album"] .head-over { animation-range: 255svh 275svh; }

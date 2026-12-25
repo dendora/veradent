@@ -1,13 +1,20 @@
 @import "tailwindcss";
-@import "@fontsource-variable/bricolage-grotesque/standard.css";
 @import "@fontsource-variable/figtree/wght.css";
-@import "@fontsource-variable/gabarito/wght.css";
-@import "@fontsource-variable/geologica/wght.css";
+@import "@fontsource/libre-caslon-display/latin-400.css";
+@import "@fontsource/libre-caslon-display/latin-ext-400.css";
+@import "@fontsource/libre-caslon-text/latin-400.css";
+@import "@fontsource/libre-caslon-text/latin-ext-400.css";
+@import "@fontsource-variable/bodoni-moda/opsz.css";
+@import "@fontsource-variable/bodoni-moda/opsz-italic.css";
+@import "@fontsource/old-standard-tt/latin-400.css";
+@import "@fontsource/old-standard-tt/latin-ext-400.css";
+@import "@fontsource-variable/playwrite-hu/wght.css";
+@import "@fontsource-variable/work-sans/wght.css";
+@import "./looks/reztabla.css";
+@import "./looks/album.css";
+@import "./looks/kartotek.css";
 
-@import "./looks/pottyos.css";
-@import "./looks/rontgen.css";
-
-/* Colours are taken from the surgery: apricot wall, teal chairs, blue blinds. */
+/* The base; each look in ./looks sets its own colours and lettering. */
 @theme {
   --color-apricot: #ffb183;
   --color-apricot-soft: #ffd9bf;
@@ -24,7 +31,7 @@
   --color-on-deep: #ffffff;
   --color-tint-on-deep: #ffb183;
   --color-error: #9c1c15;
-  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-display: "Libre Caslon Display", serif;
   --font-sans: "Figtree Variable", system-ui, sans-serif;
   --text-display: clamp(3.25rem, 1.6rem + 6.6vw, 8.5rem);
   --text-h2: clamp(2.4rem, 1.6rem + 3.4vw, 5rem);
@@ -37,6 +44,7 @@
 
 @layer base {
   html {
+    --radius: 0.35rem;
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
@@ -63,7 +71,7 @@
   p, li, dd { text-wrap: pretty; }
   a, button, summary, select, input, textarea, label { touch-action: manipulation; }
   button, summary, select { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; border-radius: 6px; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
   .on-deep :focus-visible { outline-color: var(--color-on-deep); }
   ::selection { background: var(--color-ink); color: var(--color-on-ink); }
 }
@@ -74,7 +82,7 @@
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
-    min-height: 3.5rem; padding: 0.75rem 1.75rem; border-radius: 999px;
+    min-height: 3.5rem; padding: 0.75rem 1.75rem; border-radius: var(--radius);
     background: var(--btn, var(--color-ink)); color: var(--color-on-ink);
     font-weight: 650; font-size: 1.0625rem; line-height: 1.2; white-space: nowrap;
     transition: background-color 0.2s, color 0.2s, scale 0.3s var(--ease-out);

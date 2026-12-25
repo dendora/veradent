@@ -4,7 +4,6 @@ import type { Jaw, ToothMesh } from "./tooth-shape";
 /**
  * The 16 tooth shapes, keyed by jaw + position ("upper0"), built off the main thread.
  * `position` is the crown alone; the first morph target grows the roots.
- * Returns a function that gives up.
  */
 export function loadTeeth(cell: number, done: (shapes: Map<string, BufferGeometry>) => void) {
   const worker = new Worker(new URL("./tooth-worker.ts", import.meta.url), { type: "module" });
@@ -25,5 +24,4 @@ export function loadTeeth(cell: number, done: (shapes: Map<string, BufferGeometr
     }
   };
   worker.postMessage({ cell });
-  return () => worker.terminate();
 }

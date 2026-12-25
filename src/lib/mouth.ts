@@ -11,6 +11,7 @@ import {
 import { SPECS, type Jaw } from "./tooth-shape";
 import { loadTeeth } from "./tooth-geometry";
 import { TEETH, type Tooth } from "./teeth";
+import type { Teeth, TeethEvents } from "./answer";
 
 type Pose = { p: Vector3; q: Quaternion; s: number };
 type Piece = {
@@ -28,19 +29,11 @@ type Piece = {
   delay: number;
 };
 export type Slot = { x: number; y: number; width: number; height: number };
-export type Mouth = {
-  pick(fdi: number | null): void;
-  /** The slot moved: bring the picked tooth after it. */
-  follow(): void;
-  destroy(): void;
-};
-export type Options = {
+type Options = TeethEvents & {
   canvas: HTMLCanvasElement;
   stage: HTMLElement;
   /** Where the picked tooth goes, in viewport coordinates. */
   slot(): Slot;
-  onPick(tooth: Tooth): void;
-  onHover(tooth: Tooth | null): void;
   onReady(): void;
 };
 
@@ -68,7 +61,7 @@ function softboxes(renderer: WebGLRenderer) {
   return map;
 }
 
-export function createMouth({ canvas, stage, slot, onPick, onHover, onReady }: Options): Mouth {
+export function createMouth({ canvas, stage, slot, onPick, onHover, onReady }: Options): Teeth {
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const coarse = matchMedia("(pointer: coarse)").matches;
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
@@ -88,7 +81,7 @@ export function createMouth({ canvas, stage, slot, onPick, onHover, onReady }: O
   sun.shadow.bias = -0.0006;
   scene.add(sun, sun.target);
   const camera = new PerspectiveCamera(FOV, 1, 10, 9000);
-  const wall = new Mesh(new PlaneGeometry(1, 1), new ShadowMaterial({ color: 0x7a2c12, opacity: 0.3 }));
+  const wall = new Mesh(new PlaneGeometry(1, 1), new ShadowMaterial({ color: getComputedStyle(stage).getPropertyValue("--ring-shadow").trim() || "#7a2c12", opacity: 0.3 }));
   wall.receiveShadow = true;
   scene.add(wall);
   const ring = new Group();
@@ -96,7 +89,7 @@ export function createMouth({ canvas, stage, slot, onPick, onHover, onReady }: O
 
   const pieces: Piece[] = [];
   let width = 0, height = 0, scale = 8, picked: number | null = null, hovered: Piece | null = null;
-  let frame = 0, last = 0, started = 0, visible = true, gone = false, pickedAt = 0;
+  let frame = 0, last = 0, started = 0, visible = true, pickedAt = 0;
   const pointer = { x: 0, y: 0, on: false };
   const tilt = { x: 0, y: 0 };
 
@@ -175,7 +168,7 @@ export function createMouth({ canvas, stage, slot, onPick, onHover, onReady }: O
 
   function step(now: number) {
     frame = 0;
-    if (gone || !visible) return;
+    if (!visible) return;
     const dt = Math.min((now - last) / 1000 || 0.016, 0.2);
     last = now;
     const ease = (rate: number) => (still.matches ? 1 : 1 - Math.exp(-rate * dt));
@@ -258,7 +251,7 @@ export function createMouth({ canvas, stage, slot, onPick, onHover, onReady }: O
   }
 
   function wake() {
-    if (!frame && !gone) {
+    if (!frame) {
       if (performance.now() - last > 100) last = performance.now() - 16;
       frame = requestAnimationFrame(step);
     }
@@ -315,7 +308,7 @@ export function createMouth({ canvas, stage, slot, onPick, onHover, onReady }: O
   });
   seen.observe(stage);
 
-  const stopLoading = loadTeeth(coarse ? 0.58 : 0.46, assemble);
+  loadTeeth(coarse ? 0.58 : 0.46, assemble);
 
   function assemble(shapes: Map<string, BufferGeometry>) {
     const enamel = new MeshPhysicalMaterial({
@@ -353,16 +346,5 @@ export function createMouth({ canvas, stage, slot, onPick, onHover, onReady }: O
       wake();
     },
     follow: wake,
-    destroy() {
-      gone = true;
-      cancelAnimationFrame(frame);
-      stopLoading();
-      resized.disconnect();
-      seen.disconnect();
-      stage.removeEventListener("pointermove", move);
-      stage.removeEventListener("pointerleave", leave);
-      stage.removeEventListener("click", click);
-      renderer.dispose();
-    },
   };
 }

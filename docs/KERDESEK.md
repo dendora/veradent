@@ -3,6 +3,9 @@
 Indulás előtt kell:
 
 - [ ] Az előtte-utána képeken szereplő páciensek hozzájárultak a közzétételhez?
+- [ ] A réztáblán álló nevek (dr. Hammersberg Elemér, dr. Mezei Márta) kikerülhetnek a honlapra? Mit szól hozzá a család?
+- [ ] Milyen rokonságban vannak Önnel? Az oldal csak annyit állít, hogy orvoscsalád, és hogy az édesanyja nyomdokaiba lépett.
+- [ ] Ott van még a réztábla a bejáratnál? (Az oldal hivatkozik rá.)
 - [ ] Megfelelnek a kezelések leírásai? (`/szolgaltatasok` alatt nyolc rövid oldal)
 - [ ] A jellemző gyökérszámok jók így? Felső első kisőrlő 2, felső nagyőrlők 3, alsó nagyőrlők 2, a többi 1.
 - [ ] A Medicare-napokon mikor rendel, és mi a pontos cím?
@@ -16,6 +19,8 @@ Indulás előtt kell:
 
 Jobb lesz tőle az oldal:
 
+- [ ] Mikor nyílt a családi rendelő, és mindig a Nyár utcában volt?
+- [ ] Régi családi vagy rendelői fénykép, diploma, műszer, kartoték, amit lefotózhatunk? A Családi albumban két kép helye üres.
 - [ ] Dr. Mezei Márta: fotó és egy-két mondat. Ő az édesanyja?
 - [ ] Az űrlapon kötelező maradjon az e-mail? A visszaigazolás telefonon megy. A nyilatkozatok a helyszínen is kitölthetők?
 - [ ] Friss fotók a rendelőről és a csapatról.

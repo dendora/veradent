@@ -1,0 +1,29 @@
+---
+/** The teeth as a list, for keyboards, screen readers and devices without 3D. */
+import { TEETH } from "../lib/teeth";
+const groups = [
+  ["Jobb felső", 1], ["Bal felső", 2], ["Jobb alsó", 4], ["Bal alsó", 3],
+] as const;
+---
+<label class="pick">
+  <span>Vagy válassza ki névről</span>
+  <select data-select>
+    <option value="">Fog kiválasztása</option>
+    {groups.map(([label, q]) => (
+      <optgroup label={label}>
+        {TEETH.filter((t) => Math.floor(t.fdi / 10) === q).map((t) => <option value={t.fdi}>{t.name}</option>)}
+      </optgroup>
+    ))}
+  </select>
+</label>
+
+<style>
+  .pick { position: absolute; bottom: 5.6rem; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 0.75rem; font-size: var(--text-small); font-weight: 550; white-space: nowrap; }
+  .pick span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pick select { font-size: 1rem; font-weight: 600; min-height: 2.9rem; padding: 0 1.1rem; border-radius: var(--radius); background-color: color-mix(in oklab, var(--color-ink) 10%, transparent); color: var(--color-ink); }
+  @media (width >= 48rem) {
+    .pick { bottom: 1.6rem; }
+    .pick span { position: static; width: auto; height: auto; clip-path: none; }
+  }
+  @media (width >= 48rem) and (width < 64rem) { .pick { bottom: 6rem; } }
+</style>

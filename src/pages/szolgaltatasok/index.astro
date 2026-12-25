@@ -23,7 +23,7 @@ import { TREATMENTS, listPrice } from "../../data/treatments";
   h1 { font-size: var(--text-display); padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem); }
   ul { display: grid; gap: 3rem 2rem; padding-bottom: clamp(5rem, 10vw, 9rem); }
   li a { display: block; }
-  li :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 60% 30%; border-radius: 1.5rem; }
+  li :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 60% 30%; border-radius: var(--radius); }
   h2 { font-size: clamp(1.7rem, 1.3rem + 1.5vw, 2.6rem); margin-top: 1.1rem; line-height: 1.05; }
   a:hover h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.14em; }
   p { margin-top: 0.35rem; color: var(--color-ink-soft); }

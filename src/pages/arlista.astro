@@ -54,10 +54,10 @@ import { PRICES, VALID_FROM } from "../data/prices";
   .tools { position: sticky; top: 4.5rem; z-index: 20; background: var(--color-paper); padding-block: 0.75rem; }
   .tools .wrap { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  input { flex: 1 1 16rem; min-height: 3.1rem; padding: 0 1.3rem; border-radius: 99px; background: var(--color-apricot-soft); font-size: 1rem; font-weight: 550; }
+  input { flex: 1 1 16rem; min-height: 3.1rem; padding: 0 1.3rem; border-radius: var(--radius); background: var(--color-apricot-soft); font-size: 1rem; font-weight: 550; }
   input::placeholder { color: var(--color-ink-soft); opacity: 1; }
   nav { display: none; }
-  nav a { padding: 0.6rem 0.8rem; border-radius: 99px; font-weight: 600; font-size: var(--text-small); }
+  nav a { padding: 0.6rem 0.8rem; border-radius: var(--radius); font-weight: 600; font-size: var(--text-small); }
   nav a:hover { background: var(--color-apricot-soft); }
   .list { padding-bottom: clamp(5rem, 10vw, 9rem); }
   section { padding-top: 2.5rem; scroll-margin-top: 9rem; display: grid; gap: 1rem; }

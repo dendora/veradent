@@ -115,10 +115,10 @@ import { clinic, tel } from "../data/clinic";
   .lead { font-size: var(--text-lead); line-height: 1.45; margin-top: 1.5rem; max-width: 28rem; }
   .tel { font-family: var(--font-display); font-weight: var(--weight-display, 700); font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.9rem); letter-spacing: -0.03em; white-space: nowrap; }
   .tel:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.15em; }
-  form { display: grid; gap: 1.4rem; background: var(--color-apricot-soft); padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem); border-radius: 2rem; }
+  form { display: grid; gap: 1.4rem; background: var(--color-apricot-soft); padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem); border-radius: var(--radius); }
   .field label { display: flex; justify-content: space-between; font-weight: 650; margin-bottom: 0.4rem; }
   .field label span { font-weight: 450; color: var(--color-ink-soft); }
-  .field input, textarea { width: 100%; min-height: 3.4rem; padding: 0.8rem 1.1rem; background: var(--color-card); border: 2px solid transparent; border-radius: 1rem; font-size: 1.0625rem; }
+  .field input, textarea { width: 100%; min-height: 3.4rem; padding: 0.8rem 1.1rem; background: var(--color-card); border: 2px solid transparent; border-radius: var(--radius); font-size: 1.0625rem; }
   .field input:hover, textarea:hover { border-color: var(--color-apricot); }
   .field input[aria-invalid] { border-color: var(--color-error); }
   form :global(.error) { color: var(--color-error); font-weight: 600; font-size: var(--text-small); margin-top: 0.4rem; grid-column: 1 / -1; }
@@ -128,11 +128,11 @@ import { clinic, tel } from "../data/clinic";
   .check input { width: 1.6rem; height: 1.6rem; accent-color: var(--color-ink); }
   .check label { padding-block: 0.65rem; cursor: pointer; }
   .check a { padding: 0.6rem; }
-  .afraid { background: var(--color-card); border-radius: 1rem; padding: 0.5rem 1.1rem 0.9rem; }
+  .afraid { background: var(--color-card); border-radius: var(--radius); padding: 0.5rem 1.1rem 0.9rem; }
   .afraid label { font-weight: 650; }
   .afraid p { grid-column: 2 / -1; margin-top: -0.5rem; font-size: var(--text-small); color: var(--color-ink-soft); }
   .note { font-size: var(--text-small); }
-  .fail { background: var(--color-card); border-radius: 1rem; padding: 1rem 1.2rem; font-weight: 550; }
+  .fail { background: var(--color-card); border-radius: var(--radius); padding: 1rem 1.2rem; font-weight: 550; }
   .trap { position: absolute; left: -999rem; }
   .btn:disabled { opacity: 0.65; cursor: progress; }
   @media (width >= 64rem) { .grid { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; } .intro { position: sticky; top: 8rem; } }

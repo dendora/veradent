@@ -1,13 +1,13 @@
 // Preview only: remembers which of the three looks is being viewed (this tab, never sent anywhere).
 (() => {
   const root = document.documentElement;
-  const homes = { mosoly: "/", pottyos: "/pottyos", rontgen: "/rontgen" };
+  const homes = { reztabla: "/", album: "/album", kartotek: "/kartotek" };
   let look = root.dataset.look;
   try {
     if (look) sessionStorage.setItem("nezet", look);
     else look = sessionStorage.getItem("nezet");
   } catch {}
-  if (!Object.hasOwn(homes, look ?? "")) look = "mosoly";
+  if (!Object.hasOwn(homes, look ?? "")) look = "reztabla";
   root.dataset.look = look;
   addEventListener("DOMContentLoaded", () => {
     const home = document.querySelector("[data-home]");

@@ -57,7 +57,7 @@ const current = (href: string) => (path === href || path.startsWith(`${href}/`) 
   .head-row { display: flex; align-items: center; gap: 2rem; padding: 0.9rem 1.25rem; min-height: 4.5rem; }
   .brand { display: flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-weight: var(--weight-display, 750); font-size: 1.5rem; letter-spacing: -0.03em; line-height: 1; }
   .head-nav, .head-act { display: none; }
-  .menu-open, .menu-close { margin-left: auto; min-height: 2.9rem; padding: 0 1.2rem; border-radius: 99px; font-weight: 650; background: color-mix(in oklab, var(--color-ink) 10%, transparent); }
+  .menu-open, .menu-close { margin-left: auto; min-height: 2.9rem; padding: 0 1.2rem; border-radius: var(--radius); font-weight: 650; background: color-mix(in oklab, var(--color-ink) 10%, transparent); }
   .menu-close { background: rgb(255 255 255 / 0.16); }
   .menu { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0.9rem 1.25rem 2rem; background: var(--color-deep); color: var(--color-on-deep); overscroll-behavior: contain; }
   .menu:popover-open { display: flex; flex-direction: column; }
@@ -70,16 +70,10 @@ const current = (href: string) => (path === href || path.startsWith(`${href}/`) 
   .dock .btn { flex: 1.6; padding-inline: 1rem; min-height: 3.25rem; }
   .dock .btn-light { flex: 1; background: var(--color-apricot-soft); }
   @media (width >= 64rem) {
-    /* On the homepage the bar floats over the mouth, then turns solid once it is behind you. */
-  @supports (animation-timeline: scroll()) {
-    .head-over { position: fixed; animation: solid linear both; }
-    .head-over:where(header) { animation-timeline: scroll(root); animation-range: 60svh 80svh; }
-  }
-  @keyframes solid { to { background: var(--color-paper); } }
-  .head-row { padding: 1.1rem 2.5rem; }
+    .head-row { padding: 1.1rem 2.5rem; }
     .menu-open, .dock { display: none; }
     .head-nav { display: flex; gap: 0.4rem; margin-left: auto; }
-    .head-nav a { padding: 0.6rem 0.9rem; border-radius: 99px; font-weight: 600; transition: background-color 0.2s; }
+    .head-nav a { padding: 0.6rem 0.9rem; border-radius: var(--radius); font-weight: 600; transition: background-color 0.2s; }
     .head-nav a:hover { background: color-mix(in oklab, var(--color-ink) 9%, transparent); }
     .head-nav a[aria-current] { background: color-mix(in oklab, var(--color-ink) 12%, transparent); }
     .head-act { display: flex; align-items: center; gap: 1.25rem; }
