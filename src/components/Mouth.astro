@@ -1,0 +1,225 @@
+---
+import { TEETH } from "../lib/teeth";
+import { clinic, tel } from "../data/clinic";
+import { from } from "../data/prices";
+type Props = {
+  /** ring: an open mouth around the question. film: a panoramic X-ray. */
+  view?: "ring" | "film";
+  title?: string;
+  level?: 1 | 2;
+};
+const { view = "ring", title = "Melyik foga fáj?", level = 1 } = Astro.props;
+const Title = `h${level}` as "h1";
+const Name = `h${level + 1}` as "h2";
+const groups = [
+  ["Jobb felső", 1], ["Bal felső", 2], ["Jobb alsó", 4], ["Bal alsó", 3],
+] as const;
+---
+<section class="mouth" data-mouth data-view={view} aria-labelledby="kerdes">
+  <canvas aria-hidden="true"></canvas>
+  <div class="inside">
+    <div class="ask" data-ask>
+      <Title id="kerdes" class="ask-title">{title}</Title>
+      <p class="hint">
+        {view === "ring"
+          ? "Koppintson rá, mintha tükörbe nézne, és látja, mennyibe kerül nálunk a kezelése."
+          : "Melyik foga fáj? Koppintson rá, mintha tükörbe nézne, és látja a kezelés árát."}
+        {level === 1 && " Vera Dent, fogászat Újpesten."}
+      </p>
+      <div class="ask-act">
+        <a href="/bejelentkezes" class="btn">Időpontot kérek</a>
+        <a href={tel(clinic.phone)} class="btn btn-plain">{clinic.phone}</a>
+      </div>
+    </div>
+    <div class="answer" data-answer hidden>
+      <div class="slot" data-slot></div>
+      <div class="sheet" data-solid>
+        <Name data-name class="tooth-name" tabindex="-1"></Name>
+        <ul class="jobs" data-prices></ul>
+        <p class="fine">A vizsgálat ({from("ellenorzes")}) dönti el, mire van szükség. Az ideiglenes gyökértömés és a csap külön tétel.</p>
+        <div class="answer-act">
+          <a href="/bejelentkezes" class="btn" data-book>Időpontot kérek</a>
+          <button type="button" class="btn btn-plain" data-back>Másik fog</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <label class="pick">
+    <span>Vagy válassza ki névről</span>
+    <select data-select>
+      <option value="">Fog kiválasztása</option>
+      {groups.map(([label, q]) => (
+        <optgroup label={label}>
+          {TEETH.filter((t) => Math.floor(t.fdi / 10) === q).map((t) => <option value={t.fdi}>{t.name}</option>)}
+        </optgroup>
+      ))}
+    </select>
+  </label>
+  <p class="tip" data-tip aria-hidden="true"></p>
+</section>
+
+<script>
+  import { toothByFdi, type Tooth } from "../lib/teeth";
+  import { jobsFor } from "../data/prices";
+  import type { Mouth } from "../lib/mouth";
+
+  const root = document.querySelector<HTMLElement>("[data-mouth]")!;
+  const $ = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
+  const ask = $("ask"), answer = $("answer"), select = $<HTMLSelectElement>("select"), tip = $("tip");
+  const name = $("name"), prices = $("prices"), slot = $("slot"), book = $<HTMLAnchorElement>("book");
+  let mouth: Mouth | undefined;
+  let current: Tooth | undefined;
+
+  function show(tooth: Tooth | undefined, focus = false) {
+    const had = current;
+    current = tooth;
+    ask.hidden = !!tooth;
+    answer.hidden = !tooth;
+    root.classList.toggle("has-tooth", !!tooth);
+    select.value = tooth ? String(tooth.fdi) : "";
+    // The picked tooth lives after the #, so it is never sent to the server.
+    const booking = tooth ? `/bejelentkezes#fog-${tooth.fdi}` : "/bejelentkezes";
+    for (const a of [book, document.querySelector<HTMLAnchorElement>("[data-dock-book]")]) a?.setAttribute("href", booking);
+    history.replaceState(null, "", tooth ? `#fog-${tooth.fdi}` : location.pathname + location.search);
+    if (tooth) {
+      name.textContent = tooth.name;
+      const line = (tag: string, { name, amount }: { name: string; amount: string }) => {
+        const row = document.createElement(tag), what = document.createElement("span"), cost = document.createElement("strong");
+        what.textContent = name;
+        cost.textContent = amount;
+        row.append(what, " ", cost);
+        return row;
+      };
+      prices.replaceChildren(
+        ...jobsFor(tooth).map((job) => {
+          if (!job.parts) return line("li", job);
+          const item = document.createElement("li"), more = document.createElement("details"), steps = document.createElement("ul");
+          more.name = "reszletek";
+          more.addEventListener("toggle", () => mouth?.follow());
+          steps.append(...job.parts.map((part) => line("li", part)));
+          more.append(line("summary", job), steps);
+          item.append(more);
+          return item;
+        }),
+      );
+      if (focus || !select.offsetParent) name.focus({ preventScroll: true });
+    } else if (had && focus) select.focus({ preventScroll: true });
+    mouth?.pick(tooth?.fdi ?? null);
+  }
+
+  select.addEventListener("change", () => show(toothByFdi(+select.value)));
+  $("back").addEventListener("click", () => show(undefined, true));
+  root.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && current) show(undefined, true);
+  });
+  root.addEventListener("pointermove", (e) => {
+    tip.style.translate = `${e.clientX - root.getBoundingClientRect().left}px ${e.clientY - root.getBoundingClientRect().top}px`;
+  });
+  const linked = toothByFdi(+(location.hash.match(/^#fog-(\d\d)$/)?.[1] ?? 0));
+  if (linked) {
+    show(linked);
+    root.scrollIntoView({ behavior: "instant" });
+  }
+
+  const start = async () => {
+    try {
+      const create = root.dataset.view === "film" ? (await import("../lib/film")).createFilm : (await import("../lib/mouth")).createMouth;
+      mouth = create({
+        canvas: root.querySelector("canvas")!,
+        stage: root,
+        slot: () => slot.getBoundingClientRect(),
+        onPick: (tooth) => show(tooth, true),
+        onHover: (tooth) => {
+          tip.textContent = tooth?.name ?? "";
+          tip.classList.toggle("on", !!tooth);
+        },
+        onReady: () => root.classList.add("ready"),
+      });
+      if (current) mouth.pick(current.fdi);
+    } catch (error) {
+      // No WebGL: the list of teeth below does the same job.
+      console.warn("3D is off:", error);
+      root.classList.add("flat");
+    }
+  };
+  // Further down the page it can wait until someone is near.
+  new IntersectionObserver(([entry], seen) => {
+    if (!entry.isIntersecting) return;
+    seen.disconnect();
+    if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 600 });
+    else setTimeout(start, 150);
+  }, { rootMargin: "60%" }).observe(root);
+</script>
+
+<style>
+  .mouth {
+    --ring-x: 46px; --ring-top: 132px; --ring-bottom: 168px;
+    position: relative; isolation: isolate; overflow: clip;
+    height: calc(100svh - 0px); min-height: 41rem; max-height: 60rem;
+    display: grid; place-items: center;
+    background: var(--color-apricot);
+  }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .inside { width: calc(100% - 2 * var(--ring-x) - 74px); margin-top: calc(var(--ring-top) - var(--ring-bottom)); text-align: center; }
+  .ask-title { font-size: clamp(3.1rem, 15.5vw, 4.6rem); font-weight: var(--weight-display, 780); line-height: 0.9; letter-spacing: -0.05em; }
+  .hint { margin: 1.1rem auto 0; font-size: 1.0625rem; line-height: 1.45; max-width: 27rem; font-weight: 500; }
+  .ask-act { display: none; }
+  .has-tooth .inside { width: min(100% - 3.75rem, 24rem); }
+  .slot { height: clamp(5.5rem, 16svh, 9.5rem); margin-inline: auto; width: 9rem; margin-bottom: 0.75rem; }
+  .tooth-name { font-size: 1.45rem; line-height: 1.05; outline: none; }
+  .jobs { margin-top: 0.6rem; font-size: 1.0625rem; line-height: 1.35; }
+  .jobs :global(:is(summary, li:not(:has(details)))) { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 0.4rem; padding-block: 0.24rem; text-align: left; }
+  .jobs :global(strong) { font-weight: 700; font-variant-numeric: tabular-nums; margin-left: auto; white-space: nowrap; }
+  .jobs :global(summary) { list-style: none; border-radius: 0.4rem; }
+  .jobs :global(summary::-webkit-details-marker) { display: none; }
+  .jobs :global(summary span) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .jobs :global(summary span::after) { content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin: 0 0.1em 0.18em 0.35em; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate 0.2s; }
+  .jobs :global([open] summary span::after) { rotate: 225deg; margin-bottom: -0.05em; }
+  .jobs :global(details ul) { padding: 0.15rem 0 0.35rem 0.9rem; font-size: 0.9375rem; }
+  .jobs :global(details strong) { font-weight: 550; }
+  .jobs :global(details summary strong) { font-weight: 700; }
+  .fine { font-size: 0.9375rem; line-height: 1.35; margin-top: 0.5rem; }
+  .sheet { position: relative; isolation: isolate; }
+  .sheet::before { content: ""; position: absolute; z-index: -1; inset: -0.4rem -0.5rem; border-radius: 1.25rem; background: color-mix(in oklab, var(--color-apricot) 88%, transparent); }
+  .answer-act .btn { min-height: 2.9rem; font-size: 1rem; }
+  .answer-act [data-book] { display: none; }
+  .pick { position: absolute; bottom: 5.6rem; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 0.75rem; font-size: var(--text-small); font-weight: 550; white-space: nowrap; }
+  .pick span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pick select { font-size: 1rem; font-weight: 600; min-height: 2.9rem; padding: 0 1.1rem; border-radius: 99px; background-color: color-mix(in oklab, var(--color-ink) 10%, transparent); color: var(--color-ink); }
+  .tip { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; padding: 0.4rem 0.85rem; margin: 1.4rem 0 0 1rem; border-radius: 99px; background: var(--color-ink); color: var(--color-on-ink); font-size: var(--text-small); font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity 0.15s; }
+  .tip.on { opacity: 1; }
+
+  .flat .slot { display: none; }
+  .mouth.flat .answer:not([hidden]) { grid-template-columns: minmax(0, 25rem); }
+  @media (width < 48rem) {
+    .has-tooth .pick { display: none; }
+    .answer:has([open]) .slot { height: 5rem; }
+  }
+  @media (width < 24rem) { .has-tooth .inside { width: calc(100% - 3.5rem); } .jobs { font-size: 1rem; } }
+  @media (width >= 48rem) {
+    .mouth { --ring-x: 92px; --ring-top: 160px; --ring-bottom: 150px; min-height: 44rem; max-height: 68rem; }
+    .inside, .has-tooth .inside { width: auto; max-width: 62vw; }
+    .ask-title { font-size: clamp(4.5rem, 9.4vw, 9.5rem); }
+    .hint { font-size: var(--text-lead); max-width: 34rem; margin-top: 1.6rem; }
+    .ask-act { display: flex; justify-content: center; gap: 0.75rem; margin-top: 1.9rem; }
+    .answer:not([hidden]) { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 25rem); gap: 2.5rem; align-items: center; text-align: left; }
+    .slot { width: 100%; height: min(24rem, 46svh); margin: 0; }
+    .tooth-name { font-size: clamp(2rem, 3vw, 3rem); line-height: 0.98; }
+    .jobs { font-size: 1.125rem; margin-top: 1.1rem; }
+    .jobs :global(:is(summary, li:not(:has(details)))) { padding-block: 0.4rem; }
+    .jobs :global(details li:not(:has(details))) { padding-block: 0.15rem; }
+    .fine { font-size: 0.9375rem; margin-top: 0.8rem; max-width: 24rem; }
+    .answer-act { display: flex; gap: 0.5rem; margin-top: 1.2rem; }
+    .answer-act [data-book] { display: inline-flex; }
+    .pick { bottom: 1.6rem; }
+    .pick span { position: static; width: auto; height: auto; clip-path: none; }
+  }
+  @media (width >= 48rem) and (width < 64rem) {
+    .answer:not([hidden]) { grid-template-columns: 9.5rem minmax(0, 18rem); gap: 1.75rem; }
+    .jobs { font-size: 1rem; }
+    .answer-act [data-book] { display: none; }
+    .answer-act .btn-plain { padding-inline: 0; }
+    .pick { bottom: 6rem; }
+    .mouth { --ring-bottom: 210px; }
+  }
+</style>

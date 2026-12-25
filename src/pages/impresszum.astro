@@ -1,0 +1,9 @@
+---
+import Doc from "../layouts/Doc.astro";
+import { clinic, tel } from "../data/clinic";
+---
+<Doc title="Impresszum" description="A Vera Dent fogászat üzemeltetőjének adatai.">
+  <p><strong>Dr. Hammersberg Vera ev.</strong><br />Székhely: 1043 Budapest, Nyár u. 11.<br />Adószám: {clinic.tax}<br />E-mail: <a class="link" href={`mailto:${clinic.email}`}>{clinic.email}</a><br />Telefon: <a class="link" href={tel(clinic.phone)}>{clinic.phone}</a></p>
+  <h2>Tárhely</h2>
+  <p>Cloudflare, Inc.<br />101 Townsend St, San Francisco, CA 94107, USA</p>
+</Doc>

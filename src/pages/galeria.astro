@@ -1,0 +1,62 @@
+---
+import { Image } from "astro:assets";
+import Page from "../layouts/Page.astro";
+import Smile from "../components/Smile.astro";
+import eset1 from "../assets/photos/eset-1.jpg";
+import eset2 from "../assets/photos/eset-2.jpg";
+import xray from "../assets/photos/eset-rontgen.jpg";
+import lampa from "../assets/photos/munka-lampa.jpg";
+import kezeles from "../assets/photos/munka-kezeles.jpg";
+import rontgen from "../assets/photos/rontgen.jpg";
+import rendelo from "../assets/photos/rendelo.jpg";
+import viki from "../assets/photos/viki.jpg";
+import varo from "../assets/photos/varo.jpg";
+const room = [
+  [rendelo, "A rendelő két türkiz kezelőszékkel", "A rendelő", "w"],
+  [viki, "Viki, az asszisztens, kék munkaruhában", "Viki, az asszisztensünk", "t"],
+  [kezeles, "Dr. Hammersberg Vera egy páciens fogát kezeli", "Kezelés közben", "w"],
+  [varo, "A váróterem székekkel és kis asztallal", "A váró", "n"],
+  [rontgen, "Vera röntgenfelvételt készít", "Röntgen a székben", "n"],
+  [lampa, "Vera nagyítós szemüvegben dolgozik", "Nagyítós szemüveggel", "w"],
+] as const;
+---
+<Page title="Munkáink és a rendelő képekben | Vera Dent, Újpest" description="Előtte és utána képek: koronák az elülső fogakon, ideiglenes híd, gyökértömés. És a Nyár utcai rendelő, belülről.">
+  <div class="wrap top"><h1>Munkáink</h1><p>Koronák az elülső fogakon. Húzza el a képet.</p></div>
+  <Smile />
+  <div class="wrap cases">
+    <figure><Image src={eset2} alt="Fent sérült felső fogak, lent ugyanaz a mosoly ideiglenes híddal" widths={[500, 810]} sizes="(width < 48rem) 100vw, 30vw" /><figcaption>Ideiglenes híd</figcaption></figure>
+    <figure><Image src={eset1} alt="Fent letört, kopott metszőfogak, lent a kész koronák" widths={[500, 810]} sizes="(width < 48rem) 100vw, 30vw" /><figcaption>Koronák letört fogakra</figcaption></figure>
+    <figure><Image src={xray} alt="Három röntgenfelvétel ugyanarról a gyökérkezelt fogról" widths={[500, 1003]} sizes="(width < 48rem) 100vw, 30vw" /><figcaption>Egy gyökértömés és öt hónap</figcaption></figure>
+  </div>
+  <section class="room" aria-labelledby="rendelo">
+    <div class="wrap">
+      <h2 id="rendelo">Itt dolgozunk</h2>
+      <div class="grid">
+        {room.map(([src, alt, text, size]) => (
+          <figure class={size}><Image src={src} alt={alt} widths={[600, 1200, 1600]} sizes="(width < 48rem) 100vw, 60vw" /><figcaption>{text}</figcaption></figure>
+        ))}
+      </div>
+    </div>
+  </section>
+</Page>
+<style>
+  .top { padding-block: clamp(2.5rem, 6vw, 5rem) 2.5rem; font-size: var(--text-lead); }
+  h1 { font-size: var(--text-display); margin-bottom: 1.2rem; }
+  .cases { display: grid; gap: 2rem; padding-block: clamp(3rem, 6vw, 6rem); }
+  figure :global(img) { width: 100%; height: auto; border-radius: 1.5rem; object-fit: cover; }
+  .cases :global(img) { aspect-ratio: 810 / 1440; }
+  figcaption { margin-top: 0.7rem; font-weight: 600; }
+  .room { background: var(--color-blind); padding-block: clamp(4rem, 9vw, 8rem); }
+  h2 { font-size: var(--text-h2); margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .grid { display: grid; gap: 2rem; }
+  .grid :global(img) { aspect-ratio: 3 / 2; }
+  .grid .t :global(img) { aspect-ratio: 4 / 5; object-position: 50% 25%; }
+  @media (width >= 48rem) {
+    .cases { grid-template-columns: repeat(3, 1fr); }
+    .grid { grid-template-columns: repeat(12, 1fr); gap: 2.5rem 1.5rem; }
+    .w { grid-column: span 8; } .t { grid-column: span 4; } .n { grid-column: span 4; }
+    .grid figure { display: flex; flex-direction: column; }
+    .grid figure :global(img) { flex: 1; min-height: 0; height: 0; }
+    .grid .w :global(img) { height: auto; }
+  }
+</style>

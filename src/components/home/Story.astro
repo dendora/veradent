@@ -1,0 +1,34 @@
+---
+import { Image } from "astro:assets";
+import lampa from "../../assets/photos/munka-lampa.jpg";
+import portre from "../../assets/photos/vera-portre.jpg";
+---
+<section class="vera" aria-labelledby="vera">
+  <Image src={lampa} alt="Dr. Hammersberg Vera nagyítós szemüvegben kezel egy pácienst az újpesti rendelőben" widths={[750, 1200, 1800, 2400]} sizes="100vw" class="vera-photo" quality={78} />
+  <div class="wrap vera-text">
+    <h2 id="vera">Édesanyám nyomdokaiba léptem</h2>
+    <div class="vera-story">
+      <Image src={portre} alt="Dr. Hammersberg Vera portréja" width={320} height={320} class="face" />
+      <div>
+        <p>2004-ben diplomáztam a Semmelweis Egyetemen, és a család újpesti magánrendelőjében kezdtem dolgozni. 2007-ben szakvizsgáztam konzerváló fogászatból és fogpótlástanból.</p>
+        <p>Ma is itt várom a betegeimet, korrekt árakkal és jó hangulatban.</p>
+        <p class="sign">Dr. Hammersberg Vera, fogszakorvos</p>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  h2 { font-size: var(--text-h2); }
+  .vera { background: var(--color-paper); }
+  .vera :global(.vera-photo) { width: 100%; height: clamp(24rem, 62vw, 52rem); object-fit: cover; object-position: 72% 30%; }
+  .vera-text { padding-block: clamp(3rem, 7vw, 6.5rem) clamp(4rem, 8vw, 8rem); display: grid; gap: 2.5rem; }
+  .vera-story { display: grid; gap: 1.5rem; font-size: var(--text-lead); line-height: 1.5; }
+  .vera-story p + p { margin-top: 1rem; }
+  .vera-story .sign { font-weight: 650; font-size: var(--text-body); }
+  .vera-story :global(.face) { width: 7.5rem; height: 7.5rem; border-radius: 50%; object-fit: cover; }
+  @media (width >= 64rem) {
+    .vera-text { grid-template-columns: 6fr 6fr; gap: 5rem; align-items: start; }
+    .vera-story { grid-template-columns: auto 1fr; gap: 2.25rem; }
+    .vera-story :global(.face) { width: 10rem; height: 10rem; }
+  }
+</style>

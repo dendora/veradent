@@ -1,0 +1,77 @@
+---
+import { Image } from "astro:assets";
+import { clinic, tel } from "../../data/clinic";
+import portre from "../../assets/photos/vera-portre.jpg";
+import kezeles from "../../assets/photos/munka-kezeles.jpg";
+import rendelo from "../../assets/photos/rendelo.jpg";
+import bejarat from "../../assets/photos/bejarat.jpg";
+import viki from "../../assets/photos/viki.jpg";
+// Sizes are in hundredths of the hero's average side. The rings are a, b, c from the outside in.
+const photos = [
+  { src: kezeles, size: 22, at: "28% 30%" },
+  { src: viki, size: 18, at: "50% 22%" },
+  { src: rendelo, size: 19, at: "40% 60%" },
+  { src: bejarat, size: 16, at: "30% 60%" },
+];
+const rings = [
+  "p1 17", "p2 14", "p3 15.5", "p4 12", "p5 13", "p6 10.5", "p1 8", "p3 9", "p2 7", "p5 8.5", "p4 6.5", "p6 6", "p2 10", "p1 5", "p3 5.5", "p5 4.5", "p4 4", "p2 4.2", "p6 3.6",
+].map((r) => r.split(" "));
+---
+<section class="dots" aria-labelledby="udv" data-dots>
+  <div class="dots-text" data-text>
+    <h1 id="udv">Jó napot, Vera vagyok.</h1>
+    <p>Dr. Hammersberg Vera, fogszakorvos Újpesten. Korrekt árakkal és jó hangulatban várom a Nyár utcában.</p>
+    <div class="dots-act">
+      <a href="/bejelentkezes" class="btn">Időpontot kérek</a>
+      <a href={tel(clinic.phone)} class="btn btn-plain">{clinic.phone}</a>
+    </div>
+  </div>
+  <div class="pit" data-pit>
+    {photos.map((p) => (
+      <span class="dot dot-photo" data-dot={p.size} aria-hidden="true">
+        <Image src={p.src} alt="" width={420} height={420} style={`object-position: ${p.at}`} draggable="false" loading="eager" />
+      </span>
+    ))}
+    {rings.map(([c, size]) => <span class:list={["dot", c]} data-dot={size} aria-hidden="true"></span>)}
+    <div class="dots-face" data-face>
+      <Image src={portre} alt="Dr. Hammersberg Vera mosolyog, színes pöttyös munkaruhában" widths={[420, 700, 1092]} sizes="(width < 64rem) 70vw, 36rem" loading="eager" fetchpriority="high" draggable="false" />
+    </div>
+  </div>
+</section>
+<script>
+  import { pour } from "../../lib/dots";
+  const root = document.querySelector<HTMLElement>("[data-dots]")!;
+  const $ = (name: string) => root.querySelector<HTMLElement>(`[data-${name}]`)!;
+  pour($("pit"), $("face"), $("text"));
+</script>
+<style>
+  .dots { position: relative; isolation: isolate; overflow: clip; height: 100svh; min-height: 44rem; max-height: 64rem; background: var(--color-paper); }
+  .dots-text { position: absolute; z-index: 1; left: 1.25rem; right: 1.25rem; top: 5.6rem; pointer-events: none; }
+  .dots-text a { pointer-events: auto; }
+  h1 { font-size: clamp(3.3rem, 16.4vw, 5rem); line-height: 0.88; letter-spacing: -0.045em; }
+  .dots-text p { font-size: 1.125rem; line-height: 1.4; font-weight: 500; margin-top: 1rem; max-width: 30rem; }
+  .dots-act { display: none; }
+  .pit { --floor: 76px; --roof: 84px; position: absolute; inset: 0; user-select: none; }
+  .pit:global(.holding) { cursor: grabbing; }
+  .dot { position: absolute; left: 0; top: 0; border-radius: 50%; transform: scale(0); will-change: transform; cursor: grab;
+    background: radial-gradient(circle closest-side, var(--c) 26%, var(--b) 27% 58%, var(--a) 59%); }
+  .dot-photo { overflow: hidden; background: var(--color-blind); }
+  .dot :global(img) { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .p1 { --a: #ef5fa2; --b: #ffd2e5; --c: #232a5c; }
+  .p2 { --a: #00857a; --b: #d7dc4a; --c: #00857a; }
+  .p3 { --a: #5a67bd; --b: #a9dfe2; --c: #ef5fa2; }
+  .p4 { --a: #a9dfe2; --b: #ffffff; --c: #5a67bd; }
+  .p5 { --a: #d7dc4a; --b: #d7dc4a; --c: #7b3f8c; }
+  .p6 { --a: #7b3f8c; --b: #ef5fa2; --c: #ffd2e5; }
+  .dots-face { position: absolute; left: 50%; bottom: 7.6rem; width: min(66vw, 40svh); aspect-ratio: 1; translate: -50% 0; padding: 3.2%; border-radius: 50%; background: #ef5fa2; }
+  .dots-face :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: clamp(8px, 1vw, 16px) solid #ffd2e5; pointer-events: none; }
+  @media (width >= 64rem) {
+    .dots { min-height: 40rem; }
+    .dots-text { left: max(3.5rem, (100vw - 84rem) / 2); right: auto; width: min(50vw, 50rem); top: clamp(7rem, 17svh, 12rem); }
+    h1 { font-size: clamp(5rem, 8.4vw, 8.4rem); }
+    .dots-text p { font-size: var(--text-lead); margin-top: 1.6rem; max-width: 27rem; }
+    .dots-act { display: flex; gap: 0.75rem; margin-top: 1.8rem; }
+    .pit { --floor: 0px; }
+    .dots-face { left: auto; translate: none; right: max(11vw, (100vw - 82rem) / 2); bottom: 13svh; width: min(33vw, 58svh, 34rem); }
+  }
+</style>

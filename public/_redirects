@@ -1,0 +1,11 @@
+/prices /arlista 301
+/pictures /galeria 301
+/altat /szolgaltatasok/altatasos-fogaszat 301
+/album/munkaim /galeria 301
+/album/galeria /galeria 301
+/galeria/galeria-munkaim /galeria 301
+/adatvedelem.html /adatvedelem 301
+/impresszum.html /impresszum 301
+/cookie.html /cookie 301
+/docs/gdpr/adatkezelesi_szabalyzat.pdf /docs/adatkezelesi-szabalyzat.pdf 301
+/asset/fajl/* /docs/:splat 301

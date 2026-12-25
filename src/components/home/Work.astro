@@ -1,0 +1,20 @@
+---
+import Smile from "../Smile.astro";
+---
+<section class="work" aria-labelledby="munka">
+  <div class="wrap work-head">
+    <h2 id="munka">Ugyanaz a mosoly, új koronákkal</h2>
+    <p>Húzza el a képet, és nézze meg a különbséget.</p>
+  </div>
+  <Smile />
+  <slot />
+</section>
+<style>
+  h2 { font-size: var(--text-h2); }
+  .work { background: var(--color-apricot-soft); padding-top: clamp(4rem, 9vw, 8rem); }
+  .work-head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); font-size: var(--text-lead); }
+  .work-head h2 { max-width: 15ch; }
+  @media (width >= 64rem) {
+    .work-head { grid-template-columns: 1fr auto; align-items: end; }
+  }
+</style>

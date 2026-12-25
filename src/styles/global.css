@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/standard.css";
+@import "@fontsource-variable/figtree/wght.css";
+@import "@fontsource-variable/gabarito/wght.css";
+@import "@fontsource-variable/geologica/wght.css";
+
+@import "./looks/pottyos.css";
+@import "./looks/rontgen.css";
+
+/* Colours are taken from the surgery: apricot wall, teal chairs, blue blinds. */
+@theme {
+  --color-apricot: #ffb183;
+  --color-apricot-soft: #ffd9bf;
+  --color-ink: #07383a;
+  --color-ink-soft: #3a5f60;
+  --color-teal: #0b7a72;
+  --color-deep: #0a4446;
+  --color-deep-soft: #b9dad4;
+  --color-blind: #cfe3f0;
+  --color-paper: #ffffff;
+  /* Raised surfaces, and text on filled ones: a dark look turns these over. */
+  --color-card: #ffffff;
+  --color-on-ink: #ffffff;
+  --color-on-deep: #ffffff;
+  --color-tint-on-deep: #ffb183;
+  --color-error: #9c1c15;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --text-display: clamp(3.25rem, 1.6rem + 6.6vw, 8.5rem);
+  --text-h2: clamp(2.4rem, 1.6rem + 3.4vw, 5rem);
+  --text-h3: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem);
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.9375rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--color-ink);
+    background: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display {
+    font-family: var(--font-display);
+    font-weight: var(--weight-display, 700);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  h3 { line-height: 1.15; letter-spacing: -0.02em; }
+  p, li, dd { text-wrap: pretty; }
+  a, button, summary, select, input, textarea, label { touch-action: manipulation; }
+  button, summary, select { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; border-radius: 6px; }
+  .on-deep :focus-visible { outline-color: var(--color-on-deep); }
+  ::selection { background: var(--color-ink); color: var(--color-on-ink); }
+}
+
+@layer components {
+  .wrap { width: min(100% - 2.5rem, 84rem); margin-inline: auto; }
+  @media (width >= 64rem) { .wrap { width: min(100% - 7rem, 84rem); } }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    min-height: 3.5rem; padding: 0.75rem 1.75rem; border-radius: 999px;
+    background: var(--btn, var(--color-ink)); color: var(--color-on-ink);
+    font-weight: 650; font-size: 1.0625rem; line-height: 1.2; white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s, scale 0.3s var(--ease-out);
+  }
+  .btn:hover { background: var(--btn-hover, var(--color-teal)); }
+  .btn:active { scale: 0.97; }
+  .btn-light { background: var(--color-card); color: var(--color-ink); }
+  .btn-light:hover { background: var(--color-apricot-soft); }
+  .btn-plain { background: transparent; color: inherit; padding-inline: 0.75rem; text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 2px; }
+  .btn-plain:hover { background: transparent; text-decoration-thickness: 4px; }
+
+  .link { font-weight: 650; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .link:hover { text-decoration-thickness: 4px; }
+
+  .prose { max-width: 42rem; }
+  .prose > * + * { margin-top: 1.1rem; }
+  .prose h2 { font-size: var(--text-h3); margin-top: 3rem; line-height: 1.15; letter-spacing: -0.02em; }
+  .prose ul { padding-left: 1.2rem; list-style: disc; }
+  .prose li + li { margin-top: 0.4rem; }
+  .skip { position: fixed; left: 1rem; top: -5rem; z-index: 100; }
+  .skip:focus { top: 1rem; }
+}

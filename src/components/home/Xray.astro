@@ -1,0 +1,23 @@
+---
+import { Image } from "astro:assets";
+import rontgen from "../../assets/photos/eset-rontgen.jpg";
+const { level = 3 } = Astro.props;
+const Title = `h${level}` as "h3";
+---
+  <div class="wrap xray">
+    <Image src={rontgen} alt="Három röntgenfelvétel ugyanarról a gyökérkezelt fogról" widths={[480, 900]} sizes="(width < 64rem) 90vw, 40rem" />
+    <div>
+      <Title class="xray-title">Egy gyökértömés és öt hónap</Title>
+      <p>Három röntgenfelvétel ugyanarról a gyökérkezelt fogról.</p>
+      <a href="/galeria" class="link">További munkáink</a>
+    </div>
+  </div>
+<style>
+  .xray { display: grid; gap: 2rem; padding-block: clamp(3rem, 7vw, 7rem); align-items: center; }
+  .xray :global(img) { width: 100%; max-width: 30rem; height: auto; border-radius: 1.5rem; }
+  .xray-title { font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.9rem); line-height: 1.02; letter-spacing: -0.03em; }
+  .xray p { margin-block: 1rem 1.4rem; font-size: var(--text-lead); line-height: 1.5; max-width: 32rem; }
+  @media (width >= 64rem) {
+    .xray { grid-template-columns: 30rem 1fr; gap: 5rem; }
+  }
+</style>

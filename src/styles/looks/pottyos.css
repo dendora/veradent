@@ -1,0 +1,71 @@
+/* Pöttyös: Vera's scrubs. White cloth, teal side panel, pink mask, rings of colour. */
+[data-look="pottyos"] {
+  --color-apricot: #a9dfe2;
+  --color-apricot-soft: #ffe2ee;
+  --color-ink: #232a5c;
+  --color-ink-soft: #545a86;
+  --color-teal: #c4186b;
+  --color-deep: #00706a;
+  --color-deep-soft: #d3f3ee;
+  --color-blind: #e4f5f4;
+  --color-tint-on-deep: #e3e76a;
+  --btn: #c4186b;
+  --btn-hover: #232a5c;
+  --font-display: "Gabarito Variable", system-ui, sans-serif;
+}
+[data-look="pottyos"] .btn-light { --btn-hover: var(--color-card); color: var(--color-ink); }
+
+/* Treatments as the big dots of the print. */
+[data-look="pottyos"] .treat { padding-block: clamp(4rem, 8vw, 7rem) clamp(5rem, 9vw, 8rem); }
+[data-look="pottyos"] .treat ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-inline: -0.6rem; }
+[data-look="pottyos"] .treat li a {
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.4rem; text-align: center;
+  aspect-ratio: 1; margin: 0; padding: 8%; border-radius: 50%; background: var(--dot); color: var(--on, var(--color-ink));
+  box-shadow: 0 0 0 0 var(--ring); transition: box-shadow 0.5s var(--ease-out), scale 0.5s var(--ease-out);
+}
+[data-look="pottyos"] .treat li:nth-child(even) { translate: 0 22%; }
+[data-look="pottyos"] .treat ul { padding-bottom: 5.5rem; }
+[data-look="pottyos"] .treat li a:hover { background: var(--dot); scale: 0.93; box-shadow: 0 0 0 1.1rem var(--ring); }
+[data-look="pottyos"] .t-name { font-size: clamp(1.18rem, 5.3vw, 1.9rem); line-height: 1; letter-spacing: -0.02em; }
+[data-look="pottyos"] .t-line { display: none; }
+[data-look="pottyos"] .t-price { font-size: clamp(0.875rem, 3.6vw, 1.05rem); white-space: normal; text-align: center; line-height: 1.2; }
+[data-look="pottyos"] .treat li:nth-child(1) { --dot: #ff9cc7; --ring: #ffe2ee; }
+[data-look="pottyos"] .treat li:nth-child(2) { --dot: #d7dc4a; --ring: #f3f5c4; }
+[data-look="pottyos"] .treat li:nth-child(3) { --dot: #00706a; --ring: #a9dfe2; --on: #fff; }
+[data-look="pottyos"] .treat li:nth-child(4) { --dot: #a9dfe2; --ring: #e4f5f4; }
+[data-look="pottyos"] .treat li:nth-child(5) { --dot: #4b57ab; --ring: #cdd2f1; --on: #fff; }
+[data-look="pottyos"] .treat li:nth-child(6) { --dot: #ffd2e5; --ring: #ff9cc7; }
+[data-look="pottyos"] .treat li:nth-child(7) { --dot: #d7dc4a; --ring: #a9dfe2; }
+[data-look="pottyos"] .treat li:nth-child(8) { --dot: #7b3f8c; --ring: #ffd2e5; --on: #fff; }
+
+[data-look="pottyos"] .vera { overflow: clip; }
+[data-look="pottyos"] .vera .face { display: none; }
+[data-look="pottyos"] .vera .vera-photo { width: 112vw; max-width: none; height: 112vw; margin: 4rem 0 0 -22vw; border-radius: 50%; object-position: 88% 30%; box-shadow: 0 0 0 1.4rem #d7dc4a; }
+
+[data-look="pottyos"] .fear { position: relative; isolation: isolate; overflow: clip; }
+[data-look="pottyos"] .fear::before {
+  content: ""; position: absolute; z-index: -1; right: -18rem; top: 50%; width: 62rem; aspect-ratio: 1; translate: 0 -50%; border-radius: 50%;
+  background: radial-gradient(circle closest-side, #00807a 30%, #00706a 31% 52%, #00807a 53% 74%, #00706a 75% 88%, #00807a 89%);
+}
+[data-look="pottyos"] .first li::before {
+  display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; font-size: 1.7rem; line-height: 1; letter-spacing: 0; background: #ff9cc7; color: var(--color-ink);
+}
+[data-look="pottyos"] .first li { grid-template-columns: 4.6rem 1fr; }
+[data-look="pottyos"] .first li:nth-child(2)::before { background: #d7dc4a; }
+[data-look="pottyos"] .first li:nth-child(3)::before { background: #a9dfe2; }
+[data-look="pottyos"] .door { background: #d7dc4a; }
+[data-look="pottyos"] .door-text { padding-bottom: 5rem; }
+
+@media (width >= 64rem) {
+  [data-look="pottyos"] .treat ul { grid-template-columns: repeat(4, 1fr); gap: 1.6rem; margin-inline: 0; padding-bottom: 7rem; }
+  [data-look="pottyos"] .t-name { font-size: clamp(1.6rem, 2.3vw, 2.35rem); }
+  [data-look="pottyos"] .t-line { display: block; color: inherit; font-size: var(--text-small); line-height: 1.3; max-width: 13rem; }
+  [data-look="pottyos"] .t-price { font-size: 1.125rem; margin-top: 0.3rem; }
+  [data-look="pottyos"] .vera { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-block: 6rem; }
+  [data-look="pottyos"] .vera .vera-photo { width: 54vw; height: 54vw; margin: 0 0 0 -9vw; }
+  [data-look="pottyos"] .vera-text { grid-template-columns: 1fr; width: auto; margin: 0; padding: 0 3.5rem 0 5rem; gap: 2rem; }
+  [data-look="pottyos"] .week li { aspect-ratio: 1; border-radius: 50%; align-content: center; text-align: center; padding: 0; }
+  [data-look="pottyos"] .week .day { margin-bottom: 0.4rem; }
+  [data-look="pottyos"] .week ol { gap: 1.2rem; }
+  [data-look="pottyos"] .door img { border-radius: 0 50vw 50vw 0; }
+}

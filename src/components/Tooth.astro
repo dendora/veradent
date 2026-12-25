@@ -1,0 +1,8 @@
+---
+/** The brush-drawn tooth from the practice's own logo, in the text colour. */
+import logo from "../assets/logo-jel.png";
+---
+<span class="mark" style={`--mark: url("${logo.src}"); aspect-ratio: ${logo.width} / ${logo.height}`}></span>
+<style>
+  .mark { display: inline-block; height: 2.1rem; background: currentColor; mask: var(--mark) center / contain no-repeat; }
+</style>

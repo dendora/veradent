@@ -1,0 +1,37 @@
+---
+import { Image } from "astro:assets";
+import Page from "../layouts/Page.astro";
+import Week from "../components/Week.astro";
+import { clinic, tel } from "../data/clinic";
+import bejarat from "../assets/photos/bejarat.jpg";
+---
+<Page title="Elérhetőség és rendelési idő, Újpest | Vera Dent" description="Vera Dent fogászat: 1043 Budapest, Nyár utca 11., fsz. 1. Rendelés hétfőn és szerdán 9:00–15:00. Telefon: +36 1 369 7871.">
+  <div class="wrap grid">
+    <div>
+      <h1>Itt talál minket</h1>
+      <dl>
+        <div><dt>Cím</dt><dd>{clinic.city}<br />{clinic.street}</dd></div>
+        <div><dt>Dr. Hammersberg Vera</dt><dd><a class="link" href={tel(clinic.phone)}>{clinic.phone}</a><br /><a class="link" href={tel(clinic.mobile)}>{clinic.mobile}</a></dd></div>
+        <div><dt>Dr. Mezei Márta</dt><dd><a class="link" href={tel(clinic.phone)}>{clinic.phone}</a></dd></div>
+        <div><dt>E-mail</dt><dd><a class="link" href={`mailto:${clinic.email}`}>{clinic.email}</a></dd></div>
+      </dl>
+      <a href={clinic.map} class="btn" rel="noopener">Útvonal a Google Térképen</a>
+    </div>
+    <figure>
+      <Image src={bejarat} alt="A Nyár utca 11. bejárata: sárga fal, néhány lépcső, fehér üvegajtó" widths={[750, 1200, 1920]} sizes="(width < 64rem) 100vw, 55vw" loading="eager" />
+      <figcaption>Ezt az ajtót keresse. Újpest-Központtól gyalog néhány perc.</figcaption>
+    </figure>
+  </div>
+  <section class="when" aria-label="Rendelési idő"><div class="wrap"><Week /></div></section>
+</Page>
+<style>
+  .grid { display: grid; gap: 3rem; padding-block: clamp(2.5rem, 6vw, 5rem) clamp(4rem, 8vw, 7rem); }
+  h1 { font-size: clamp(3rem, 1.6rem + 5vw, 6.5rem); max-width: 8ch; }
+  dl { display: grid; gap: 1.2rem; margin-block: 2.2rem; }
+  dt { color: var(--color-ink-soft); font-size: var(--text-small); }
+  dd { font-size: var(--text-lead); overflow-wrap: anywhere; }
+  figure :global(img) { width: 100%; height: auto; border-radius: 1.75rem; }
+  figcaption { margin-top: 0.8rem; font-weight: 600; }
+  .when { background: var(--color-blind); padding-block: clamp(4rem, 9vw, 8rem); }
+  @media (width >= 64rem) { .grid { grid-template-columns: 5fr 7fr; gap: 4rem; align-items: center; } }
+</style>

@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "veradent",
+  "account_id": "1fdf8765193b637077421c8e9e090ea0",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  // The preview address. The real domain is added here on launch day.
+  "routes": [{ "pattern": "uj.veradent.hu", "custom_domain": true }],
+  "workers_dev": false,
+  "send_email": [{ "name": "EMAIL" }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+  // dendora.hu can already send mail. Sending from veradent.hu adds DNS records with a strict DMARC rule: check the practice's own mail first.
+  "vars": { "MAIL_FROM": "noreply@dendora.hu", "MAIL_TO": "veradentfogaszat@gmail.com" },
+  "observability": { "enabled": true }
+}

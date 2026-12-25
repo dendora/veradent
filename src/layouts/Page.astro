@@ -1,0 +1,69 @@
+---
+import "../styles/global.css";
+import latin from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2?url";
+import gabarito from "@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2?url";
+import geologica from "@fontsource-variable/geologica/files/geologica-latin-wght-normal.woff2?url";
+import LookSwitch from "../components/LookSwitch.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { clinic } from "../data/clinic";
+import type { Look } from "../data/looks";
+
+type Props = { title: string; description: string; tone?: "apricot" | "paper"; bare?: boolean; schema?: object;
+  /** Set on the three homepages; the other pages keep the look the visitor came with. */
+  look?: Look };
+const { title, description, tone = "paper", bare = false, schema, look } = Astro.props;
+const path = Astro.url.pathname.replace(/(\/index)?\.html$/, "").replace(/(.)\/$/, "$1") || "/";
+const canonical = new URL(look ? "/" : path, Astro.site);
+const font = { mosoly: latin, pottyos: gabarito, rontgen: geologica };
+const bar = look ? { mosoly: "#ffb183", pottyos: "#ffffff", rontgen: "#06161f" }[look] : "#ffffff";
+// Anything that is not the real domain is a preview and stays out of search.
+const live = Astro.site?.hostname === "veradent.hu";
+const dentist = {
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "@id": "https://veradent.hu/#rendelo",
+  name: `${clinic.name} – ${clinic.doctor}`,
+  url: "https://veradent.hu/",
+  image: new URL("/og.jpg", Astro.site).href,
+  telephone: clinic.phone,
+  email: clinic.email,
+  address: { "@type": "PostalAddress", streetAddress: clinic.street, postalCode: "1043", addressLocality: "Budapest", addressCountry: "HU" },
+  geo: { "@type": "GeoCoordinates", latitude: clinic.geo.lat, longitude: clinic.geo.lng },
+  hasMap: clinic.map,
+  sameAs: [clinic.facebook],
+  openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Wednesday"], opens: "09:00", closes: "15:00" }],
+};
+---
+<!doctype html>
+<html lang="hu" data-look={look}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!live && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <script is:inline src="/look.js"></script>
+    {look && <link rel="preload" href={font[look]} as="font" type="font/woff2" crossorigin />}
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content={bar} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="hu_HU" />
+    <meta property="og:site_name" content={clinic.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/og.jpg", Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema ? [dentist, schema] : dentist)} />
+  </head>
+  <body data-home={look}>
+    <a href="#tartalom" class="btn skip">Ugrás a tartalomhoz</a>
+    <Header tone={tone} path={look ? "/" : path} />
+    <main id="tartalom" tabindex="-1" class="outline-none"><slot /></main>
+    <Footer bare={bare} />
+    <LookSwitch />
+  </body>
+</html>

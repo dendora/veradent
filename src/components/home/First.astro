@@ -1,0 +1,23 @@
+---
+import { from } from "../../data/prices";
+---
+<section class="first wrap" aria-labelledby="elso">
+  <h2 id="elso">Az első alkalom</h2>
+  <ol>
+    <li><h3>Időpontot kér</h3><p>Az űrlapon vagy telefonon. A foglalás akkor érvényes, ha telefonon visszaigazoltuk.</p></li>
+    <li><h3>Kitölti a két nyilatkozatot</h3><p>A <a class="link" href="/adatkezelesi-hozzajarulo-nyilatkozat">hozzájárulást</a> és a <a class="link" href="/beleegyezo-nyilatkozat">beleegyezőt</a> otthon is letöltheti. Hozza magával őket.</p></li>
+    <li><h3>Kezelési tervet kap</h3><p>A vizsgálat és a terv {from("ellenorzes")}. Ha rendszeresen jár, egy éven belül díjtalan.</p></li>
+  </ol>
+</section>
+<style>
+  h2 { font-size: var(--text-h2); }
+  .first { padding-block: clamp(4rem, 9vw, 8rem); }
+  .first ol { display: grid; gap: 2.25rem; margin-top: clamp(2rem, 4vw, 3.5rem); counter-reset: s; }
+  .first li { counter-increment: s; display: grid; grid-template-columns: 3.4rem 1fr; }
+  .first li::before { content: counter(s); font-family: var(--font-display); font-weight: var(--weight-display, 700); font-size: 3.2rem; line-height: 0.85; letter-spacing: -0.04em; color: var(--color-teal); grid-row: span 2; }
+  .first h3 { font-size: var(--text-h3); }
+  .first p { margin-top: 0.5rem; max-width: 26rem; }
+  @media (width >= 64rem) {
+    .first ol { grid-template-columns: repeat(3, 1fr); gap: 3.5rem; }
+  }
+</style>

@@ -1,0 +1,81 @@
+/* Röntgen: the dark room. Film blue on black, and the warm lamp of the surgery on what you press. */
+[data-look="rontgen"] {
+  color-scheme: dark;
+  --color-paper: #06161f;
+  --color-card: #15394a;
+  --color-apricot: #12394a;
+  --color-apricot-soft: #0c2733;
+  --color-ink: #e8f5f9;
+  --color-ink-soft: #a3c3cf;
+  --color-on-ink: #06161f;
+  --color-teal: #ffb65c;
+  --color-deep: #030c12;
+  --color-deep-soft: #a3c3cf;
+  --color-on-deep: #e8f5f9;
+  --color-blind: #0c2733;
+  --color-tint-on-deep: #ffb65c;
+  --color-error: #ffb3a6;
+  --btn: #ffb65c;
+  --btn-hover: #ffd29a;
+  --font-display: "Geologica Variable", system-ui, sans-serif;
+  --font-sans: "Geologica Variable", system-ui, sans-serif;
+  --weight-display: 250;
+  --text-body: 1rem;
+  --text-h2: clamp(2.2rem, 1.5rem + 3vw, 4.4rem);
+}
+[data-look="rontgen"] :is(h1, h2, h3, .display) { line-height: 1.04; letter-spacing: -0.035em; }
+[data-look="rontgen"] h3 { font-weight: 400; }
+[data-look="rontgen"] .btn { border-radius: 0.75rem; }
+[data-look="rontgen"] .btn-light { --btn-hover: #1d4c62; color: var(--color-ink); }
+[data-look="rontgen"] .btn-plain { color: inherit; }
+[data-look="rontgen"] .brand { font-weight: 500; }
+
+/* Hero: the plate fills the stage, words above it, the answer over the dimmed film. */
+[data-look="rontgen"] .mouth { --film-top: 285px; --film-bottom: 190px; --film-side: 40px; background: #04121a; touch-action: pan-y; place-items: start center; }
+[data-look="rontgen"] .mouth .ask-title { font-size: clamp(2.7rem, 12.4vw, 4rem); font-weight: 250; line-height: 0.98; letter-spacing: -0.045em; }
+[data-look="rontgen"] .mouth .inside { width: calc(100% - 2.5rem); max-width: none; margin-top: 5.9rem; text-align: left; }
+[data-look="rontgen"] .mouth .hint { margin: 0.9rem 0 0; font-weight: 400; font-size: 1rem; color: var(--color-ink); }
+[data-look="rontgen"] .mouth.has-tooth .slot { margin-inline: auto; height: 27svh; width: 12rem; }
+@media (width < 48rem) { [data-look="rontgen"] .mouth .answer:has([open]) .slot { height: 15svh; } }
+[data-look="rontgen"] .mouth .sheet::before { background: #04121ab3; }
+[data-look="rontgen"] .mouth .fine { color: var(--color-ink-soft); }
+[data-look="rontgen"] .mouth .pick select { background-color: #15394a; border-radius: 0.75rem; }
+[data-look="rontgen"] .mouth .tip { background: #ffb65c; color: #06161f; }
+
+/* Prices first, on ruled film. */
+[data-look="rontgen"] .treat { padding-top: clamp(4rem, 8vw, 7rem); }
+[data-look="rontgen"] .treat li a { border-radius: 0.75rem; }
+[data-look="rontgen"] .treat li:nth-child(odd) a { background: var(--color-apricot-soft); }
+[data-look="rontgen"] .treat li a:hover { background: var(--color-card); }
+[data-look="rontgen"] .t-name { font-size: clamp(1.35rem, 1.1rem + 1.2vw, 2.1rem); font-weight: 300; }
+[data-look="rontgen"] .t-price { color: #ffb65c; font-weight: 500; }
+
+[data-look="rontgen"] .xray img { max-width: none; border-radius: 0.75rem; }
+[data-look="rontgen"] .xray-title { font-size: var(--text-h2); font-weight: 250; }
+[data-look="rontgen"] .vera { background: #1b5870; }
+[data-look="rontgen"] .vera .vera-photo { mix-blend-mode: luminosity; }
+[data-look="rontgen"] .vera-text { background: var(--color-paper); width: 100%; padding-inline: max(1.25rem, (100% - 84rem) / 2); }
+[data-look="rontgen"] .week li { border-radius: 0.75rem; }
+[data-look="rontgen"] .smile { border-radius: 0; }
+[data-look="rontgen"] .fear { background: #ffb65c; color: #06161f; --color-deep-soft: #06161f; --btn-hover: #0c2733; }
+[data-look="rontgen"] .fear .btn-light { background: #06161f; color: #e8f5f9; }
+[data-look="rontgen"] .fear .btn-light:hover { background: #15394a; }
+[data-look="rontgen"] .fear :focus-visible { outline-color: #06161f; }
+[data-look="rontgen"] form { border-radius: 1rem; }
+
+@media (width >= 48rem) {
+  [data-look="rontgen"] .mouth { --film-top: 300px; --film-bottom: 96px; }
+  [data-look="rontgen"] .mouth .inside { width: calc(100% - 7rem); margin-top: 7rem; }
+  [data-look="rontgen"] .mouth .ask-title { font-size: clamp(3.6rem, 6.2vw, 7rem); }
+  [data-look="rontgen"] .mouth .hint { font-size: var(--text-lead); max-width: 27rem; margin: 0; }
+  [data-look="rontgen"] .mouth .ask:not([hidden]) { display: grid; grid-template-columns: 1fr auto; gap: 1.2rem 3rem; align-items: end; }
+  [data-look="rontgen"] .mouth .ask-act { grid-column: 2; margin: 0; justify-content: start; }
+  [data-look="rontgen"] .mouth .ask-title { grid-row: span 2; }
+  [data-look="rontgen"] .mouth.has-tooth .inside { margin-top: 0; align-self: center; width: auto; max-width: 62rem; }
+  [data-look="rontgen"] .mouth.has-tooth .slot { width: 100%; height: 62svh; }
+  [data-look="rontgen"] .mouth .answer:not([hidden]) { grid-template-columns: 20rem 27rem; gap: 4rem; }
+}
+@media (width >= 64rem) {
+  [data-look="rontgen"] .xray { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-block: 8rem; }
+  [data-look="rontgen"] .smile { border-radius: 0.75rem; }
+}

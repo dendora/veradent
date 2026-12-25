@@ -1,0 +1,15 @@
+---
+import Page from "../layouts/Page.astro";
+---
+<Page title="Nincs ilyen oldal | Vera Dent" description="A keresett oldal nem található." bare>
+  <div class="wrap">
+    <h1>Ez az oldal kihullott</h1>
+    <p>A keresett cím nem létezik, vagy megváltozott.</p>
+    <a href="/" class="btn">Vissza a főoldalra</a>
+  </div>
+</Page>
+<style>
+  .wrap { min-height: 65svh; display: grid; align-content: center; justify-items: start; gap: 1.6rem; }
+  h1 { font-size: var(--text-display); max-width: 9ch; }
+  p { font-size: var(--text-lead); }
+</style>

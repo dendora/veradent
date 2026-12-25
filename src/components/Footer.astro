@@ -1,0 +1,52 @@
+---
+import { clinic, tel } from "../data/clinic";
+const { bare } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="foot on-deep">
+  {!bare && (
+    <div class="wrap foot-call">
+      <p class="display">„A hely, ahonnan mindenki mosolyogva távozhat.”</p>
+      <div class="foot-act">
+        <a href="/bejelentkezes" class="btn btn-light">Időpontot kérek</a>
+        <a href={tel(clinic.phone)} class="btn btn-plain">{clinic.phone}</a>
+      </div>
+    </div>
+  )}
+  <div class="wrap foot-info">
+    <address>
+      <strong>{clinic.doctor}</strong><br />
+      {clinic.city}, {clinic.street}<br />
+      <a href={`mailto:${clinic.email}`}>{clinic.email}</a><br />
+      <a href={clinic.facebook} rel="noopener">Facebook-oldalunk</a>
+    </address>
+    <nav aria-label="Oldalak">
+      <a href="/szolgaltatasok">Kezelések</a>
+      <a href="/arlista">Árlista</a>
+      <a href="/galeria">Munkáink</a>
+      <a href="/elerhetoseg">Elérhetőség</a>
+    </nav>
+    <nav aria-label="Dokumentumok">
+      <a href="/beleegyezo-nyilatkozat">Beleegyező nyilatkozat</a>
+      <a href="/adatkezelesi-hozzajarulo-nyilatkozat">Adatkezelési hozzájárulás</a>
+      <a href="/adatvedelem">Adatvédelem</a>
+      <a href="/cookie">Sütik</a>
+      <a href="/impresszum">Impresszum</a>
+    </nav>
+    <p>© {year} {clinic.name}</p>
+  </div>
+</footer>
+<style>
+  .foot { background: var(--color-deep); color: var(--color-on-deep); padding-bottom: 6.5rem; }
+  .foot-call { padding-block: clamp(5rem, 11vw, 10rem) clamp(3rem, 6vw, 6rem); display: grid; gap: 2.5rem; }
+  .foot-call .display { font-size: var(--text-h2); max-width: 15ch; }
+  .foot-act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+  .foot-info { display: grid; gap: 2rem; padding-top: 3rem; font-size: var(--text-small); color: var(--color-deep-soft); }
+  address { font-style: normal; line-height: 1.8; }
+  address strong { color: var(--color-on-deep); }
+  .foot-info nav { display: grid; align-content: start; }
+  .foot-info a { padding-block: 0.22rem; display: inline-block; }
+  .foot-info a:hover { color: var(--color-on-deep); text-decoration: underline; text-underline-offset: 0.25em; }
+  @media (width >= 48rem) { .foot-info { grid-template-columns: 2fr 1fr 1fr auto; } }
+  @media (width >= 64rem) { .foot { padding-bottom: 3.5rem; } }
+</style>

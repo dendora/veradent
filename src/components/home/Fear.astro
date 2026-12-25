@@ -1,0 +1,27 @@
+---
+
+---
+<section class="fear on-deep" aria-labelledby="altatas">
+  <div class="wrap fear-grid">
+    <h2 id="altatas">Ha már a széktől is fél</h2>
+    <div>
+      <p class="lead">Altatásban is kezeljük. Altatóorvos figyeli végig, és egy alkalommal több fogával is végezhetünk.</p>
+      <p>Az altatásos kezelés a Medicare fogászaton, az Eiffel Klinikán van. Először vizsgálatra várjuk.</p>
+      <div class="fear-act">
+          <a href="/bejelentkezes#felek" class="btn btn-light">Félek, hívjanak vissza</a>
+          <a href="/szolgaltatasok/altatasos-fogaszat" class="btn btn-plain">Hogyan zajlik az altatás</a>
+        </div>
+    </div>
+  </div>
+</section>
+<style>
+  .lead { font-size: var(--text-lead); line-height: 1.45; }
+  .fear { background: var(--color-deep); color: var(--color-on-deep); padding-block: clamp(5rem, 12vw, 11rem); }
+  .fear-grid { display: grid; gap: 2rem; }
+  .fear h2 { font-size: var(--text-display); line-height: 0.92; letter-spacing: -0.045em; max-width: 9ch; }
+  .fear-act { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+  .fear p + p { margin-block: 1.1rem 2rem; color: var(--color-deep-soft); }
+  @media (width >= 64rem) {
+    .fear-grid { grid-template-columns: 7fr 5fr; gap: 4rem; align-items: end; }
+  }
+</style>

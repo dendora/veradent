@@ -1,0 +1,50 @@
+---
+import { WEEK } from "../lib/hours";
+---
+<div class="week" data-week>
+  <p class="now" data-now aria-live="polite">Rendelés a Nyár utcában: hétfőn és szerdán, 9:00-tól 15:00-ig</p>
+  <p class="next" data-next></p>
+  <ol>
+    {WEEK.map((d, i) => (
+      <li data-day={i} class:list={[d.place]}>
+        <span class="day">{d.day}</span>
+        <span class="place">{d.place === "nyar" ? "Nyár utca" : "Medicare"}</span>
+        <span class="time">{d.open ? `${d.open}:00–${d.close}:00` : "Eiffel Klinika"}</span>
+      </li>
+    ))}
+  </ol>
+  <p class="change">A rendelési idő változhat, ezért indulás előtt kérjük, telefonáljon.</p>
+</div>
+<script>
+  import { status } from "../lib/hours";
+  const paint = () => {
+    const now = new URLSearchParams(location.search).get("most");
+    const s = status(now ? new Date(now) : new Date());
+    for (const week of document.querySelectorAll("[data-week]")) {
+      week.querySelector("[data-now]")!.textContent = s.title;
+      week.querySelector("[data-next]")!.textContent = s.next;
+      week.querySelectorAll("[data-day]").forEach((li, i) => {
+        if (i === s.weekday && !s.holiday) li.setAttribute("aria-current", "date");
+        else li.removeAttribute("aria-current");
+      });
+    }
+  };
+  paint();
+  setInterval(paint, 60_000);
+</script>
+<style>
+  .now { font-family: var(--font-display); font-weight: var(--weight-display, 700); font-size: var(--text-h2); line-height: 1; letter-spacing: -0.035em; max-width: 17ch; text-wrap: balance; }
+  .next { font-size: var(--text-lead); margin-top: 1.1rem; min-height: 1.6em; }
+  ol { display: grid; gap: 0.5rem; margin-top: 2.5rem; }
+  li { display: grid; grid-template-columns: 6.5rem 1fr auto; align-items: baseline; gap: 0.75rem; padding: 0.95rem 1.2rem; border-radius: 1.1rem; background: color-mix(in oklab, var(--color-card) 50%, transparent); }
+  .day { font-weight: 700; }
+  .time { font-variant-numeric: tabular-nums; }
+  .nyar { background: var(--color-card); }
+  li[aria-current] { background: var(--color-ink); color: var(--color-on-ink); }
+  .change { margin-top: 1.25rem; font-size: var(--text-small); }
+  @media (width >= 64rem) {
+    ol { grid-template-columns: repeat(5, 1fr); }
+    li { grid-template-columns: 1fr; gap: 0.1rem; padding: 1.4rem 1.4rem 1.5rem; border-radius: 1.5rem; }
+    .day { font-family: var(--font-display); font-size: 1.6rem; letter-spacing: -0.02em; margin-bottom: 3.2rem; }
+  }
+</style>

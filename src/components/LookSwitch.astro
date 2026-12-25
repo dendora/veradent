@@ -1,0 +1,38 @@
+---
+/** Preview only: lets the practice compare the three looks. */
+import { LOOKS } from "../data/looks";
+---
+<button class="look-btn" type="button" popovertarget="nezetek">
+  <span class="look-dots" aria-hidden="true">{LOOKS.map((l) => <i style={`background: ${l.swatch[0]}`}></i>)}</span>
+  <span class="look-label">Három változat</span>
+</button>
+<div id="nezetek" popover class="look-menu">
+  {LOOKS.map((l) => (
+    <a href={l.href} data-look-link={l.key} data-astro-prefetch="false">
+      <span class="look-swatch" aria-hidden="true">{l.swatch.map((c) => <i style={`background: ${c}`}></i>)}</span>
+      {l.name}
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+    </a>
+  ))}
+</div>
+<style>
+  .look-btn { position: fixed; z-index: 45; right: 7.1rem; top: calc(0.8rem + env(safe-area-inset-top)); display: flex; align-items: center; gap: 0.6rem; min-height: 2.9rem; padding: 0 0.95rem; border-radius: 99px; background: #14181c; color: #fff; border: 2px solid #fff; font: 600 0.9375rem/1 var(--font-sans); }
+  .look-btn:hover { background: #30373d; }
+  .look-dots, .look-swatch { display: flex; }
+  .look-dots i { width: 0.85rem; height: 0.85rem; border-radius: 50%; border: 2px solid #fff; margin-left: -0.3rem; }
+  .look-dots i:first-child { margin-left: 0; }
+  .look-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .look-menu { position: fixed; inset: 4.4rem 1.25rem auto auto; margin: 0; min-width: 15rem; padding: 0.4rem; border: 2px solid #fff; border-radius: 1.2rem; background: #14181c; color: #fff; }
+  a { display: flex; align-items: center; gap: 0.8rem; min-height: 3.2rem; padding: 0 0.8rem; border-radius: 0.8rem; font-weight: 600; }
+  a:hover { background: #30373d; }
+  .look-swatch i { width: 1.15rem; height: 1.5rem; }
+  .look-swatch i:first-child { border-radius: 0.35rem 0 0 0.35rem; } .look-swatch i:last-child { border-radius: 0 0.35rem 0.35rem 0; }
+  svg { margin-left: auto; opacity: 0; }
+  a[aria-current] svg { opacity: 1; }
+  .look-btn:focus-visible, a:focus-visible { outline: 3px solid #ffb65c; outline-offset: 2px; }
+  @media (width >= 64rem) {
+    .look-btn { top: auto; bottom: 1rem; right: 1rem; }
+    .look-menu { inset: auto 1rem 4.6rem auto; }
+    .look-label { position: static; width: auto; height: auto; clip-path: none; }
+  }
+</style>

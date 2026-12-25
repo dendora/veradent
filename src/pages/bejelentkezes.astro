@@ -1,0 +1,139 @@
+---
+import Page from "../layouts/Page.astro";
+import { clinic, tel } from "../data/clinic";
+---
+<Page title="Időpontkérés fogászati vizsgálatra, Újpest | Vera Dent" description="Kérjen időpontot Dr. Hammersberg Vera újpesti fogászatára az űrlapon vagy telefonon: +36 1 369 7871. A foglalást telefonon igazoljuk vissza." bare>
+  <div class="wrap grid">
+    <div class="intro">
+      <h1>Időpontot kérek</h1>
+      <p class="lead">Írja meg, hol érjük el, és visszahívjuk. A foglalás akkor érvényes, ha telefonon visszaigazoltuk.</p>
+      <p class="lead"><span data-open>Sürgős? Telefonon gyorsabb:</span><br /><a class="tel" href={tel(clinic.phone)}>{clinic.phone}</a></p>
+    </div>
+    <form method="post" action="/api/idopont" data-booking novalidate>
+      <div class="field">
+        <label for="nev">Név</label>
+        <input id="nev" name="nev" type="text" autocomplete="name" required maxlength="100" />
+      </div>
+      <div class="field">
+        <label for="telefon">Telefonszám</label>
+        <input id="telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" />
+      </div>
+      <div class="field">
+        <label for="email">E-mail-cím</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" required maxlength="100" />
+      </div>
+      <div class="field">
+        <label for="uzenet">Miben segíthetünk? <span>Nem kötelező</span></label>
+        <textarea id="uzenet" name="uzenet" rows="4" maxlength="2000"></textarea>
+      </div>
+      <div class="check afraid">
+        <input id="felek" type="checkbox" name="felek" value="igen" aria-describedby="felek-miert" />
+        <label for="felek">Félek a fogorvostól</label>
+        <p id="felek-miert">Így már akkor tudjuk, amikor visszahívjuk.</p>
+      </div>
+      <div class="trap" aria-hidden="true"><label>Weboldal<input name="weboldal" tabindex="-1" autocomplete="off" /></label></div>
+      <fieldset>
+        <legend>Elolvastam és elfogadom</legend>
+        <div class="check"><input id="n1" type="checkbox" name="hozzajarulas" value="igen" required /><label for="n1">Adatkezelési hozzájáruló nyilatkozat</label><a class="link" href="/docs/adatkezelesi-szabalyzat-fogaszat-gdpr-680fab2cd5b94.pdf" target="_blank" aria-label="Adatkezelési hozzájáruló nyilatkozat megnyitása PDF-ben, új lapon">PDF</a></div>
+        <div class="check"><input id="n2" type="checkbox" name="beleegyezes" value="igen" required /><label for="n2">Beleegyező nyilatkozat</label><a class="link" href="/docs/beleegyezo-nyilatkozat-2025-1.pdf" target="_blank" aria-label="Beleegyező nyilatkozat megnyitása PDF-ben, új lapon">PDF</a></div>
+        <div class="check"><input id="n3" type="checkbox" name="adatvedelem" value="igen" required /><label for="n3">Adatvédelmi nyilatkozat</label><a class="link" href="/docs/adatkezelesi-szabalyzat.pdf" target="_blank" aria-label="Adatvédelmi nyilatkozat megnyitása PDF-ben, új lapon">PDF</a></div>
+      </fieldset>
+      <p class="note">Kérjük, az első két nyilatkozatot kitöltve hozza magával a vizsgálatra.</p>
+      <p class="fail" role="alert" hidden></p>
+      <button class="btn" type="submit">Időpontkérés elküldése</button>
+    </form>
+  </div>
+</Page>
+<script>
+  import { toothByFdi } from "../lib/teeth";
+  import { status } from "../lib/hours";
+  const today = status(new Date());
+  document.querySelector("[data-open]")!.textContent = today.open ? "Sürgős? Most rendelünk, hívjon:" : `Sürgős? Telefonon gyorsabb. ${today.title}. ${today.next}`.trim();
+  const form = document.querySelector<HTMLFormElement>("[data-booking]")!;
+  const fail = form.querySelector<HTMLElement>(".fail")!;
+  const button = form.querySelector("button")!;
+  const tooth = toothByFdi(+(location.hash.match(/^#fog-(\d\d)$/)?.[1] ?? 0));
+  const message = form.elements.namedItem("uzenet") as HTMLTextAreaElement;
+  if (tooth && !message.value) message.value = `Ez a fogam fáj: ${tooth.name.toLowerCase()}. `;
+
+  if (location.hash === "#felek") (form.elements.namedItem("felek") as HTMLInputElement).checked = true;
+
+  const fields = [...form.querySelectorAll<HTMLInputElement>("input[required]")];
+  const problem = (f: HTMLInputElement) =>
+    f.type === "checkbox" ? (f.checked ? "" : "Ezt is el kell fogadnia a küldéshez.")
+    : !f.value.trim() ? { nev: "Írja be a nevét.", telefon: "Írja be a telefonszámát, ezen hívjuk vissza.", email: "Írja be az e-mail-címét." }[f.name]!
+    : f.name === "telefon" && f.value.replace(/\D/g, "").length < 8 ? "Ez a telefonszám rövidnek tűnik. Például: +36 30 123 4567"
+    : f.name === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim()) ? "Nézze meg még egyszer az e-mail-címet. Például: nev@pelda.hu"
+    : "";
+  const mark = (f: HTMLInputElement) => {
+    const box = f.closest<HTMLElement>(".field, .check")!;
+    const text = problem(f);
+    let note = box.querySelector<HTMLElement>(".error");
+    if (text && !note) {
+      note = document.createElement("p");
+      note.className = "error";
+      note.id = `${f.id}-hiba`;
+      box.append(note);
+    }
+    if (note) note.textContent = text;
+    if (text) {
+      f.setAttribute("aria-invalid", "true");
+      f.setAttribute("aria-describedby", `${f.id}-hiba`);
+    } else {
+      note?.remove();
+      f.removeAttribute("aria-invalid");
+      f.removeAttribute("aria-describedby");
+    }
+    return !text;
+  };
+  // Errors appear on submit and clear while typing. Doing it on blur moves the
+  // form between mouse down and mouse up, and the click misses its target.
+  for (const f of fields) f.addEventListener("input", () => f.hasAttribute("aria-invalid") && mark(f));
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const bad = fields.filter((f) => !mark(f));
+    if (bad.length) return bad[0].focus();
+    button.disabled = true;
+    button.textContent = "Küldés…";
+    fail.hidden = true;
+    try {
+      const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { accept: "application/json" } });
+      if (!res.ok) throw new Error(String(res.status));
+      location.assign("/idopontkeres-elkuldve");
+    } catch {
+      fail.innerHTML = 'Az üzenet nem ment el. Próbálja újra, vagy hívjon minket: <a class="link" href="tel:+3613697871">+36 1 369 7871</a>';
+      fail.hidden = false;
+      button.disabled = false;
+      button.textContent = "Időpontkérés elküldése";
+    }
+  });
+</script>
+<style>
+  .grid { display: grid; gap: 3rem; padding-block: clamp(2.5rem, 6vw, 6rem) clamp(4rem, 8vw, 8rem); }
+  h1 { font-size: clamp(3.2rem, 1.6rem + 5.6vw, 7rem); max-width: 7ch; }
+  .lead { font-size: var(--text-lead); line-height: 1.45; margin-top: 1.5rem; max-width: 28rem; }
+  .tel { font-family: var(--font-display); font-weight: var(--weight-display, 700); font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.9rem); letter-spacing: -0.03em; white-space: nowrap; }
+  .tel:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.15em; }
+  form { display: grid; gap: 1.4rem; background: var(--color-apricot-soft); padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem); border-radius: 2rem; }
+  .field label { display: flex; justify-content: space-between; font-weight: 650; margin-bottom: 0.4rem; }
+  .field label span { font-weight: 450; color: var(--color-ink-soft); }
+  .field input, textarea { width: 100%; min-height: 3.4rem; padding: 0.8rem 1.1rem; background: var(--color-card); border: 2px solid transparent; border-radius: 1rem; font-size: 1.0625rem; }
+  .field input:hover, textarea:hover { border-color: var(--color-apricot); }
+  .field input[aria-invalid] { border-color: var(--color-error); }
+  form :global(.error) { color: var(--color-error); font-weight: 600; font-size: var(--text-small); margin-top: 0.4rem; grid-column: 1 / -1; }
+  fieldset { display: grid; gap: 0.2rem; }
+  legend { font-weight: 650; margin-bottom: 0.4rem; }
+  .check { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 0.8rem; }
+  .check input { width: 1.6rem; height: 1.6rem; accent-color: var(--color-ink); }
+  .check label { padding-block: 0.65rem; cursor: pointer; }
+  .check a { padding: 0.6rem; }
+  .afraid { background: var(--color-card); border-radius: 1rem; padding: 0.5rem 1.1rem 0.9rem; }
+  .afraid label { font-weight: 650; }
+  .afraid p { grid-column: 2 / -1; margin-top: -0.5rem; font-size: var(--text-small); color: var(--color-ink-soft); }
+  .note { font-size: var(--text-small); }
+  .fail { background: var(--color-card); border-radius: 1rem; padding: 1rem 1.2rem; font-weight: 550; }
+  .trap { position: absolute; left: -999rem; }
+  .btn:disabled { opacity: 0.65; cursor: progress; }
+  @media (width >= 64rem) { .grid { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; } .intro { position: sticky; top: 8rem; } }
+</style>

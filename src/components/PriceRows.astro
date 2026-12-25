@@ -1,0 +1,21 @@
+---
+import { amount, type Price } from "../data/prices";
+type Props = { items: Price[] };
+const { items } = Astro.props;
+---
+<dl>
+  {items.map((p) => (
+    <div>
+      <dt>{p.name}{(p.note || p.medicare) && <small>{[p.note, p.medicare && "A Medicare fogászaton készül"].filter(Boolean).join(". ")}</small>}</dt>
+      <dd>{amount(p)}</dd>
+    </div>
+  ))}
+</dl>
+<style>
+  div { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1.25rem; align-items: baseline; padding: 0.8rem 1rem; margin-inline: -1rem; border-radius: 0.8rem; }
+  div:nth-child(odd) { background: color-mix(in oklab, var(--color-apricot-soft) 32%, transparent); }
+  dt { min-width: 0; }
+  small { display: block; font-size: var(--text-small); color: var(--color-ink-soft); }
+  dd { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (width < 26rem) { div { grid-template-columns: 1fr; } }
+</style>
