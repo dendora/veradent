@@ -33,7 +33,7 @@ import { WEEK } from "../lib/hours";
   setInterval(paint, 60_000);
 </script>
 <style>
-  .now { font-family: var(--font-display); font-weight: var(--weight-display, 700); font-size: var(--text-h2); line-height: 1; letter-spacing: -0.035em; max-width: 17ch; text-wrap: balance; }
+  .now { font-family: var(--font-display); font-weight: var(--weight-display, 700); font-size: var(--text-h2); line-height: 1.02; letter-spacing: -0.035em; max-width: 17ch; text-wrap: balance; }
   .next { font-size: var(--text-lead); margin-top: 1.1rem; min-height: 1.6em; }
   ol { display: grid; gap: 0.5rem; margin-top: 2.5rem; }
   li { display: grid; grid-template-columns: 6.5rem 1fr auto; align-items: baseline; gap: 0.75rem; padding: 0.95rem 1.2rem; border-radius: var(--radius); background: color-mix(in oklab, var(--color-card) 50%, transparent); }
@@ -45,6 +45,6 @@ import { WEEK } from "../lib/hours";
   @media (width >= 64rem) {
     ol { grid-template-columns: repeat(5, 1fr); }
     li { grid-template-columns: 1fr; gap: 0.1rem; padding: 1.4rem 1.4rem 1.5rem; border-radius: var(--radius); }
-    .day { font-family: var(--font-display); font-size: 1.6rem; letter-spacing: -0.02em; margin-bottom: 3.2rem; }
+    .day { font-weight: 600; font-size: 1.6rem; letter-spacing: -0.02em; margin-bottom: 3.2rem; }
   }
 </style>

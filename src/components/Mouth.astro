@@ -41,6 +41,7 @@ import PickByName from "./PickByName.astro";
 
 <style>
   .mouth {
+    --ring-shadow: #8a5a35;
     --ring-x: 46px; --ring-top: 132px; --ring-bottom: 168px;
     position: relative; isolation: isolate; overflow: clip;
     height: calc(100svh - 0px); min-height: 41rem; max-height: 60rem;
@@ -49,7 +50,7 @@ import PickByName from "./PickByName.astro";
   }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
   .inside { width: calc(100% - 2 * var(--ring-x) - 74px); margin-top: calc(var(--ring-top) - var(--ring-bottom)); text-align: center; }
-  .ask-title { font-size: clamp(3.1rem, 15.5vw, 4.6rem); font-weight: var(--weight-display, 780); line-height: 0.9; letter-spacing: -0.05em; }
+  .ask-title { font-size: clamp(2.7rem, 13vw, 4rem); line-height: 0.96; letter-spacing: -0.04em; }
   .hint { margin: 1.1rem auto 0; font-size: 1.0625rem; line-height: 1.45; max-width: 27rem; font-weight: 500; }
   .ask-act { display: none; }
   .has-tooth .inside { width: min(100% - 3.75rem, 24rem); }
@@ -67,7 +68,7 @@ import PickByName from "./PickByName.astro";
   @media (width >= 48rem) {
     .mouth { --ring-x: 92px; --ring-top: 160px; --ring-bottom: 150px; min-height: 44rem; max-height: 68rem; }
     .inside, .has-tooth .inside { width: auto; max-width: 62vw; }
-    .ask-title { font-size: clamp(4.5rem, 9.4vw, 9.5rem); }
+    .ask-title { font-size: clamp(4rem, 7.4vw, 7.5rem); }
     .hint { font-size: var(--text-lead); max-width: 34rem; margin-top: 1.6rem; }
     .ask-act { display: flex; justify-content: center; gap: 0.75rem; margin-top: 1.9rem; }
     .answer:not([hidden]) { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 25rem); gap: 2.5rem; align-items: center; text-align: left; }

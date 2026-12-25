@@ -1,7 +1,7 @@
 ---
 import Tooth from "./Tooth.astro";
 import { clinic, tel } from "../data/clinic";
-const { tone, path } = Astro.props;
+const { path } = Astro.props;
 const links = [
   ["Kezelések", "/szolgaltatasok"],
   ["Árlista", "/arlista"],
@@ -10,7 +10,7 @@ const links = [
 ];
 const current = (href: string) => (path === href || path.startsWith(`${href}/`) ? "page" : undefined);
 ---
-<header class:list={["head", tone === "apricot" && "head-over"]}>
+<header class="head">
   <div class="head-row">
     <a href="/" class="brand" aria-label="Vera Dent, főoldal">
       <Tooth />
@@ -47,15 +47,8 @@ const current = (href: string) => (path === href || path.startsWith(`${href}/`) 
 
 <style>
   .head { position: sticky; top: 0; z-index: 40; background: var(--color-paper); }
-  .head-over { position: absolute; inset: 0 0 auto; background: none; }
-  /* On the homepage the bar floats over the mouth, then turns solid once it is behind you. */
-  @supports (animation-timeline: scroll()) {
-    .head-over { position: fixed; animation: solid linear both; }
-    .head-over:where(header) { animation-timeline: scroll(root); animation-range: 60svh 80svh; }
-  }
-  @keyframes solid { to { background: var(--color-paper); } }
   .head-row { display: flex; align-items: center; gap: 2rem; padding: 0.9rem 1.25rem; min-height: 4.5rem; }
-  .brand { display: flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-weight: var(--weight-display, 750); font-size: 1.5rem; letter-spacing: -0.03em; line-height: 1; }
+  .brand { display: flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-weight: 650; font-size: 1.35rem; letter-spacing: -0.03em; line-height: 1; }
   .head-nav, .head-act { display: none; }
   .menu-open, .menu-close { margin-left: auto; min-height: 2.9rem; padding: 0 1.2rem; border-radius: var(--radius); font-weight: 650; background: color-mix(in oklab, var(--color-ink) 10%, transparent); }
   .menu-close { background: rgb(255 255 255 / 0.16); }

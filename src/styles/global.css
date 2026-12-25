@@ -1,40 +1,26 @@
 @import "tailwindcss";
 @import "@fontsource-variable/figtree/wght.css";
-@import "@fontsource/libre-caslon-display/latin-400.css";
-@import "@fontsource/libre-caslon-display/latin-ext-400.css";
-@import "@fontsource/libre-caslon-text/latin-400.css";
-@import "@fontsource/libre-caslon-text/latin-ext-400.css";
-@import "@fontsource-variable/bodoni-moda/opsz.css";
-@import "@fontsource-variable/bodoni-moda/opsz-italic.css";
-@import "@fontsource/old-standard-tt/latin-400.css";
-@import "@fontsource/old-standard-tt/latin-ext-400.css";
-@import "@fontsource-variable/playwrite-hu/wght.css";
-@import "@fontsource-variable/work-sans/wght.css";
-@import "./looks/reztabla.css";
-@import "./looks/album.css";
-@import "./looks/kartotek.css";
 
-/* The base; each look in ./looks sets its own colours and lettering. */
+/* The teal of the chairs and the apricot of the surgery wall, in calm tones. */
 @theme {
-  --color-apricot: #ffb183;
-  --color-apricot-soft: #ffd9bf;
-  --color-ink: #07383a;
-  --color-ink-soft: #3a5f60;
-  --color-teal: #0b7a72;
-  --color-deep: #0a4446;
-  --color-deep-soft: #b9dad4;
-  --color-blind: #cfe3f0;
+  --color-apricot: #f0d3b8;
+  --color-apricot-soft: #f8ece0;
+  --color-ink: #12312f;
+  --color-ink-soft: #4b6462;
+  --color-teal: #17605b;
+  --color-deep: #143f3d;
+  --color-deep-soft: #c6dbd7;
+  --color-blind: #edf3f1;
   --color-paper: #ffffff;
-  /* Raised surfaces, and text on filled ones: a dark look turns these over. */
   --color-card: #ffffff;
   --color-on-ink: #ffffff;
   --color-on-deep: #ffffff;
-  --color-tint-on-deep: #ffb183;
+  --color-tint-on-deep: #f0d3b8;
   --color-error: #9c1c15;
-  --font-display: "Libre Caslon Display", serif;
+  --font-display: "Figtree Variable", system-ui, sans-serif;
   --font-sans: "Figtree Variable", system-ui, sans-serif;
-  --text-display: clamp(3.25rem, 1.6rem + 6.6vw, 8.5rem);
-  --text-h2: clamp(2.4rem, 1.6rem + 3.4vw, 5rem);
+  --text-display: clamp(2.6rem, 1.5rem + 4.2vw, 5.75rem);
+  --text-h2: clamp(2.1rem, 1.5rem + 2.3vw, 3.9rem);
   --text-h3: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem);
   --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
   --text-body: 1.0625rem;
@@ -44,7 +30,10 @@
 
 @layer base {
   html {
-    --radius: 0.35rem;
+    --radius: 0.75rem;
+    --btn: #17524e;
+    --btn-hover: #0f3a38;
+    --weight-display: 500;
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
@@ -62,12 +51,12 @@
   }
   h1, h2, h3, .display {
     font-family: var(--font-display);
-    font-weight: var(--weight-display, 700);
-    line-height: 0.98;
+    font-weight: var(--weight-display);
+    line-height: 1.02;
     letter-spacing: -0.035em;
     text-wrap: balance;
   }
-  h3 { line-height: 1.15; letter-spacing: -0.02em; }
+  h3 { line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
   p, li, dd { text-wrap: pretty; }
   a, button, summary, select, input, textarea, label { touch-action: manipulation; }
   button, summary, select { cursor: pointer; }

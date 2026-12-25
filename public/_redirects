@@ -9,3 +9,10 @@
 /cookie.html /cookie 301
 /docs/gdpr/adatkezelesi_szabalyzat.pdf /docs/adatkezelesi-szabalyzat.pdf 301
 /asset/fajl/* /docs/:splat 301
+
+# Looks that were on the preview
+/album / 302
+/kartotek / 302
+/pottyos / 302
+/rontgen / 302
+/vera / 302

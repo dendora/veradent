@@ -20,7 +20,7 @@ Indulás előtt kell:
 Jobb lesz tőle az oldal:
 
 - [ ] Mikor nyílt a családi rendelő, és mindig a Nyár utcában volt?
-- [ ] Régi családi vagy rendelői fénykép, diploma, műszer, kartoték, amit lefotózhatunk? A Családi albumban két kép helye üres.
+- [ ] Régi családi vagy rendelői fénykép, diploma, műszer, kartoték, amit lefotózhatunk?
 - [ ] Dr. Mezei Márta: fotó és egy-két mondat. Ő az édesanyja?
 - [ ] Az űrlapon kötelező maradjon az e-mail? A visszaigazolás telefonon megy. A nyilatkozatok a helyszínen is kitölthetők?
 - [ ] Friss fotók a rendelőről és a csapatról.
