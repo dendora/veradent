@@ -1,7 +1,7 @@
-// Preview only: remembers which of the three looks is being viewed (this tab, never sent anywhere).
+// Preview only: remembers which of the looks is being viewed (this tab, never sent anywhere).
 (() => {
   const root = document.documentElement;
-  const homes = { csalad: "/", fogak: "/fogak", rendelo: "/rendelo" };
+  const homes = { csalad: "/", fogak: "/fogak", rendelo: "/rendelo", beszelgetes: "/beszelgetes", nyarutca: "/nyar-utca" };
   let look = root.dataset.look;
   try {
     if (look) sessionStorage.setItem("nezet", look);

@@ -1,0 +1,14 @@
+---
+import Page from "../layouts/Page.astro";
+import Talk from "../components/home/Talk.astro";
+import About from "../components/home/About.astro";
+import When from "../components/home/When.astro";
+import Door from "../components/home/Door.astro";
+import { PLAIN, TITLE } from "../data/looks";
+---
+<Page title={TITLE} description={PLAIN} look="beszelgetes" bare>
+  <Talk />
+  <About />
+  <When />
+  <Door family={false} />
+</Page>

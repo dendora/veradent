@@ -17,6 +17,8 @@
     "@fontsource-variable/figtree": "^6.0.0",
     "@fontsource-variable/instrument-sans": "^6.0.0",
     "@fontsource-variable/source-serif-4": "^6.0.0",
+    "@fontsource/barlow-semi-condensed": "^6.0.0",
+    "@fontsource/hedvig-letters-serif": "^6.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.3",
     "tailwindcss": "^4.3.5",

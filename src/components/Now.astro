@@ -1,0 +1,15 @@
+---
+/** One line: is the practice open, and when next. */
+---
+<p data-status><strong>Rendelés a Nyár utcában: hétfőn és szerdán, 9:00-tól 15:00-ig</strong></p>
+<script>
+  import { status } from "../lib/hours";
+  const at = new URLSearchParams(location.search).get("most");
+  const s = status(at ? new Date(at) : new Date());
+  for (const line of document.querySelectorAll("[data-status]")) {
+    const title = document.createElement("strong");
+    title.textContent = `${s.title}.`;
+    line.replaceChildren(title, ` ${s.next}`);
+  }
+  for (const sign of document.querySelectorAll("[data-sign]")) sign.textContent = s.open ? "Nyitva" : "Zárva";
+</script>
