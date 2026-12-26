@@ -67,14 +67,14 @@ const plants = [[590, 772, -40], [612, 752, -20], [640, 762, 8], [664, 746, 24],
 </script>
 <style>
   .street {
-    --sky: #b8dcd9; --wall: #f3c152; --wall-shade: #dfa53a; --recess: #d79a34; --side: #c78a2b; --text: #10302f; --glass: #5e7470; --white: #fbfaf6; --plinth: #8fb5b6; --stone: #efe6da; --stone-shade: #cfc3b3; --bark: #a3907f; --steel: #7d3326; --cast: 0.5; --lean: 20;
+    --sky: #9fe0e4; --wall: #f3c152; --wall-shade: #dfa53a; --recess: #d79a34; --side: #c78a2b; --text: #0b2a33; --glass: #5e7470; --white: #fbfaf6; --plinth: #6fbcc3; --stone: #efe6da; --stone-shade: #cfc3b3; --bark: #a3907f; --steel: #7d3326; --cast: 0.5; --lean: 20;
     position: relative; isolation: isolate; overflow: clip; display: grid; background: var(--sky); color: var(--text);
     /* Header and the phone's bottom bar, so the steps stay in view. */
     min-height: calc(100svh - 8.95rem);
   }
-  .street[data-light="reggel"] { --sky: #d3e9e2; --wall: #f6d289; --wall-shade: #e8ba66; --recess: #dcae60; --side: #cb9c50; --glass: #7f9793; --plinth: #a9c9c6; --cast: 0.6; }
-  .street[data-light="este"] { --sky: #8fc3c0; --wall: #eda552; --wall-shade: #d3843a; --recess: #cb7f39; --side: #b56d2e; --glass: #f7cf83; --white: #fdeedb; --plinth: #6f9ea0; --stone: #efd6bd; --stone-shade: #cba98f; --bark: #8c6a58; --cast: 0.55; }
-  .street[data-light="ejjel"] { --sky: #0f343a; --wall: #5d5a41; --wall-shade: #514f39; --recess: #48462f; --side: #3b3a28; --text: #fdf0d3; --glass: #ffd88c; --white: #c6d6d4; --plinth: #0a272c; --stone: #7f9695; --stone-shade: #5b7473; --bark: #15282a; --steel: #55262a; --cast: 0; --btn: #ffd88c; --btn-hover: #ffe7b8; --color-on-ink: #10302f; }
+  .street[data-light="reggel"] { --sky: #c5edef; --wall: #f6d289; --wall-shade: #e8ba66; --recess: #dcae60; --side: #cb9c50; --glass: #7f9793; --plinth: #97cfd4; --cast: 0.6; }
+  .street[data-light="este"] { --sky: #6fcbd0; --wall: #eda552; --wall-shade: #d3843a; --recess: #cb7f39; --side: #b56d2e; --glass: #f7cf83; --white: #fdeedb; --plinth: #4a9ea6; --stone: #efd6bd; --stone-shade: #cba98f; --bark: #8c6a58; --cast: 0.55; }
+  .street[data-light="ejjel"] { --sky: #0b3a4a; --wall: #5d5a41; --wall-shade: #514f39; --recess: #48462f; --side: #3b3a28; --text: #fdf0d3; --glass: #ffd88c; --white: #c6d6d4; --plinth: #082b38; --stone: #7f9695; --stone-shade: #5b7473; --bark: #15282a; --steel: #55262a; --cast: 0; --btn: #ffd88c; --btn-hover: #ffe7b8; --on-btn: #0b2a33; }
   .street[data-light="ejjel"] :focus-visible { outline-color: #fdf0d3; }
   .plinth { position: absolute; z-index: -1; inset: auto 0 0; height: 4.5svh; background: var(--plinth); }
   .scene { position: absolute; z-index: -1; left: 50%; translate: -43% 0; bottom: 0; height: 57%; width: auto; overflow: visible; }

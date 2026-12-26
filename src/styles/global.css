@@ -11,21 +11,20 @@
 @import "./looks/beszelgetes.css";
 @import "./looks/nyarutca.css";
 
-/* The teal of the chairs and the apricot of the surgery wall, in calm tones. */
+/* The turquoise of the chairs and the apricot of the surgery wall. Turquoise is bright, so it carries dark text. */
 @theme {
   --color-apricot: #f0d3b8;
   --color-apricot-soft: #f8ece0;
-  --color-ink: #12312f;
-  --color-ink-soft: #4b6462;
-  --color-teal: #17605b;
-  --color-deep: #143f3d;
-  --color-deep-soft: #c6dbd7;
-  --color-blind: #edf3f1;
+  --color-ink: #0b2a33;
+  --color-ink-soft: #47616a;
+  --color-teal: #00747d;
+  --color-deep: #35c4c6;
+  --color-deep-soft: #0f3d46;
+  --color-blind: #e9f6f7;
   --color-paper: #ffffff;
   --color-card: #ffffff;
   --color-on-ink: #ffffff;
-  --color-on-deep: #ffffff;
-  --color-tint-on-deep: #f0d3b8;
+  --color-on-deep: #0b2a33;
   --color-error: #9c1c15;
   --font-display: "Figtree Variable", system-ui, sans-serif;
   --font-sans: "Figtree Variable", system-ui, sans-serif;
@@ -41,8 +40,9 @@
 @layer base {
   html {
     --radius: 0.75rem;
-    --btn: #17524e;
-    --btn-hover: #0f3a38;
+    --btn: #35c4c6;
+    --on-btn: #0b2a33;
+    --btn-hover: #5bd5d5;
     --weight-display: 500;
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
@@ -82,11 +82,11 @@
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
     min-height: 3.5rem; padding: 0.75rem 1.75rem; border-radius: var(--radius);
-    background: var(--btn, var(--color-ink)); color: var(--color-on-ink);
+    background: var(--btn); color: var(--on-btn);
     font-weight: 650; font-size: 1.0625rem; line-height: 1.2; white-space: nowrap;
     transition: background-color 0.2s, color 0.2s, scale 0.3s var(--ease-out);
   }
-  .btn:hover { background: var(--btn-hover, var(--color-teal)); }
+  .btn:hover { background: var(--btn-hover); }
   .btn:active { scale: 0.97; }
   .btn-light { background: var(--color-card); color: var(--color-ink); }
   .btn-light:hover { background: var(--color-apricot-soft); }
@@ -104,3 +104,6 @@
   .skip { position: fixed; left: 1rem; top: -5rem; z-index: 100; }
   .skip:focus { top: 1rem; }
 }
+
+/* The teeth lie on the same apricot in every option. */
+.mouth { --color-apricot: #f0d3b8; --color-apricot-soft: #f8ece0; }

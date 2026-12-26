@@ -1,18 +1,17 @@
-/* Rendelő: photographs, a quiet serif and deep petrol on warm plaster. */
+/* Rendelő: photographs, a quiet serif, soft turquoise. */
 [data-look="rendelo"] {
   --radius: 0.25rem;
-  --color-apricot: #e9dfd0;
-  --color-apricot-soft: #f6f1e8;
-  --color-ink: #14292f;
-  --color-ink-soft: #50646a;
-  --color-teal: #24606b;
-  --color-deep: #15383f;
-  --color-deep-soft: #c3d5d8;
-  --color-blind: #e6efef;
-  --color-tint-on-deep: #e9dfd0;
-  --btn: #1c4f59;
-  --btn-hover: #103840;
+  --color-apricot: #f0d3b8;
+  --color-apricot-soft: #f8ece0;
+  --color-ink: #0b2a33;
+  --color-ink-soft: #47616a;
+  --color-teal: #00747d;
+  --color-deep: #56c5c9;
+  --color-deep-soft: #0f3d46;
+  --color-on-deep: #0b2a33;
+  --color-blind: #e9f6f7;
+  --btn: #56c5c9;
+  --btn-hover: #79d4d6;
   --font-display: "Source Serif 4 Variable", serif;
   --weight-display: 400;
 }
-[data-look="rendelo"] .mouth { --ring-shadow: #6b6a55; }

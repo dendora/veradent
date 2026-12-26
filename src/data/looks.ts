@@ -1,10 +1,10 @@
 /** Five options for the practice; only the first leads with the family. Delete the four that lose. */
 export const LOOKS = [
-  { key: "csalad", name: "Család", href: "/", swatch: ["#f0d3b8", "#17807a", "#ffffff"] },
-  { key: "fogak", name: "Fogak", href: "/fogak", swatch: ["#bfe0dd", "#1b8b91", "#ffffff"] },
-  { key: "rendelo", name: "Rendelő", href: "/rendelo", swatch: ["#e9dfd0", "#2c6f7c", "#ffffff"] },
-  { key: "beszelgetes", name: "Beszélgetés", href: "/beszelgetes", swatch: ["#c3e3d8", "#219178", "#ffffff"] },
-  { key: "nyarutca", name: "Nyár utca", href: "/nyar-utca", swatch: ["#b8dcd9", "#f3c152", "#14666a"] },
+  { key: "csalad", name: "Család", href: "/", swatch: ["#f0d3b8", "#35c4c6", "#ffffff"] },
+  { key: "fogak", name: "Fogak", href: "/fogak", swatch: ["#bfe8ee", "#2dbfd0", "#f0d3b8"] },
+  { key: "rendelo", name: "Rendelő", href: "/rendelo", swatch: ["#f0d3b8", "#56c5c9", "#e9f6f7"] },
+  { key: "beszelgetes", name: "Beszélgetés", href: "/beszelgetes", swatch: ["#bdebe8", "#18a9ad", "#ffffff"] },
+  { key: "nyarutca", name: "Nyár utca", href: "/nyar-utca", swatch: ["#9fe0e4", "#f3c152", "#2fc0c4"] },
 ] as const;
 export type Look = (typeof LOOKS)[number]["key"];
 

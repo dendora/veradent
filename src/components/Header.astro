@@ -50,13 +50,13 @@ const current = (href: string) => (path === href || path.startsWith(`${href}/`) 
   .brand { display: flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-weight: 650; font-size: 1.35rem; letter-spacing: -0.03em; line-height: 1; }
   .head-nav, .head-act { display: none; }
   .menu-open, .menu-close { margin-left: auto; min-height: 2.9rem; padding: 0 1.2rem; border-radius: var(--radius); font-weight: 650; background: color-mix(in oklab, var(--color-ink) 10%, transparent); }
-  .menu-close { background: rgb(255 255 255 / 0.16); }
+  .menu-close { background: rgb(255 255 255 / 0.4); }
   .menu { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0.9rem 1.25rem 2rem; background: var(--color-deep); color: var(--color-on-deep); overscroll-behavior: contain; }
   .menu:popover-open { display: flex; flex-direction: column; }
   .menu-top { display: flex; align-items: center; min-height: 2.9rem; }
   .menu nav { display: grid; gap: 0.15rem; margin-block: auto; }
   .menu nav a { font-family: var(--font-display); font-weight: var(--weight-display, 700); font-size: clamp(2.1rem, 10.5vw, 3.4rem); letter-spacing: -0.035em; line-height: 1.28; }
-  .menu nav a[aria-current] { color: var(--color-tint-on-deep); }
+  .menu nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.16em; }
   .menu p { color: var(--color-deep-soft); }
   .dock { position: fixed; z-index: 30; inset: auto 0 0; display: flex; gap: 0.5rem; padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom)); background: var(--color-paper); }
   .dock .btn { flex: 1.6; padding-inline: 1rem; min-height: 3.25rem; }
