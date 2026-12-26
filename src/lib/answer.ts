@@ -15,8 +15,10 @@ export type TeethEvents = { onPick(tooth: Tooth): void; onHover(tooth: Tooth | n
  */
 export function wireAnswer(root: HTMLElement, load: (events: TeethEvents, slot: HTMLElement) => Promise<Teeth>) {
   const $ = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
-  const ask = $("ask"), answer = $("answer"), select = $<HTMLSelectElement>("select"), tip = $("tip");
+  const ask = $("ask"), answer = $("answer"), opener = $("open-list"), picked = $("picked"), list = $("list"), tip = $("tip");
   const name = $("name"), prices = $("prices"), slot = $("slot"), book = $<HTMLAnchorElement>("book");
+  const names = [...list.querySelectorAll<HTMLElement>("[data-fdi]")];
+  const unpicked = picked.textContent;
   let teeth: Teeth | undefined;
   let current: Tooth | undefined;
 
@@ -26,7 +28,8 @@ export function wireAnswer(root: HTMLElement, load: (events: TeethEvents, slot: 
     ask.hidden = !!tooth;
     answer.hidden = !tooth;
     root.classList.toggle("has-tooth", !!tooth);
-    select.value = tooth ? String(tooth.fdi) : "";
+    picked.textContent = tooth?.name ?? unpicked;
+    for (const n of names) +n.dataset.fdi! === tooth?.fdi ? n.setAttribute("aria-current", "true") : n.removeAttribute("aria-current");
     // The picked tooth lives after the #, so it is never sent to the server.
     const booking = tooth ? `/bejelentkezes#fog-${tooth.fdi}` : "/bejelentkezes";
     for (const a of [book, document.querySelector<HTMLAnchorElement>("[data-dock-book]")]) a?.setAttribute("href", booking);
@@ -52,15 +55,30 @@ export function wireAnswer(root: HTMLElement, load: (events: TeethEvents, slot: 
           return item;
         }),
       );
-      if (focus || !select.offsetParent) name.focus({ preventScroll: true });
-    } else if (had && focus) select.focus({ preventScroll: true });
+      if (focus) name.focus({ preventScroll: true });
+    } else if (had && focus) opener.focus({ preventScroll: true });
     teeth?.pick(tooth?.fdi ?? null);
   }
 
-  select.addEventListener("change", () => show(toothByFdi(+select.value)));
+  for (const n of names)
+    n.addEventListener("click", () => {
+      list.hidePopover();
+      show(toothByFdi(+n.dataset.fdi!), true);
+      answer.scrollIntoView({ block: "nearest" });
+    });
+  list.addEventListener("toggle", (e) => {
+    if ((e as ToggleEvent).newState === "open") (names.find((n) => n.hasAttribute("aria-current")) ?? names[0]).focus({ preventScroll: true });
+  });
+  // Arrows move inside a quarter of the mouth and across to the next one (8 teeth each).
+  list.addEventListener("keydown", (e) => {
+    const at = names.indexOf(e.target as HTMLElement), step = { ArrowDown: 1, ArrowUp: -1, ArrowRight: 8, ArrowLeft: -8 }[e.key];
+    if (at < 0 || !step) return;
+    e.preventDefault();
+    names[at + step]?.focus();
+  });
   $("back").addEventListener("click", () => show(undefined, true));
   root.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && current) show(undefined, true);
+    if (e.key === "Escape" && current && !list.matches(":popover-open")) show(undefined, true);
   });
   root.addEventListener("pointermove", (e) => {
     const box = root.getBoundingClientRect();

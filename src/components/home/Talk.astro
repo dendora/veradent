@@ -147,8 +147,7 @@ const check = costs(
   .costs strong { font-weight: 700; margin-left: auto; white-space: nowrap; }
   .costs a:hover span { text-decoration-thickness: 4px; }
   .reply :global(.pick) { position: static; translate: none; margin-top: 1rem; }
-  .reply :global(.pick span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .reply :global(.pick select) { width: min(100%, 22rem); min-height: 3.25rem; background-color: var(--color-card); }
+  .reply :global(.pick-open) { width: min(100%, 22rem); min-height: 3.25rem; justify-content: space-between; }
   .reply :global(.sheet) { margin-top: 1.5rem; }
   .reply :global(.sheet::before) { display: none; }
   @media (width >= 64rem) {
