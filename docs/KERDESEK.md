@@ -26,8 +26,8 @@ Jobb lesz tőle az oldal:
 - [ ] Régi családi vagy rendelői fénykép, diploma, műszer, kartoték, amit lefotózhatunk?
 - [ ] Dr. Mezei Márta: fotó és egy-két mondat. Ő az édesanyja?
 - [ ] Az űrlapon kötelező maradjon az e-mail? A visszaigazolás telefonon megy. A nyilatkozatok a helyszínen is kitölthetők?
-- [ ] Friss fotók a rendelőről és a csapatról.
-- [ ] Van Google-értékelés, amit idézhetünk?
+- [ ] Friss fotók a rendelőről és a csapatról: egy óra, képlista a `docs/FOTOZAS.md` fájlban. Mikor lenne jó?
+- [ ] A Google-értékelések linkje, és melyik véleményt idézhetjük?
 
 A naptáras előfoglaláshoz (később, terv: `docs/FOGLALAS.md`):
 
