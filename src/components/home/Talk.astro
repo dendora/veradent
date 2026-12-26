@@ -36,9 +36,8 @@ const check = costs(
         <summary>Fáj egy fogam</summary>
         <div class="reply">
           <div>
-            <p>Hívjon minket, telefonon gyorsabb.</p>
+            <p><a class="link" href={tel(clinic.phone)}>Hívjon minket</a>, telefonon gyorsabb.</p>
             <Now />
-            <div class="act"><a href={tel(clinic.phone)} class="btn">{clinic.phone}</a></div>
           </div>
           <div>
             <p data-ask>Ha megmutatja, melyik az, összeadjuk, mennyibe kerül a kezelése.</p>

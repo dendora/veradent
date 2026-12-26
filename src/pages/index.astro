@@ -7,7 +7,6 @@ import When from "../components/home/When.astro";
 import Fear from "../components/home/Fear.astro";
 import First from "../components/home/First.astro";
 import Door from "../components/home/Door.astro";
-import { clinic, tel } from "../data/clinic";
 import { FAMILY } from "../data/family";
 import portre from "../assets/photos/vera-portre.jpg";
 import lampa from "../assets/photos/munka-lampa.jpg";
@@ -23,7 +22,6 @@ import lampa from "../assets/photos/munka-lampa.jpg";
       <p>Dr. Hammersberg Vera vagyok. Édesanyám nyomdokaiba léptem, és Újpesten, a Nyár utcában várom a betegeimet.</p>
       <div class="hello-act">
         <a href="/bejelentkezes" class="btn">Időpontot kérek</a>
-        <a href={tel(clinic.phone)} class="btn btn-plain">{clinic.phone}</a>
       </div>
     </div>
     <Image src={portre} alt="Dr. Hammersberg Vera mosolyogva" widths={[480, 800, 1092]} sizes="(width < 64rem) 100vw, 50vw" loading="eager" fetchpriority="high" quality={86} />

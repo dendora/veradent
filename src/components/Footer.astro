@@ -1,5 +1,5 @@
 ---
-import { clinic, tel } from "../data/clinic";
+import { clinic } from "../data/clinic";
 const { bare } = Astro.props;
 const year = new Date().getFullYear();
 ---
@@ -9,7 +9,6 @@ const year = new Date().getFullYear();
       <p class="display">„A hely, ahonnan mindenki mosolyogva távozhat.”</p>
       <div class="foot-act">
         <a href="/bejelentkezes" class="btn btn-light">Időpontot kérek</a>
-        <a href={tel(clinic.phone)} class="btn btn-plain">{clinic.phone}</a>
       </div>
     </div>
   )}
@@ -24,7 +23,7 @@ const year = new Date().getFullYear();
       <a href="/szolgaltatasok">Kezelések</a>
       <a href="/arlista">Árlista</a>
       <a href="/galeria">Munkáink</a>
-      <a href="/elerhetoseg">Elérhetőség</a>
+      <a href="/bejelentkezes">Időpont és elérhetőség</a>
     </nav>
     <nav aria-label="Dokumentumok">
       <a href="/beleegyezo-nyilatkozat">Beleegyező nyilatkozat</a>

@@ -1,18 +1,18 @@
-/* Fogak: the blue of the surgery's blinds; the teeth come first. */
+/* Fogak: clear sea glass; the teeth come first. */
 [data-look="fogak"] {
   --radius: 0.5rem;
-  --color-apricot: #cbdce8;
-  --color-apricot-soft: #ebf2f7;
-  --color-ink: #12283b;
-  --color-ink-soft: #4a6075;
-  --color-teal: #1d4a73;
-  --color-deep: #15324c;
-  --color-deep-soft: #c5d6e5;
+  --color-apricot: #bfe0dd;
+  --color-apricot-soft: #e7f4f2;
+  --color-ink: #0e2f34;
+  --color-ink-soft: #45646a;
+  --color-teal: #0f666b;
+  --color-deep: #0c3f45;
+  --color-deep-soft: #bfdcdc;
   --color-blind: #f4f1ec;
-  --color-tint-on-deep: #cbdce8;
-  --btn: #1d4a73;
-  --btn-hover: #123453;
+  --color-tint-on-deep: #bfe0dd;
+  --btn: #0d5c62;
+  --btn-hover: #08434a;
   --font-display: "Instrument Sans Variable", system-ui, sans-serif;
   --weight-display: 600;
 }
-[data-look="fogak"] .mouth { --ring-shadow: #3c566b; }
+[data-look="fogak"] .mouth { --ring-shadow: #2f6a6b; }

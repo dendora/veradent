@@ -4,7 +4,6 @@ import Page from "../../layouts/Page.astro";
 import PriceRows from "../../components/PriceRows.astro";
 import { TREATMENTS, type Treatment } from "../../data/treatments";
 import { price } from "../../data/prices";
-import { clinic, tel } from "../../data/clinic";
 
 export const getStaticPaths = () => TREATMENTS.map((t) => ({ params: { slug: t.slug }, props: { t } }));
 const { t } = Astro.props as { t: Treatment };
@@ -25,7 +24,6 @@ const schema = {
       <p class="lead">{t.lead}</p>
       <div class="act">
         <a href="/bejelentkezes" class="btn">Időpontot kérek</a>
-        <a href={tel(clinic.phone)} class="btn btn-plain">{clinic.phone}</a>
       </div>
     </header>
     <Image src={t.photo} alt={t.alt} widths={[700, 1200, 1600]} sizes="(width < 64rem) 100vw, 55vw" loading="eager" fetchpriority="high" />

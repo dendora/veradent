@@ -1,17 +1,17 @@
-/* Beszélgetés: the green of the wall behind the surgery's sink; words instead of pictures. */
+/* Beszélgetés: soft sea green; words instead of pictures. */
 [data-look="beszelgetes"] {
   --radius: 1.4rem;
-  --color-apricot: #dde5b9;
-  --color-apricot-soft: #eff3dc;
-  --color-ink: #1f2611;
-  --color-ink-soft: #535c3e;
-  --color-teal: #4c5d18;
-  --color-deep: #2a3510;
-  --color-deep-soft: #d2dbae;
-  --color-blind: #f3f4ea;
-  --color-tint-on-deep: #dde5b9;
-  --btn: #3d4c12;
-  --btn-hover: #28330a;
+  --color-apricot: #c3e3d8;
+  --color-apricot-soft: #e8f5f0;
+  --color-ink: #0d2f28;
+  --color-ink-soft: #41635a;
+  --color-teal: #11695a;
+  --color-deep: #0c3f37;
+  --color-deep-soft: #bddcd2;
+  --color-blind: #f1f6f2;
+  --color-tint-on-deep: #c3e3d8;
+  --btn: #0f5c4f;
+  --btn-hover: #0a4239;
   --font-display: "Hedvig Letters Serif", serif;
   --weight-display: 400;
 }

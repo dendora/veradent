@@ -1,19 +1,19 @@
-/* Nyár utca: the yellow wall, the rust-brown rail and the blue plinth of the house. */
+/* Nyár utca: blue-green sky and doors around the yellow house. */
 [data-look="nyarutca"] {
   --radius: 0.2rem;
-  --color-apricot: #f6d482;
-  --color-apricot-soft: #fbf0d3;
-  --color-ink: #2b1d12;
-  --color-ink-soft: #6a5545;
-  --color-teal: #8a3a2b;
-  --color-deep: #2f3459;
-  --color-deep-soft: #d0d4ea;
-  --color-blind: #e4eaf4;
+  --color-apricot: #b8dcd9;
+  --color-apricot-soft: #e4f2f0;
+  --color-ink: #10302f;
+  --color-ink-soft: #466361;
+  --color-teal: #14666a;
+  --color-deep: #113f44;
+  --color-deep-soft: #bfd9da;
+  --color-blind: #fbf0d3;
   --color-tint-on-deep: #f6d482;
-  --btn: #7d3326;
-  --btn-hover: #5c2319;
+  --btn: #115559;
+  --btn-hover: #0b3d41;
   --font-display: "Barlow Semi Condensed", system-ui, sans-serif;
   --weight-display: 600;
 }
 [data-look="nyarutca"] :is(h1, h2, h3, .display, .now) { letter-spacing: -0.015em; }
-[data-look="nyarutca"] .mouth { --ring-shadow: #8a6420; }
+[data-look="nyarutca"] .mouth { --ring-shadow: #35696a; }

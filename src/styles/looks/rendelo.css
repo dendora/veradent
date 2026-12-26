@@ -1,18 +1,18 @@
-/* Rendelő: photographs and a quiet serif, plum from the dots on the scrubs. */
+/* Rendelő: photographs, a quiet serif and deep petrol on warm plaster. */
 [data-look="rendelo"] {
   --radius: 0.25rem;
-  --color-apricot: #ecdcd5;
-  --color-apricot-soft: #f7f0ec;
-  --color-ink: #2f1c26;
-  --color-ink-soft: #6a5560;
-  --color-teal: #7a3a57;
-  --color-deep: #4a2235;
-  --color-deep-soft: #e2ccd5;
-  --color-blind: #f3efec;
-  --color-tint-on-deep: #ecdcd5;
-  --btn: #642f47;
-  --btn-hover: #471f31;
+  --color-apricot: #e9dfd0;
+  --color-apricot-soft: #f6f1e8;
+  --color-ink: #14292f;
+  --color-ink-soft: #50646a;
+  --color-teal: #24606b;
+  --color-deep: #15383f;
+  --color-deep-soft: #c3d5d8;
+  --color-blind: #e6efef;
+  --color-tint-on-deep: #e9dfd0;
+  --btn: #1c4f59;
+  --btn-hover: #103840;
   --font-display: "Source Serif 4 Variable", serif;
   --weight-display: 400;
 }
-[data-look="rendelo"] .mouth { --ring-shadow: #7d5a55; }
+[data-look="rendelo"] .mouth { --ring-shadow: #6b6a55; }

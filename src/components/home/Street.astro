@@ -1,7 +1,6 @@
 ---
 /** The entrance in Nyár utca, drawn from bejarat.jpg, in the light and season of this moment. */
 import Now from "../Now.astro";
-import { clinic, tel } from "../../data/clinic";
 import { growTree } from "../../lib/tree";
 const tree = growTree();
 const steps = [0, 1, 2, 3, 4].map((i) => ({ x: 112 - i * 11, y: 690 + i * 34, w: 372 + i * 26 }));
@@ -16,12 +15,13 @@ const plants = [[590, 772, -40], [612, 752, -20], [640, 762, 8], [664, 746, 24],
     <div class="open"><Now /></div>
     <div class="street-act">
       <a href="/bejelentkezes" class="btn">Időpontot kérek</a>
-      <a href={tel(clinic.phone)} class="btn btn-plain">{clinic.phone}</a>
     </div>
   </div>
-  <svg class="scene" viewBox="0 0 1000 860" role="img" aria-label="Rajz a rendelő bejáratáról: sárga fal, fehér üvegajtó, öt lépcsőfok és egy fa">
-    <defs><path id="fa" d={tree.wood} /></defs>
-    <use href="#fa" class="cast" />
+  <svg class="scene" viewBox="0 0 1000 860" role="img" aria-label="Rajz a rendelő bejáratáról: sárga ház, fehér üvegajtó, öt lépcsőfok és egy fa">
+    <defs><path id="fa" d={tree.wood} /><clipPath id="fal"><path d="M30 -8H3000V860H30z" /></clipPath></defs>
+    <rect class="wall" x="30" y="-8" width="2970" height="868" />
+    <g clip-path="url(#fal)"><use href="#fa" class="cast" /></g>
+    <path class="eaves" d="M8 -34H3000V-20H8zM22 -20H3000V-8H22z" />
     <rect class="recess" x="90" y="60" width="510" height="630" />
     <path class="recess-side" d="M484 60H600V690H484z" />
     <!-- canopy -->
@@ -67,14 +67,14 @@ const plants = [[590, 772, -40], [612, 752, -20], [640, 762, 8], [664, 746, 24],
 </script>
 <style>
   .street {
-    --wall: #f3c152; --wall-shade: #dfa53a; --recess: #d79a34; --side: #c78a2b; --text: #2b1d12; --glass: #5e7470; --white: #fbfaf6; --plinth: #b5c3da; --stone: #efe6da; --stone-shade: #cfc3b3; --bark: #a3907f; --steel: #7d3326; --cast: 0.5; --lean: 20;
-    position: relative; isolation: isolate; overflow: clip; display: grid; background: var(--wall); color: var(--text);
+    --sky: #b8dcd9; --wall: #f3c152; --wall-shade: #dfa53a; --recess: #d79a34; --side: #c78a2b; --text: #10302f; --glass: #5e7470; --white: #fbfaf6; --plinth: #8fb5b6; --stone: #efe6da; --stone-shade: #cfc3b3; --bark: #a3907f; --steel: #7d3326; --cast: 0.5; --lean: 20;
+    position: relative; isolation: isolate; overflow: clip; display: grid; background: var(--sky); color: var(--text);
     /* Header and the phone's bottom bar, so the steps stay in view. */
     min-height: calc(100svh - 8.95rem);
   }
-  .street[data-light="reggel"] { --wall: #f6d289; --wall-shade: #e8ba66; --recess: #dcae60; --side: #cb9c50; --glass: #7f9793; --plinth: #c6d0e2; --cast: 0.6; }
-  .street[data-light="este"] { --wall: #eda552; --wall-shade: #d3843a; --recess: #cb7f39; --side: #b56d2e; --glass: #f7cf83; --white: #fdeedb; --plinth: #a7a6c4; --stone: #efd6bd; --stone-shade: #cba98f; --bark: #8c6a58; --cast: 0.55; }
-  .street[data-light="ejjel"] { --wall: #373b62; --wall-shade: #2f3356; --recess: #2d3052; --side: #262947; --text: #fdf0d3; --glass: #ffd88c; --white: #c9cce0; --plinth: #272b4c; --stone: #7f83a6; --stone-shade: #5d618a; --bark: #20233f; --steel: #55262a; --cast: 0; --btn: #ffd88c; --btn-hover: #ffe7b8; --color-on-ink: #2b1d12; }
+  .street[data-light="reggel"] { --sky: #d3e9e2; --wall: #f6d289; --wall-shade: #e8ba66; --recess: #dcae60; --side: #cb9c50; --glass: #7f9793; --plinth: #a9c9c6; --cast: 0.6; }
+  .street[data-light="este"] { --sky: #8fc3c0; --wall: #eda552; --wall-shade: #d3843a; --recess: #cb7f39; --side: #b56d2e; --glass: #f7cf83; --white: #fdeedb; --plinth: #6f9ea0; --stone: #efd6bd; --stone-shade: #cba98f; --bark: #8c6a58; --cast: 0.55; }
+  .street[data-light="ejjel"] { --sky: #0f343a; --wall: #5d5a41; --wall-shade: #514f39; --recess: #48462f; --side: #3b3a28; --text: #fdf0d3; --glass: #ffd88c; --white: #c6d6d4; --plinth: #0a272c; --stone: #7f9695; --stone-shade: #5b7473; --bark: #15282a; --steel: #55262a; --cast: 0; --btn: #ffd88c; --btn-hover: #ffe7b8; --color-on-ink: #10302f; }
   .street[data-light="ejjel"] :focus-visible { outline-color: #fdf0d3; }
   .plinth { position: absolute; z-index: -1; inset: auto 0 0; height: 4.5svh; background: var(--plinth); }
   .scene { position: absolute; z-index: -1; left: 50%; translate: -43% 0; bottom: 0; height: 57%; width: auto; overflow: visible; }
@@ -84,6 +84,7 @@ const plants = [[590, 772, -40], [612, 752, -20], [640, 762, 8], [664, 746, 24],
   .open { margin-top: 0.6rem; line-height: 1.4; }
   .street-act { display: none; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 2rem; }
 
+  .wall { fill: var(--wall); } .eaves { fill: var(--steel); }
   .cast { fill: var(--wall-shade); opacity: var(--cast); transform-origin: 908px 860px; transform: skewX(calc(var(--lean) * 1deg)); }
   .recess { fill: var(--recess); } .recess-side { fill: var(--side); } .lintel { fill: var(--wall); }
   .canopy { fill: #93b3a9; opacity: 0.92; } .steel { fill: var(--steel); }
@@ -104,13 +105,13 @@ const plants = [[590, 772, -40], [612, 752, -20], [640, 762, 8], [664, 746, 24],
   [data-season="tavasz"] .leaves { --a: #a9cf62; --b: #c4de84; --c: #8fbd4e; }
   [data-season="osz"] .leaves { --a: #c8622a; --b: #a8402a; --c: #d98a2f; }
   [data-season="tel"] .leaves { display: none; }
-  [data-light="ejjel"] .leaves { --a: #2a3a45; --b: #33464d; --c: #22303d; }
+  [data-light="ejjel"] .leaves { --a: #1f4340; --b: #2a514a; --c: #183634; }
 
   @media (width < 48rem) and (height < 44rem) { .scene { height: 47%; } }
   @media (width >= 48rem) { .scene { height: 66%; } .street-text { padding: 2rem 2.5rem; } h1 { font-size: 8rem; } }
   @media (width >= 64rem) {
     .street { min-height: max(38rem, 100svh - 5.2rem); }
-    .street-text { align-self: center; padding: 0 0 5rem 3.5rem; width: min(43vw, 44rem); }
+    .street-text { align-self: center; padding: 0 0 5rem 3.5rem; width: min(40vw, 44rem); }
     .scene { left: auto; right: 0; translate: 0; height: min(93%, 54vw * 0.86); }
     h1 { font-size: clamp(5rem, 9.2vw, 11rem); line-height: 0.86; }
     .who { font-size: clamp(1.25rem, 1.7vw, 1.75rem); margin-top: 1.6rem; }

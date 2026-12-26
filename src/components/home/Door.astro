@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { clinic, tel } from "../../data/clinic";
+import { clinic } from "../../data/clinic";
 import bejarat from "../../assets/photos/bejarat.jpg";
 const { family = true } = Astro.props;
 ---
@@ -11,7 +11,6 @@ const { family = true } = Astro.props;
     <p class="lead">Nyár utca 11., földszint 1. {family && "A bejárat mellett a család réztáblája. "}Újpest-Központtól gyalog néhány perc.</p>
     <div class="door-act">
       <a href={clinic.map} class="btn" rel="noopener">Útvonal a Google Térképen</a>
-      <a href={tel(clinic.phone)} class="btn btn-plain">{clinic.phone}</a>
     </div>
   </div>
 </section>

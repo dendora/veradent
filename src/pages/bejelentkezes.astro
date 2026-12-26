@@ -1,13 +1,24 @@
 ---
+import { Image } from "astro:assets";
 import Page from "../layouts/Page.astro";
+import Week from "../components/Week.astro";
 import { clinic, tel } from "../data/clinic";
+import bejarat from "../assets/photos/bejarat.jpg";
 ---
-<Page title="Időpontkérés fogászati vizsgálatra, Újpest | Vera Dent" description="Kérjen időpontot Dr. Hammersberg Vera újpesti fogászatára az űrlapon vagy telefonon: +36 1 369 7871. A foglalást telefonon igazoljuk vissza." bare>
+<Page title="Időpontkérés és elérhetőség, Újpest | Vera Dent" description="Kérjen időpontot Dr. Hammersberg Vera fogászatára az űrlapon vagy telefonon: +36 1 369 7871. 1043 Budapest, Nyár utca 11., hétfőn és szerdán 9:00–15:00." bare>
   <div class="wrap grid">
     <div class="intro">
       <h1>Időpontot kérek</h1>
       <p class="lead">Írja meg, hol érjük el, és visszahívjuk. A foglalás akkor érvényes, ha telefonon visszaigazoltuk.</p>
-      <p class="lead"><span data-open>Sürgős? Telefonon gyorsabb:</span><br /><a class="tel" href={tel(clinic.phone)}>{clinic.phone}</a></p>
+    </div>
+    <div class="contact" id="elerhetoseg">
+      <h2>Elérhetőség</h2>
+      <p class="lead"><span data-open>Sürgős? Telefonon gyorsabb:</span><br /><a class="tel" href={tel(clinic.phone)}>{clinic.phone}</a><br />Itt éri el Dr. Hammersberg Verát és Dr. Mezei Mártát is.</p>
+      <dl>
+        <div><dt>Dr. Hammersberg Vera mobilja</dt><dd><a class="link" href={tel(clinic.mobile)}>{clinic.mobile}</a></dd></div>
+        <div><dt>Cím</dt><dd>{clinic.city}, {clinic.street}<br /><a class="link" href={clinic.map} rel="noopener">Útvonal a Google Térképen</a></dd></div>
+        <div><dt>E-mail</dt><dd><a class="link" href={`mailto:${clinic.email}`}>{clinic.email}</a></dd></div>
+      </dl>
     </div>
     <form method="post" action="/api/idopont" data-booking novalidate>
       <div class="field">
@@ -43,12 +54,16 @@ import { clinic, tel } from "../data/clinic";
       <button class="btn" type="submit">Időpontkérés elküldése</button>
     </form>
   </div>
+  <section class="when" aria-label="Rendelési idő"><div class="wrap"><Week /></div></section>
+  <figure class="entrance">
+    <Image src={bejarat} alt="A Nyár utca 11. bejárata: sárga fal, néhány lépcső, fehér üvegajtó" widths={[750, 1200, 1920]} sizes="100vw" />
+    <figcaption class="wrap">Ezt az ajtót keresse. Újpest-Központtól gyalog néhány perc.</figcaption>
+  </figure>
 </Page>
 <script>
   import { toothByFdi } from "../lib/teeth";
   import { status } from "../lib/hours";
-  const today = status(new Date());
-  document.querySelector("[data-open]")!.textContent = today.open ? "Sürgős? Most rendelünk, hívjon:" : `Sürgős? Telefonon gyorsabb. ${today.title}. ${today.next}`.trim();
+  if (status(new Date()).open) document.querySelector("[data-open]")!.textContent = "Sürgős? Most rendelünk, hívjon:";
   const form = document.querySelector<HTMLFormElement>("[data-booking]")!;
   const fail = form.querySelector<HTMLElement>(".fail")!;
   const button = form.querySelector("button")!;
@@ -113,6 +128,15 @@ import { clinic, tel } from "../data/clinic";
   .grid { display: grid; gap: 3rem; padding-block: clamp(2.5rem, 6vw, 6rem) clamp(4rem, 8vw, 8rem); }
   h1 { font-size: clamp(3.2rem, 1.6rem + 5.6vw, 7rem); max-width: 7ch; }
   .lead { font-size: var(--text-lead); line-height: 1.45; margin-top: 1.5rem; max-width: 28rem; }
+  h2 { font-size: var(--text-h3); }
+  .contact .lead { margin-top: 0.8rem; }
+  dl { display: grid; gap: 1rem; margin-top: 1.6rem; }
+  dt { color: var(--color-ink-soft); font-size: var(--text-small); }
+  dd { overflow-wrap: anywhere; font-size: 1.125rem; }
+  .when { background: var(--color-blind); padding-block: clamp(4rem, 9vw, 8rem); }
+  .entrance :global(img) { width: 100%; height: clamp(20rem, 60vw, 42rem); object-fit: cover; object-position: 50% 30%; }
+  .entrance { background: var(--color-apricot); }
+  figcaption { padding-block: 1.6rem 2rem; font-size: var(--text-lead); font-weight: 600; }
   .tel { font-family: var(--font-display); font-weight: var(--weight-display, 700); font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.9rem); letter-spacing: -0.03em; white-space: nowrap; }
   .tel:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.15em; }
   form { display: grid; gap: 1.4rem; background: var(--color-apricot-soft); padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem); border-radius: var(--radius); }
@@ -135,5 +159,6 @@ import { clinic, tel } from "../data/clinic";
   .fail { background: var(--color-card); border-radius: var(--radius); padding: 1rem 1.2rem; font-weight: 550; }
   .trap { position: absolute; left: -999rem; }
   .btn:disabled { opacity: 0.65; cursor: progress; }
-  @media (width >= 64rem) { .grid { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; } .intro { position: sticky; top: 8rem; } }
+  .contact { order: 1; }
+  @media (width >= 64rem) { .grid { grid-template: auto 1fr / 1fr 1fr; gap: 3.5rem 5rem; align-items: start; } form { grid-area: 1 / 2 / 3 / 3; } .contact { grid-area: 2 / 1; } }
 </style>

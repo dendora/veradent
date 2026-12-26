@@ -6,7 +6,6 @@ const links = [
   ["Kezelések", "/szolgaltatasok"],
   ["Árlista", "/arlista"],
   ["Munkáink", "/galeria"],
-  ["Elérhetőség", "/elerhetoseg"],
 ];
 const current = (href: string) => (path === href || path.startsWith(`${href}/`) ? "page" : undefined);
 ---
@@ -20,7 +19,7 @@ const current = (href: string) => (path === href || path.startsWith(`${href}/`) 
       {links.map(([label, href]) => <a href={href} aria-current={current(href)}>{label}</a>)}
     </nav>
     <div class="head-act">
-      <a href={tel(clinic.phone)} class="head-tel">{clinic.phone}</a>
+      {path !== "/bejelentkezes" && <a href={tel(clinic.phone)} class="head-tel">{clinic.phone}</a>}
       <a href="/bejelentkezes" class="btn btn-head">Időpontot kérek</a>
     </div>
     <button class="menu-open" type="button" popovertarget="menu">Menü</button>
@@ -33,7 +32,7 @@ const current = (href: string) => (path === href || path.startsWith(`${href}/`) 
     <button type="button" popovertarget="menu" popovertargetaction="hide" class="menu-close">Bezárás</button>
   </div>
   <nav aria-label="Mobilmenü">
-    {[["Főoldal", "/"], ...links, ["Időpontot kérek", "/bejelentkezes"]].map(([label, href]) => (
+    {[["Főoldal", "/"], ...links, ["Időpont és elérhetőség", "/bejelentkezes"]].map(([label, href]) => (
       <a href={href} aria-current={href === "/" ? (path === "/" ? "page" : undefined) : current(href)}>{label}</a>
     ))}
   </nav>

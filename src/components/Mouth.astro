@@ -1,6 +1,5 @@
 ---
 /** The mouth as a ring of 3D teeth around the question. */
-import { clinic, tel } from "../data/clinic";
 import Sheet from "./Sheet.astro";
 import PickByName from "./PickByName.astro";
 /** On the page that opens with the teeth, the question is the main heading. */
@@ -15,7 +14,6 @@ const Title = first ? "h1" : "h2";
       <p class="hint">Koppintson rá, mintha tükörbe nézne, és látja, mennyibe kerül nálunk a kezelése.</p>
       <div class="ask-act">
         <a href="/bejelentkezes" class="btn">Időpontot kérek</a>
-        <a href={tel(clinic.phone)} class="btn btn-plain">{clinic.phone}</a>
       </div>
     </div>
     <div class="answer" data-answer hidden>
