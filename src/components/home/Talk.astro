@@ -40,7 +40,7 @@ const check = costs(
             <Now />
           </div>
           <div>
-            <p data-ask>Ha megmutatja, melyik az, összeadjuk, mennyibe kerül a kezelése.</p>
+            <p data-ask>Válassza ki, melyik az, és megmutatjuk, mennyibe kerülhet a kezelése.</p>
             <PickByName />
             <div data-answer hidden><div data-slot></div><Sheet /></div>
             <span data-tip hidden></span>
@@ -52,11 +52,11 @@ const check = costs(
         <summary>Félek a fogorvostól</summary>
         <div class="reply">
           <div>
-            <p>Írja meg nekünk, és már úgy hívjuk vissza, hogy tudjuk.</p>
+            <p>Jelezze az űrlapon, így már tudni fogjuk, amikor visszahívjuk.</p>
             <div class="act"><a href="/bejelentkezes#felek" class="btn">Félek, hívjanak vissza</a></div>
           </div>
           <div>
-            <p>Altatásban is kezeljük. Altatóorvos figyeli végig, és egy alkalommal több fogával is végezhetünk.</p>
+            <p>Altatásban is kezeljük. Altatóorvos figyeli végig, és egy alkalommal több kezelést is elvégezhetünk.</p>
             <p>Az altatásos kezelés a Medicare fogászaton, az Eiffel Klinikán van. <a class="link" href="/szolgaltatasok/altatasos-fogaszat">Hogyan zajlik az altatás</a></p>
           </div>
         </div>
@@ -66,7 +66,7 @@ const check = costs(
         <summary>Rég voltam, megnézetném</summary>
         <div class="reply">
           <div>
-            <p>A vizsgálat végén kezelési tervet kap. Ha rendszeresen jár, egy éven belül díjtalan.</p>
+            <p>A vizsgálat végén kezelési tervet kap. Ha rendszeresen jár hozzánk, a vizsgálat egy éven belül díjtalan.</p>
             <div class="act"><a href="/bejelentkezes" class="btn">Időpontot kérek</a></div>
           </div>
           <ul class="costs">{check.map(([name, cost, href]) => <li><a href={href}><span>{name}</span> <strong>{cost}</strong></a></li>)}</ul>
@@ -88,7 +88,7 @@ const check = costs(
         <summary>Hiányzik egy fogam</summary>
         <div class="reply">
           <div>
-            <p>Egy hiányzó fogat híd pótolhat, ha több hiányzik, kivehető fogsor. A vizsgálaton megnézzük, és ajánlatot adunk.</p>
+            <p>Híd vagy kivehető fogsor pótolhatja. A vizsgálaton megnézzük, melyik való Önnek, és ajánlatot adunk.</p>
             <div class="act"><a href="/bejelentkezes" class="btn">Időpontot kérek</a></div>
           </div>
           <ul class="costs">{missing.map(([name, cost, href]) => <li><a href={href}><span>{name}</span> <strong>{cost}</strong></a></li>)}</ul>

@@ -10,4 +10,4 @@ export type Look = (typeof LOOKS)[number]["key"];
 
 export const TITLE = "Fogorvos Újpesten: Dr. Hammersberg Vera | Vera Dent";
 /** Description for the options that leave the family out. */
-export const PLAIN = "Fogászati magánrendelő Újpesten, néhány percre Újpest-Központtól. Koppintson a fájó fogára, és nézze meg a kezelés árát, vagy kérjen időpontot.";
+export const PLAIN = "Fogászati magánrendelő Újpesten, néhány percre Újpest-Központtól. Koppintson a fájó fogára, és nézze meg, mennyibe kerülhet a kezelése, vagy kérjen időpontot.";

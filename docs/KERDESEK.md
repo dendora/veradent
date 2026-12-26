@@ -8,6 +8,8 @@ Indulás előtt kell:
 - [ ] Ott van még a réztábla a bejáratnál? (Az oldal hivatkozik rá.)
 - [ ] Megfelelnek a kezelések leírásai? (`/szolgaltatasok` alatt nyolc rövid oldal)
 - [ ] A „Beszélgetés” változat válaszai így rendben vannak? (`/beszelgetes`, öt rövid válasz a páciens mondataira)
+- [ ] A vizsgálat rendszeres ellenőrzésnél „egy éven belül díjtalan”: mitől számít az egy év?
+- [ ] Altatás: jó így, hogy „ha jól van, általában néhány óra múlva kísérővel hazamehet”?
 - [ ] A jellemző gyökérszámok jók így? Felső első kisőrlő 2, felső nagyőrlők 3, alsó nagyőrlők 2, a többi 1.
 - [ ] A Medicare-napokon mikor rendel, és mi a pontos cím?
 - [ ] Az adatkezelési szabályzat 2019-es. Az új tárhely a Cloudflare, ezt át kell vezetni benne.
