@@ -52,6 +52,6 @@ const year = new Date().getFullYear();
   .foot-info a:hover { color: var(--color-on-deep); text-decoration: underline; text-underline-offset: 0.25em; }
   .foot-end { display: grid; align-content: start; justify-items: start; gap: 0.25rem; }
   .foot-info .maker { display: inline-flex; align-items: center; gap: 0.4rem; }
-  @media (width >= 48rem) { .foot-info { grid-template-columns: 2fr 1fr 1fr auto; } }
+  @media (width >= 48rem) { .foot-info { grid-template-columns: 2fr 1fr 1fr auto; } .foot-end { align-self: end; } }
   @media (width >= 64rem) { .foot { padding-bottom: 3.5rem; } }
 </style>
