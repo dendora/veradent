@@ -2,8 +2,8 @@
 
 Indulás előtt kell:
 
-- [ ] Az előtte-utána képeken szereplő páciensek hozzájárultak a közzétételhez?
-- [ ] Megfelelnek a kezelések leírásai? (`/szolgaltatasok` alatt nyolc rövid oldal)
+- [x] Az előtte-utána képeken szereplő páciensek hozzájárulása: rendben (2026-12-27).
+- [x] A kezelések leírásai: rendben (2026-12-27).
 - [ ] A vizsgálat rendszeres ellenőrzésnél „egy éven belül díjtalan”: mitől számít az egy év?
 - [ ] Altatás: jó így, hogy „ha jól van, általában néhány óra múlva kísérővel hazamehet”?
 - [ ] A jellemző gyökérszámok jók így? Felső első kisőrlő 2, felső nagyőrlők 3, alsó nagyőrlők 2, a többi 1.
