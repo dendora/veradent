@@ -19,7 +19,6 @@ Indulás előtt kell:
 Jobb lesz tőle az oldal:
 
 - [ ] Az űrlapon kötelező maradjon az e-mail? A visszaigazolás telefonon megy. A nyilatkozatok a helyszínen is kitölthetők?
-- [ ] A 2026-12-27-i fotókon a kezelőszékben ülő páciens írásban hozzájárult, hogy kint legyen? (Egy röntgenes képen félig látszik az arca.)
 - [ ] Csapatkép Verával és Vikivel, a rendelő pedig egyszer rendrakás után (dobozok, kábelek nélkül): ezek még hiányoznak.
 - [ ] A Google-értékelések linkje, és melyik véleményt idézhetjük?
 
