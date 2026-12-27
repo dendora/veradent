@@ -5,7 +5,7 @@ Dental practice site, Hungarian only. Astro 7 (static) + Tailwind 4 tokens + Thr
 - `npm run dev`, `npm test`, `npm run check`, `npm run build`, `npm run preview` (the real Worker, mail is only logged).
 - Facts live in one place each: prices `src/data/prices.ts`, treatments `src/data/treatments.ts`, contact `src/data/clinic.ts`, hours and holidays `src/lib/hours.ts`. Never type a price or an hour into a page.
 - The homepage is the practice's own order (2026-12-27): Vera with the slogan, the teeth, treatments, fear, opening hours, first visit, the door. The five options it was picked from are at the git tag `ot-valtozat`; their addresses redirect to `/`.
-- The family is not mentioned anywhere, at the practice's request: no mother, no "orvoscsalád", no brass plate. `bejarat.jpg` is cropped because the names on the plate were readable.
+- The family is not mentioned anywhere, at the practice's request: no mother, no "orvoscsalád", no brass plate. Photos with the plate stay out of the repo.
 - Colours: bright turquoise (`#35c4c6`, the chairs) with dark text on it, and the apricot `#f0d3b8` as the warm partner (the teeth lie on it). No dark green surfaces or buttons: the user finds them ugly.
 - Booking and contact are one page, `/bejelentkezes` (`/elerhetoseg` redirects to its `#elerhetoseg`). The landline is written once per page (the mobile only on the booking page, smaller, in brackets): in the header on desktop, large on the booking page; phones get the „Hívás” button. Don't repeat it next to buttons.
 - Tone: between young and old; modern, calm, warm; no nostalgia props, no toys. Never state years or kinship the practice has not confirmed.
@@ -13,6 +13,7 @@ Dental practice site, Hungarian only. Astro 7 (static) + Tailwind 4 tokens + Thr
 - Teeth: `src/lib/tooth-shape.ts` generates them (no model files), `mouth.ts` is the 3D ring, `answer.ts` turns a picked tooth into prices. The number of roots drawn must match the root canal price; a test guards it.
 - A picked tooth stays in the URL hash (`#fog-36`), never in the query: it is health data and must not reach logs. The Worker never logs form content.
 - No cookies, analytics or third-party requests. Adding one needs a consent banner and a new `/cookie` text.
+- Photos: from the practice's own shoot (2026-12-27), graded by `scripts/grade-photos.mjs` (crop, white balance, brightness; no retouching). Originals are outside this public repo in `../veradent-fotok/`. Number 36 (a child's framed photo and a dated X-ray in the background) is never published.
 - Medical copy: no "fájdalommentes" or result promises. Before/after photos need the patient's consent.
 - Preview another moment (opening hours): `/?most=2027-01-13T10:00:00%2B01:00`.
 - Search engines: any build whose `SITE_URL` is not `https://veradent.hu` is `noindex`.

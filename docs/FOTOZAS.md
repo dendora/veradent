@@ -1,5 +1,7 @@
 # Fotózás a rendelőben, egy óra
 
+**Megvolt 2026-12-27-én.** Kint van: 1, 3, 5, 6, 7, 9, 10. Hiányzik: 8 (csapatkép Vikivel), 4 rendrakás után, a videó.
+
 Tíz kép és egy rövid videó. A sorrend a helyszínek szerint halad, így nem kell oda-vissza járni.
 
 ## Előkészület (előző nap)

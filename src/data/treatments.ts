@@ -1,13 +1,13 @@
 import type { ImageMetadata } from "astro";
 import { from } from "./prices";
-import kezeles from "../assets/photos/munka-kezeles.jpg";
-import lampa from "../assets/photos/munka-lampa.jpg";
+import kezeles from "../assets/photos/kezeles.jpg";
+import nagyito from "../assets/photos/nagyito.jpg";
 import rontgen from "../assets/photos/rontgen.jpg";
 import mosoly from "../assets/photos/mosoly-utana.jpg";
-import rendelo from "../assets/photos/rendelo.jpg";
-import portre from "../assets/photos/vera-portre.jpg";
+import fogmodell from "../assets/photos/fogmodell.jpg";
+import szek from "../assets/photos/vera-szek.jpg";
 import viki from "../assets/photos/viki.jpg";
-import szekben from "../assets/photos/vera-szekben.jpg";
+import paciens from "../assets/photos/vera-paciens.jpg";
 
 /** Copy condensed from the practice's own site. No promises it did not make. */
 export type Treatment = {
@@ -45,7 +45,7 @@ export const TREATMENTS: Treatment[] = [
     slug: "tomes-betet", name: "Tömés és betét", line: "Fogszínű tömés, vagy pontosan illeszkedő betét.",
     title: "Esztétikus tömés és betét Újpesten", description: "Fogszínű esztétikus tömés 18 000 Ft-tól, kompozit és préskerámia betét (inlay, onlay) Újpesten, Dr. Hammersberg Veránál.",
     lead: "A szuvas részt eltávolítjuk, és fogszínű anyaggal építjük vissza a fogat. Ha sok hiányzik belőle, betétet készítünk.",
-    photo: lampa, alt: "Dr. Hammersberg Vera nagyítós szemüvegben dolgozik", from: "tomes",
+    photo: nagyito, alt: "Dr. Hammersberg Vera nagyítós szemüvegben dolgozik", from: "tomes",
     prices: ["tomes", "alabeleles", "everx", "betet-kompozit", "betet-keramia", "csonkfelepites", "amalgam", "barazdazaras", "ideiglenes-tomes"],
     sections: [
       { title: "Tömés vagy betét?", text: "Kisebb lyukra tömés való. Nagyobb hiánynál a betét (inlay, onlay) pontosabban illeszkedik, és általában tovább tart. A vizsgálaton megnézzük, melyik való Önnek." },
@@ -69,7 +69,7 @@ export const TREATMENTS: Treatment[] = [
     slug: "fogsor", name: "Kivehető fogsor", line: "Részleges, teljes vagy fémlemezes.",
     title: "Kivehető fogsor készítése és javítása Újpesten", description: "Teljes kivehető fogsor 150 000 Ft, fogsorjavítás 20 000 Ft Újpesten. Részleges és fémlemezes fogsor egyedi ajánlattal.",
     lead: "Ha több foga vagy az összes hiányzik, kivehető fogsor pótolhatja őket. Fogsort javítunk is.",
-    photo: rendelo, alt: "Az újpesti rendelő két türkiz kezelőszékkel", from: "fogsor-teljes", priceLabel: `Teljes: ${from("fogsor-teljes")}`,
+    photo: fogmodell, alt: "Dr. Hammersberg Vera egy fogmodellen magyaráz egy páciensnek", from: "fogsor-teljes", priceLabel: `Teljes: ${from("fogsor-teljes")}`,
     prices: ["fogsor-teljes", "regisztralas", "fogsor-reszleges", "fogsor-femlemez", "fogsorjavitas"],
     sections: [
       { title: "Melyik való Önnek?", text: "A kombinált pótlásnak rögzített és kivehető része is van, és a megmaradt fogakhoz kapcsolódik. Teljes fogsorra akkor van szükség, ha már nincs mihez rögzíteni. A vizsgálaton megnézzük, és ajánlatot adunk." },
@@ -87,7 +87,7 @@ export const TREATMENTS: Treatment[] = [
     slug: "fogfeherites", name: "Fogfehérítés", line: "Otthon, egyedi sínnel. Gyökérkezelt fogat belülről, a rendelőben.",
     title: "Fogfehérítés Újpesten, otthoni sínnel", description: "Fogfehérítő sín 80 000 Ft, fehérítőkészlet 25 000 Ft-tól, gyökérkezelt fog belső fehérítése Újpesten, Dr. Hammersberg Veránál.",
     lead: "Kávé, tea, bor, dohány: a fogak idővel elszíneződnek. Az egyedi sínnel otthon fehéríthet, a gyökérkezelt, besötétedett fogat pedig belülről világosítjuk.",
-    photo: szekben, alt: "Dr. Hammersberg Vera egy pácienssel a kezelőben", from: "feherito-sin", priceLabel: `Otthoni sín: ${from("feherito-sin")}`,
+    photo: paciens, alt: "Dr. Hammersberg Vera mosolyog, mellette egy páciens ül a kezelőszékben", from: "feherito-sin", priceLabel: `Otthoni sín: ${from("feherito-sin")}`,
     prices: ["feherito-sin", "feherito-4", "feherito-8", "belso-feherites", "fogekszer"],
     sections: [
       { title: "Külső fehérítés sínnel", text: "Egyedi sín készül a fogaira, ebbe kerül a fehérítő gél. Otthon hordja, a készlet méretét együtt választjuk ki." },
@@ -106,7 +106,7 @@ export const TREATMENTS: Treatment[] = [
     slug: "altatasos-fogaszat", name: "Altatásos fogászat", line: "Ha fél a kezeléstől, vagy sok a tennivaló.",
     title: "Altatásos fogászat Budapesten", description: "Fogászati kezelés altatásban Dr. Hammersberg Verával a Medicare fogászaton, az Eiffel Klinikán. Előzetes vizsgálattal, altatóorvossal.",
     lead: "Altatóorvos felügyeli az alvását, amíg a fogait kezeljük. Egy alkalommal több kezelés is elvégezhető.",
-    photo: portre, alt: "Dr. Hammersberg Vera mosolyog", prices: [],
+    photo: szek, alt: "Dr. Hammersberg Vera mosolyogva ül az üres kezelőszék mellett", prices: [],
     sections: [
       { title: "Kinek való?", list: ["Aki nagyon fél a fogorvostól", "Akire nagyobb beavatkozás vár, például bölcsességfog-műtét", "Akinek erős a garatreflexe", "Akinek az egészségi állapota miatt fontos a nyugodt kezelés"] },
       { title: "Hogyan zajlik?", steps: ["Előzetes konzultáció és orvosi vizsgálat, ahol felmérjük a kockázatokat.", "Az altatást aneszteziológus végzi, és végig figyeli a légzését és a keringését.", "Amíg alszik, elvégezzük a szükséges kezeléseket.", "A megfigyelőben ébred, és ha jól van, általában néhány óra múlva kísérővel hazamehet."] },

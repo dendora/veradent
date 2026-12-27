@@ -1,23 +1,30 @@
 ---
+import { Image } from "astro:assets";
+import magyaraz from "../../assets/photos/magyaraz.jpg";
 import { from } from "../../data/prices";
 ---
 <section class="first wrap" aria-labelledby="elso">
+  <Image src={magyaraz} alt="Dr. Hammersberg Vera egy fogmodellen magyaráz egy páciensnek" widths={[640, 1000, 1600]} sizes="(width < 64rem) 100vw, 50vw" />
+  <div>
   <h2 id="elso">Az első alkalom</h2>
   <ol>
     <li><h3>Időpontot kér</h3><p>Az űrlapon vagy telefonon. A foglalás akkor érvényes, ha telefonon visszaigazoltuk.</p></li>
     <li><h3>Kitölti a két nyilatkozatot</h3><p>Az <a class="link" href="/adatkezelesi-hozzajarulo-nyilatkozat">adatkezelési hozzájárulást</a> és a <a class="link" href="/beleegyezo-nyilatkozat">beleegyező nyilatkozatot</a> letöltheti, és otthon kitöltheti. Hozza magával őket.</p></li>
     <li><h3>Kezelési tervet kap</h3><p>A vizsgálat a kezelési tervvel együtt {from("ellenorzes")}. Ha rendszeresen jár hozzánk, egy éven belül díjtalan.</p></li>
   </ol>
+  </div>
 </section>
 <style>
   h2 { font-size: var(--text-h2); }
-  .first { padding-block: clamp(4rem, 9vw, 8rem); }
+  .first { padding-block: clamp(4rem, 9vw, 8rem); display: grid; gap: 2.5rem; }
+  .first :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 50%; border-radius: var(--radius); }
   .first ol { display: grid; gap: 2.25rem; margin-top: clamp(2rem, 4vw, 3.5rem); counter-reset: s; }
   .first li { counter-increment: s; display: grid; grid-template-columns: 3.4rem 1fr; }
   .first li::before { content: counter(s); font-family: var(--font-display); font-weight: var(--weight-display, 700); font-size: 3.2rem; line-height: 0.85; letter-spacing: -0.04em; color: var(--color-teal); grid-row: span 2; }
   .first h3 { font-size: var(--text-h3); }
   .first p { margin-top: 0.5rem; max-width: 26rem; }
   @media (width >= 64rem) {
-    .first ol { grid-template-columns: repeat(3, 1fr); gap: 3.5rem; }
+    .first { grid-template-columns: 7fr 5fr; gap: 5rem; align-items: center; }
+    .first :global(img) { aspect-ratio: 6 / 5; object-position: 70% 50%; }
   }
 </style>
