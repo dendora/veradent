@@ -23,7 +23,6 @@ import { PRICES, VALID_FROM } from "../data/prices";
       </section>
     ))}
     <p class="none" role="status" hidden>Erre nincs találat. Próbáljon rövidebb szót, vagy hívjon minket.</p>
-    <p class="who">Dr. Mezei Márta és Dr. Hammersberg Vera</p>
   </div>
 </Page>
 <script>
@@ -64,7 +63,6 @@ import { PRICES, VALID_FROM } from "../data/prices";
   h2 { font-size: clamp(1.7rem, 1.3rem + 1.3vw, 2.4rem); line-height: 1.05; }
   [hidden] { display: none !important; }
   .none { padding-block: 3rem; font-size: var(--text-lead); }
-  .who { margin-top: 3rem; color: var(--color-ink-soft); }
   @media (width >= 64rem) {
     section { grid-template-columns: 4fr 8fr; gap: 3rem; padding-top: 3.5rem; }
     .tools { top: 5.2rem; }

@@ -1,15 +1,5 @@
 @import "tailwindcss";
 @import "@fontsource-variable/figtree/wght.css";
-@import "@fontsource-variable/instrument-sans/wght.css";
-@import "@fontsource-variable/source-serif-4/opsz.css";
-@import "@fontsource/hedvig-letters-serif/latin-400.css";
-@import "@fontsource/hedvig-letters-serif/latin-ext-400.css";
-@import "@fontsource/barlow-semi-condensed/latin-600.css";
-@import "@fontsource/barlow-semi-condensed/latin-ext-600.css";
-@import "./looks/fogak.css";
-@import "./looks/rendelo.css";
-@import "./looks/beszelgetes.css";
-@import "./looks/nyarutca.css";
 
 /* The turquoise of the chairs and the apricot of the surgery wall. Turquoise is bright, so it carries dark text. */
 @theme {
@@ -104,6 +94,3 @@
   .skip { position: fixed; left: 1rem; top: -5rem; z-index: 100; }
   .skip:focus { top: 1rem; }
 }
-
-/* The teeth lie on the same apricot in every option. */
-.mouth { --color-apricot: #f0d3b8; --color-apricot-soft: #f8ece0; }

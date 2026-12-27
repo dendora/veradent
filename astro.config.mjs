@@ -11,7 +11,7 @@ export default defineConfig({
   scopedStyleStrategy: "where",
   build: { format: "file" },
   devToolbar: { enabled: false },
-  integrations: [sitemap({ filter: (page) => !/nyilatkozat|adatvedelem|impresszum|cookie|\/fogak|\/rendelo|\/beszelgetes|\/nyar-utca/.test(page) })],
+  integrations: [sitemap({ filter: (page) => !/nyilatkozat|adatvedelem|impresszum|cookie/.test(page) })],
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
   // Names the preview is opened under on the dev machine, comma separated.
   server: { allowedHosts: (process.env.DEV_HOSTS ?? "").split(",").filter(Boolean) },

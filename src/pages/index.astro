@@ -3,70 +3,53 @@ import { Image } from "astro:assets";
 import Page from "../layouts/Page.astro";
 import Mouth from "../components/Mouth.astro";
 import Treat from "../components/home/Treat.astro";
-import When from "../components/home/When.astro";
 import Fear from "../components/home/Fear.astro";
+import When from "../components/home/When.astro";
 import First from "../components/home/First.astro";
 import Door from "../components/home/Door.astro";
-import { FAMILY } from "../data/family";
 import portre from "../assets/photos/vera-portre.jpg";
-import lampa from "../assets/photos/munka-lampa.jpg";
 ---
 <Page
   title="Fogorvos Újpesten: Dr. Hammersberg Vera | Vera Dent"
-  description="Orvoscsalád fogászati magánrendelője Újpesten, néhány percre Újpest-Központtól. Koppintson a fájó fogára, és nézze meg, mennyibe kerülhet a kezelése, vagy kérjen időpontot."
-  look="csalad"
+  description="Fogászati magánrendelő Újpesten, néhány percre Újpest-Központtól. Koppintson a fájó fogára, és nézze meg, mennyibe kerülhet a kezelése, vagy kérjen időpontot."
+  bare
 >
   <section class="hello">
+    <Image src={portre} alt="Dr. Hammersberg Vera mosolyogva" widths={[480, 800, 1092]} sizes="(width < 64rem) 100vw, 46vw" loading="eager" fetchpriority="high" quality={86} />
     <div class="hello-text">
-      <h1>Fogorvos, orvoscsaládból</h1>
-      <p>Dr. Hammersberg Vera vagyok. Édesanyám nyomdokaiba léptem, és Újpesten, a Nyár utcában várom a betegeimet.</p>
-      <div class="hello-act">
-        <a href="/bejelentkezes" class="btn">Időpontot kérek</a>
-      </div>
+      <h1>Dr. Hammersberg Vera</h1>
+      <p>2004-ben diplomáztam a Semmelweis Egyetemen, 2007-ben szakvizsgáztam konzerváló fogászatból és fogpótlástanból.</p>
+      <p>Újpesten várom a betegeimet, korrekt árakkal és jó hangulatban.</p>
+      <p class="display motto">„A hely, ahonnan mindenki mosolyogva távozhat.”</p>
+      <div class="hello-act"><a href="/bejelentkezes" class="btn">Időpontot kérek</a></div>
     </div>
-    <Image src={portre} alt="Dr. Hammersberg Vera mosolyogva" widths={[480, 800, 1092]} sizes="(width < 64rem) 100vw, 50vw" loading="eager" fetchpriority="high" quality={86} />
   </section>
 
+  <!-- The order is the practice's own. -->
   <Mouth />
-
-  <section class="kin" aria-labelledby="csalad">
-    <Image src={lampa} alt="Dr. Hammersberg Vera nagyítós szemüvegben kezel egy pácienst" widths={[750, 1200, 1600]} sizes="(width < 64rem) 100vw, 50vw" quality={80} />
-    <div class="kin-text">
-      <h2 id="csalad">Nálunk ez családi hivatás</h2>
-      <p>2004-ben diplomáztam a Semmelweis Egyetemen, és a család újpesti magánrendelőjében kezdtem dolgozni. 2007-ben szakvizsgáztam konzerváló fogászatból és fogpótlástanból.</p>
-      <ul>{FAMILY.map((d) => <li><strong>Dr. {d.name}</strong> <span>{d.title}</span></li>)}</ul>
-    </div>
-  </section>
-
   <Treat />
-  <When />
   <Fear />
+  <When />
   <First />
   <Door />
 </Page>
 <style>
-  .hello { display: grid; }
-  .hello :global(img) { order: -1; width: 100%; height: 50svh; object-fit: cover; object-position: 50% 22%; }
-  .hello-text { padding: 1.75rem 1.25rem 3.5rem; }
-  h1 { font-size: clamp(2.6rem, 11.6vw, 4.4rem); }
-  .hello p { font-size: var(--text-lead); line-height: 1.5; margin-top: 1.1rem; max-width: 27em; }
-  .hello-act { display: none; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 2.25rem; }
-  .kin { display: grid; background: var(--color-paper); }
-  .kin :global(img) { width: 100%; height: 100%; min-height: 20rem; object-fit: cover; object-position: 78% 35%; }
-  .kin-text { padding: 3.5rem 1.25rem 1rem; }
-  h2 { font-size: var(--text-h2); }
-  .kin p { font-size: var(--text-lead); line-height: 1.5; margin-top: 1.4rem; max-width: 30em; }
-  .kin ul { margin-top: 2rem; display: grid; gap: 1.1rem; }
-  .kin li { font-size: var(--text-lead); line-height: 1.35; }
-  .kin strong { font-weight: 650; display: block; }
-  .kin span { color: var(--color-ink-soft); font-size: var(--text-body); }
+  .hello { display: grid; background: var(--color-paper); }
+  .hello :global(img) { width: 100%; height: 41svh; object-fit: cover; object-position: 50% 22%; }
+  .hello-text { padding: 1.5rem 1.25rem 3rem; }
+  h1 { font-size: clamp(1.7rem, 9vw, 3.6rem); }
+  .hello p:not(.motto) { font-size: var(--text-lead); line-height: 1.45; margin-top: 0.9rem; max-width: 29em; }
+  .hello .motto { font-size: clamp(1.6rem, 6.9vw, 2.2rem); line-height: 1.12; letter-spacing: -0.025em; margin-top: 1.6rem; max-width: 17em; }
+  .hello-act { display: none; margin-top: 2.25rem; }
+  @media (width >= 48rem) and (width < 64rem) { .hello :global(img) { height: 46svh; } .hello-text { padding: 2.5rem 2.5rem 4rem; } }
   @media (width >= 64rem) {
-    .hello { grid-template-columns: 1fr 1fr; min-height: min(100svh - 5rem, 56rem); }
-    .hello :global(img) { order: 0; height: 100%; }
-    .hello-text { align-self: center; padding: 3rem 4rem 5rem max(3.5rem, 50vw - 42rem); }
-    h1 { font-size: clamp(3.6rem, 5.9vw, 6.75rem); }
-    .hello-act { display: flex; }
-    .kin { grid-template-columns: 1fr 1fr; min-height: 44rem; }
-    .kin-text { align-self: center; padding: 5rem max(3.5rem, 50vw - 42rem) 5rem 5rem; }
+    .hello { grid-template-columns: 46fr 54fr; min-height: min(100svh - 5.2rem, 56rem); }
+    /* The photo fills the row; it must not set its height. */
+    .hello :global(img) { height: 0; min-height: 100%; }
+    .hello-text { align-self: center; padding: 3rem max(3.5rem, 50vw - 42rem) 4rem 4.5rem; }
+    h1 { font-size: clamp(3rem, 4.7vw, 5.4rem); }
+    .hello p:not(.motto) { margin-top: 1.3rem; }
+    .hello .motto { font-size: clamp(1.9rem, 2.7vw, 3rem); margin-top: 2.4rem; }
+    .hello-act { display: block; }
   }
 </style>

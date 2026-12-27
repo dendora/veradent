@@ -13,9 +13,8 @@ import bejarat from "../assets/photos/bejarat.jpg";
     </div>
     <div class="contact" id="elerhetoseg">
       <h2>Elérhetőség</h2>
-      <p class="lead"><span data-open>Sürgős? Telefonon gyorsabb:</span><br /><a class="tel" href={tel(clinic.phone)}>{clinic.phone}</a><br />Itt éri el Dr. Hammersberg Verát és Dr. Mezei Mártát is.</p>
+      <p class="lead"><span data-open>Sürgős? Telefonon gyorsabb:</span><br /><a class="tel" href={tel(clinic.phone)}>{clinic.phone}</a><br /><span class="mobile">(mobil: <a class="link" href={tel(clinic.mobile)}>{clinic.mobile}</a>)</span></p>
       <dl>
-        <div><dt>Dr. Hammersberg Vera mobilja</dt><dd><a class="link" href={tel(clinic.mobile)}>{clinic.mobile}</a></dd></div>
         <div><dt>Cím</dt><dd>{clinic.city}, {clinic.street}<br /><a class="link" href={clinic.map} rel="noopener">Útvonal a Google Térképen</a></dd></div>
         <div><dt>E-mail</dt><dd><a class="link" href={`mailto:${clinic.email}`}>{clinic.email}</a></dd></div>
       </dl>
@@ -138,6 +137,7 @@ import bejarat from "../assets/photos/bejarat.jpg";
   .entrance { background: var(--color-apricot); }
   figcaption { padding-block: 1.6rem 2rem; font-size: var(--text-lead); font-weight: 600; }
   .tel { font-family: var(--font-display); font-weight: var(--weight-display, 700); font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.9rem); letter-spacing: -0.03em; white-space: nowrap; }
+  .mobile { font-size: 1.0625rem; white-space: nowrap; }
   .tel:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.15em; }
   form { display: grid; gap: 1.4rem; background: var(--color-apricot-soft); padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem); border-radius: var(--radius); }
   .field label { display: flex; justify-content: space-between; font-weight: 650; margin-bottom: 0.4rem; }

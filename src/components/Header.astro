@@ -13,7 +13,7 @@ const current = (href: string) => (path === href || path.startsWith(`${href}/`) 
   <div class="head-row">
     <a href="/" class="brand" aria-label="Vera Dent, főoldal">
       <Tooth />
-      <span translate="no">Vera Dent</span>
+      <span translate="no" class="brand-text">Vera Dent <span class="brand-who"><span class="dash">– </span>{clinic.doctor} fogszakorvos</span></span>
     </a>
     <nav class="head-nav" aria-label="Főmenü">
       {links.map(([label, href]) => <a href={href} aria-current={current(href)}>{label}</a>)}
@@ -48,6 +48,22 @@ const current = (href: string) => (path === href || path.startsWith(`${href}/`) 
   .head { position: sticky; top: 0; z-index: 40; background: var(--color-paper); }
   .head-row { display: flex; align-items: center; gap: 2rem; padding: 0.9rem 1.25rem; min-height: 4.5rem; }
   .brand { display: flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-weight: 650; font-size: 1.35rem; letter-spacing: -0.03em; line-height: 1; }
+  .brand-text { display: grid; gap: 0.25rem; }
+  .brand-who { font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 550; letter-spacing: 0; white-space: nowrap; }
+  .dash { display: none; }
+  /* On phones it wraps rather than push the menu button out. */
+  @media (width < 48rem) {
+    .head-row { gap: 0.75rem; }
+    .brand, .brand-text { min-width: 0; }
+    .brand :global(svg) { flex: none; }
+    .menu-open { flex: none; }
+    .brand-who { font-size: 0.78rem; line-height: 1.2; white-space: normal; text-wrap: balance; }
+  }
+  @media (width >= 80rem) {
+    .brand-text { display: block; white-space: nowrap; }
+    .brand-who { font-size: 1.0625rem; }
+    .dash { display: inline; }
+  }
   .head-nav, .head-act { display: none; }
   .menu-open, .menu-close { margin-left: auto; min-height: 2.9rem; padding: 0 1.2rem; border-radius: var(--radius); font-weight: 650; background: color-mix(in oklab, var(--color-ink) 10%, transparent); }
   .menu-close { background: rgb(255 255 255 / 0.4); }

@@ -14,16 +14,16 @@ Tíz kép és egy rövid videó. A sorrend a helyszínek szerint halad, így nem
 
 | Perc | Kép | Forma | Hová kerül |
 |---|---|---|---|
-| 0–10 | 1. Vera derékig, a kamerába mosolyog, világos háttér | álló, a feje fölött hagyott hellyel | Család nyitóképe, bemutatkozás |
-| | 2. Ugyanaz szűkebben, csak az arca | négyzet | Beszélgetés nyitóképe |
-| 10–20 | 3. Vera egész alakban, a türkiz szék mellett áll, maszk nélkül | fekvő, Vera a jobb szélen, bal oldalt üres hely | Rendelő nyitóképe |
+| 0–10 | 1. Vera derékig, a kamerába mosolyog, világos háttér | álló, a feje fölött hagyott hellyel | **Nyitókép**, gépen (a bal oldalon áll) |
+| | 2. Ugyanaz szűkebben, csak az arca | négyzet | Google- és Facebook-profil |
+| 10–20 | 3. Vera egész alakban, a türkiz szék mellett áll, maszk nélkül | fekvő, Vera középen, a feje fölött hely | **Nyitókép telefonon**, Facebook-borító |
 | | 4. A rendezett rendelő emberek nélkül, a két székkel | fekvő | Galéria, fogsor oldal |
 | 20–40 | 5. Vera ülve beszélget a „pácienssel”, maszk nélkül, egy magasságban | fekvő | Félelem, első alkalom |
 | | 6. Kezelés közben, nagyítós szemüveggel és maszkban | fekvő | Kezelések |
 | | 7. Röntgen a képernyőn, Vera mutatja a páciensnek (a felvételen ne legyen név) | fekvő | Gyökérkezelés |
-| 40–50 | 8. A csapat együtt: Vera, Viki, és ha szeretné, dr. Mezei Márta | fekvő | Bemutatkozás |
+| 40–50 | 8. A csapat együtt: Vera és Viki | fekvő | Galéria |
 | | 9. A váró, rendben, nappali fényben | fekvő | Galéria |
-| 50–60 | 10. A bejárat és a réztábla kintről, ha nem süt rá közvetlenül a nap | fekvő | Elérhetőség |
+| 50–60 | 10. A bejárat kintről, a lépcsővel, a réztábla nélkül | fekvő | Elérhetőség |
 | | Videó, 20–30 másodperc: Vera köszön, és elmondja, mi történik az első alkalommal | fekvő, telefon állványon | Később, ha tetszik neki |
 
 ## A fotósnak
@@ -36,4 +36,3 @@ Tíz kép és egy rövid videó. A sorrend a helyszínek szerint halad, így nem
 ## Amihez nem kell fotós
 
 - [ ] Előtte-utána képek: valódi kezelések, a páciens írásos hozzájárulásával. Ezekhez nem nyúlunk, AI-jal sem.
-- [ ] Régi családi vagy rendelői fénykép, ha van, telefonnal lefotózva is jó.

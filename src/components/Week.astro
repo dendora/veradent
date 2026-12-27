@@ -2,6 +2,7 @@
 import { WEEK } from "../lib/hours";
 ---
 <div class="week" data-week>
+  <h2>Nyitvatartás</h2>
   <p class="now" data-now aria-live="polite">Rendelés a Nyár utcában: hétfőn és szerdán, 9:00-tól 15:00-ig</p>
   <p class="next" data-next></p>
   <ol>
@@ -33,8 +34,9 @@ import { WEEK } from "../lib/hours";
   setInterval(paint, 60_000);
 </script>
 <style>
-  .now { font-family: var(--font-display); font-weight: var(--weight-display, 700); font-size: var(--text-h2); line-height: 1.02; letter-spacing: -0.035em; max-width: 17ch; text-wrap: balance; }
-  .next { font-size: var(--text-lead); margin-top: 1.1rem; min-height: 1.6em; }
+  h2 { font-size: var(--text-h2); }
+  .now { font-size: var(--text-lead); font-weight: 650; margin-top: 1.1rem; }
+  .next { font-size: var(--text-lead); min-height: 1.6em; }
   ol { display: grid; gap: 0.5rem; margin-top: 2.5rem; }
   li { display: grid; grid-template-columns: 6.5rem 1fr auto; align-items: baseline; gap: 0.75rem; padding: 0.95rem 1.2rem; border-radius: var(--radius); background: color-mix(in oklab, var(--color-card) 50%, transparent); }
   .day { font-weight: 700; }
