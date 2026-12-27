@@ -19,6 +19,6 @@ Dental practice site, Hungarian only. Astro 7 (static) + Tailwind 4 tokens + Thr
 - Preview another moment (opening hours): `/?most=2027-01-13T10:00:00%2B01:00`.
 - Search engines: any build whose `SITE_URL` is not `https://veradent.hu` is `noindex`.
 - Booking is a request: valid only after the practice confirms by phone. The planned calendar and back office follow the same rule: `docs/FOGLALAS.md`.
-- Live on https://veradent.hu since 2026-12-27. Deploy: `npx astro build`, then `cf-token exec workers,routes -- npx wrangler deploy`: this changes the real site. `www` and `uj.veradent.hu` redirect to it (rules in the Cloudflare zone), so show changes on the local preview first. The user gave a standing yes for commits and pushes; a deploy to veradent.hu, domain and mail records need a yes each time.
+- Live on https://veradent.hu since 2026-12-27. A push to `master` builds, tests and deploys it (Cloudflare Workers Builds): this changes the real site. Work on another branch and show changes on the local preview first; `www` and `uj.veradent.hu` redirect to the live site (rules in the Cloudflare zone). The user gave a standing yes for commits and pushes to other branches; a push to `master`, domain and mail records need a yes each time. By hand, if Builds is down: `npx astro build`, then `cf-token exec workers,routes -- npx wrangler deploy`.
 - What is left after the launch, and how to go back: `docs/ELESITES.md`.
 - Open questions for the practice: `docs/KERDESEK.md`.
