@@ -18,6 +18,7 @@ const dentist = {
   name: `${clinic.name} – ${clinic.doctor}`,
   url: "https://veradent.hu/",
   image: new URL("/og.jpg", Astro.site).href,
+  logo: new URL("/logo.png", Astro.site).href,
   telephone: clinic.phone,
   email: clinic.email,
   address: { "@type": "PostalAddress", streetAddress: clinic.street, postalCode: "1043", addressLocality: "Budapest", addressCountry: "HU" },
