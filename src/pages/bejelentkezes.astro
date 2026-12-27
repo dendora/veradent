@@ -33,8 +33,9 @@ import bejarat from "../assets/photos/bejarat.jpg";
         <input id="email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" required maxlength="100" />
       </div>
       <div class="field">
-        <label for="uzenet">Miben segíthetünk? <span>Nem kötelező</span></label>
-        <textarea id="uzenet" name="uzenet" rows="4" maxlength="2000"></textarea>
+        <label for="uzenet">Miben segíthetünk? <span>Ajánlott</span></label>
+        <p class="hint" id="uzenet-miert">Egy-két szó is elég, így fel tudunk készülni.</p>
+        <textarea id="uzenet" name="uzenet" aria-describedby="uzenet-miert" rows="4" maxlength="2000"></textarea>
       </div>
       <div class="check afraid">
         <input id="felek" type="checkbox" name="felek" value="igen" aria-describedby="felek-miert" />
@@ -157,6 +158,7 @@ import bejarat from "../assets/photos/bejarat.jpg";
   .afraid { background: var(--color-card); border-radius: var(--radius); padding: 0.5rem 1.1rem 0.9rem; }
   .afraid label { font-weight: 650; }
   .afraid p { grid-column: 2 / -1; margin-top: -0.5rem; font-size: var(--text-small); color: var(--color-ink-soft); }
+  .hint { margin: -0.2rem 0 0.6rem; font-size: var(--text-small); color: var(--color-ink-soft); }
   .note { font-size: var(--text-small); }
   .fail { background: var(--color-card); border-radius: var(--radius); padding: 1rem 1.2rem; font-weight: 550; }
   .trap { position: absolute; left: -999rem; }

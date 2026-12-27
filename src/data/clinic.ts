@@ -6,6 +6,7 @@ export const clinic = {
   email: "veradentfogaszat@gmail.com",
   street: "Nyár utca 11., fsz. 1.",
   city: "1043 Budapest",
+  short: "Újpest, Nyár utca 11.",
   tax: "55908331-1-41",
   geo: { lat: 47.557116, lng: 19.092275 },
   map: "https://www.google.com/maps/search/?api=1&query=47.557116%2C19.092275&query_place_id=ChIJ-xxdDEraQUcR_koKRDo42F4",

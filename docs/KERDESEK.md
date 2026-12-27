@@ -19,7 +19,7 @@ Indulás előtt kell:
 Jobb lesz tőle az oldal:
 
 - [ ] Az űrlapon kötelező maradjon az e-mail? A visszaigazolás telefonon megy. A nyilatkozatok a helyszínen is kitölthetők?
-- [ ] Csapatkép Verával és Vikivel, a rendelő pedig egyszer rendrakás után (dobozok, kábelek nélkül): ezek még hiányoznak.
+- [ ] 2027 februárban, ha Viki visszajön: közös kép Verával. A rendelő egyszer rendrakás után (dobozok, kábelek nélkül).
 - [ ] A Google-értékelések linkje, és melyik véleményt idézhetjük?
 
 A naptáras előfoglaláshoz (később, terv: `docs/FOGLALAS.md`):

@@ -7,6 +7,7 @@ import Fear from "../components/home/Fear.astro";
 import When from "../components/home/When.astro";
 import First from "../components/home/First.astro";
 import Door from "../components/home/Door.astro";
+import { clinic } from "../data/clinic";
 import portre from "../assets/photos/vera-portre.jpg";
 ---
 <Page
@@ -18,6 +19,7 @@ import portre from "../assets/photos/vera-portre.jpg";
     <Image src={portre} alt="Dr. Hammersberg Vera mosolyogva" widths={[480, 800, 1297]} sizes="(width < 64rem) 100vw, 46vw" loading="eager" fetchpriority="high" quality={86} />
     <div class="hello-text">
       <h1>Dr. Hammersberg Vera</h1>
+      <a href="/bejelentkezes#elerhetoseg" class="where">{clinic.short}</a>
       <p>2004-ben diplomáztam a Semmelweis Egyetemen, 2007-ben szakvizsgáztam konzerváló fogászatból és fogpótlástanból.</p>
       <p>Újpesten várom a betegeimet, korrekt árakkal és jó hangulatban.</p>
       <p class="display motto">„A hely, ahonnan mindenki mosolyogva távozhat.”</p>
@@ -38,6 +40,9 @@ import portre from "../assets/photos/vera-portre.jpg";
   .hello :global(img) { width: 100%; height: 41svh; object-fit: cover; object-position: 50% 27%; }
   .hello-text { padding: 1.5rem 1.25rem 3rem; }
   h1 { font-size: clamp(1.7rem, 9vw, 3.6rem); }
+  /* On desktop the address is in the header. */
+  .where { display: inline-block; padding-block: 0.4rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+  @media (width >= 64rem) { .where { display: none; } }
   .hello p:not(.motto) { font-size: var(--text-lead); line-height: 1.45; margin-top: 0.9rem; max-width: 29em; }
   .hello .motto { font-size: clamp(1.6rem, 6.9vw, 2.2rem); line-height: 1.12; letter-spacing: -0.025em; margin-top: 1.6rem; max-width: 17em; }
   .hello-act { display: none; margin-top: 2.25rem; }
