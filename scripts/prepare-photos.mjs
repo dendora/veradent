@@ -2,13 +2,6 @@
 import sharp from "sharp";
 const dir = "src/assets/photos/";
 
-// Logo mark: turn the white-backed PNG into a one-colour shape.
-const mark = await sharp("src/assets/logo.png").extract({ left: 0, top: 0, width: 130, height: 132 }).flatten({ background: "#fff" }).png().toBuffer();
-const { data, info } = await sharp(await sharp(mark).trim().toBuffer()).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-const rgba = Buffer.alloc(info.width * info.height * 4);
-for (let i = 0; i < info.width * info.height; i++) rgba[i * 4 + 3] = Math.min(255, (255 - data[i * 3]) * 1.35);
-await sharp(rgba, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toFile("src/assets/logo-jel.png");
-
 // Before and after: turn, scale and crop so the corners of the mouth meet.
 const src = 810 / 700;
 const cut = async (top, height, angle, scale, corner, out) => {

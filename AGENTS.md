@@ -9,7 +9,7 @@ Dental practice site, Hungarian only. Astro 7 (static) + Tailwind 4 tokens + Thr
 - Colours: bright turquoise (`#35c4c6`, the chairs) with dark text on it, and the apricot `#f0d3b8` as the warm partner (the teeth lie on it). No dark green surfaces or buttons: the user finds them ugly.
 - Booking and contact are one page, `/bejelentkezes` (`/elerhetoseg` redirects to its `#elerhetoseg`). The landline is written once per page (the mobile only on the booking page, smaller, in brackets): in the header on desktop, large on the booking page; phones get the „Hívás” button. Don't repeat it next to buttons.
 - Tone: between young and old; modern, calm, warm; no nostalgia props, no toys. Never state years or kinship the practice has not confirmed.
-- Logo proposal (navy and gold, for social profiles, maybe the header): `docs/logo/`, shown to the practice at `/logo-terv.png`. Before launch: delete `public/logo-terv.png`.
+- Logo: turquoise and gold, the practice's own choice (2026-12-27), redrawn from their AI picture without the shine: `docs/logo/`. The header and icons use only the tooth (`Tooth.astro`); the round one with the name is for social profiles, shown at `/logo-terv.png`. Before launch: delete `public/logo-terv.png`.
 - Teeth: `src/lib/tooth-shape.ts` generates them (no model files), `mouth.ts` is the 3D ring, `answer.ts` turns a picked tooth into prices. The number of roots drawn must match the root canal price; a test guards it.
 - A picked tooth stays in the URL hash (`#fog-36`), never in the query: it is health data and must not reach logs. The Worker never logs form content.
 - No cookies, analytics or third-party requests. Adding one needs a consent banner and a new `/cookie` text.
