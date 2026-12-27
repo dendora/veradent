@@ -56,7 +56,7 @@ import bejarat from "../assets/photos/bejarat.jpg";
   </div>
   <section class="when" aria-label="Rendelési idő"><div class="wrap"><Week /></div></section>
   <figure class="entrance">
-    <Image src={bejarat} alt="A Nyár utca 11. bejárata: lépcső vezet fel a fehér üvegajtóhoz, mellette az üvegen narancssárga 11-es" widths={[640, 924]} sizes="(width < 48rem) 100vw, 42vw" />
+    <Image src={bejarat} alt="A Nyár utca 11. bejárata: lépcső vezet fel a fehér üvegajtóhoz, mellette az üvegen narancssárga 11-es" widths={[640, 1000, 1310]} sizes="(width < 48rem) 100vw, 50vw" />
     <figcaption>Ezt az ajtót keresse. Az üvegen nagy, narancssárga 11-es áll. Újpest-Központtól gyalog néhány perc.</figcaption>
   </figure>
 </Page>
@@ -134,9 +134,9 @@ import bejarat from "../assets/photos/bejarat.jpg";
   dt { color: var(--color-ink-soft); font-size: var(--text-small); }
   dd { overflow-wrap: anywhere; font-size: 1.125rem; }
   .when { background: var(--color-blind); padding-block: clamp(4rem, 9vw, 8rem); }
-  .entrance :global(img) { width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 15%; }
+  .entrance :global(img) { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 40%; }
   .entrance { background: var(--color-apricot); display: grid; }
-  @media (width >= 48rem) { .entrance { grid-template-columns: 42fr 58fr; align-items: center; } }
+  @media (width >= 48rem) { .entrance { grid-template-columns: 1fr 1fr; align-items: center; } }
   @media (width >= 64rem) { .entrance figcaption { font-size: var(--text-h3); line-height: 1.3; } }
   figcaption { padding: 1.6rem clamp(1.25rem, 5vw, 5rem) 2rem; max-width: 40rem; font-size: var(--text-lead); font-weight: 600; }
   .tel { font-family: var(--font-display); font-weight: var(--weight-display, 700); font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.9rem); letter-spacing: -0.03em; white-space: nowrap; }

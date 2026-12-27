@@ -19,6 +19,7 @@ Indulás előtt kell:
 Jobb lesz tőle az oldal:
 
 - [ ] Az űrlapon kötelező maradjon az e-mail? A visszaigazolás telefonon megy. A nyilatkozatok a helyszínen is kitölthetők?
+- [ ] Tavasszal: új kép a bejáratról, amikor nincs teleragasztva az ajtó (a réztábla ne legyen rajta).
 - [ ] 2027 februárban, ha Viki visszajön: közös kép Verával. A rendelő egyszer rendrakás után (dobozok, kábelek nélkül).
 - [ ] A Google-értékelések linkje, és melyik véleményt idézhetjük?
 

@@ -6,6 +6,7 @@ const links = [
   ["Kezelések", "/szolgaltatasok"],
   ["Árlista", "/arlista"],
   ["Munkáink", "/galeria"],
+  ["Rendelőnk", "/galeria#rendelo"],
 ];
 const current = (href: string) => (path === href || path.startsWith(`${href}/`) ? "page" : undefined);
 ---
@@ -44,6 +45,19 @@ const current = (href: string) => (path === href || path.startsWith(`${href}/`) 
   {path !== "/bejelentkezes" && <a href="/bejelentkezes" class="btn" data-dock-book>Időpontot kérek</a>}
 </nav>
 
+<script>
+  // „Rendelőnk” is a part of the gallery page: mark the one the address points to.
+  const mark = () => {
+    const here = document.querySelectorAll(`header a[href="${location.pathname + location.hash}"], #menu a[href="${location.pathname + location.hash}"]`);
+    if (!here.length || !/^\/galeria/.test(location.pathname)) return;
+    document.querySelectorAll('.head-nav a[aria-current], #menu a[aria-current]').forEach((a) => a.removeAttribute("aria-current"));
+    here.forEach((a) => a.setAttribute("aria-current", "page"));
+  };
+  mark();
+  addEventListener("hashchange", mark);
+  document.querySelectorAll('#menu a[href*="#"]').forEach((a) => a.addEventListener("click", () => document.getElementById("menu")!.hidePopover()));
+</script>
+
 <style>
   .head { position: sticky; top: 0; z-index: 40; background: var(--color-paper); }
   .head-row { display: flex; align-items: center; gap: 2rem; padding: 0.9rem 1.25rem; min-height: 4.5rem; }
@@ -59,7 +73,7 @@ const current = (href: string) => (path === href || path.startsWith(`${href}/`) 
     .menu-open { flex: none; }
     .brand-who { font-size: 0.78rem; line-height: 1.2; white-space: normal; text-wrap: balance; }
   }
-  @media (width >= 80rem) {
+  @media (width >= 86rem) {
     .brand-text { display: block; white-space: nowrap; }
     .brand-who { font-size: 1.0625rem; }
     .dash { display: inline; }
@@ -90,5 +104,12 @@ const current = (href: string) => (path === href || path.startsWith(`${href}/`) 
     .head-where { font-size: 0.875rem; font-weight: 500; padding-block: 0.1rem 0.2rem; }
     .head-tel:hover, .head-where:hover { text-decoration: underline; text-underline-offset: 0.3em; }
     .btn-head { min-height: 3rem; padding-inline: 1.4rem; font-size: 1rem; }
+  }
+  /* Four links, the number and the button on a small laptop. */
+  @media (width >= 64rem) and (width < 86rem) {
+    .head-row { padding-inline: 1.5rem; gap: 1rem; }
+    .head-nav { gap: 0; }
+    .head-nav a { padding-inline: 0.65rem; }
+    .head-act { gap: 1rem; }
   }
 </style>

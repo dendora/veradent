@@ -19,7 +19,6 @@ const photos = [
   ["31.png", "rontgen", [0, 0, 2000, 1337], [1.02, 1.03, 1.14], 1.12, 0.96],
   ["8.jpg", "rendelo", [240, 170, 1760, 1300], [1.01, 1.03, 1.16], 1.14, 0.97],
   ["12.png", "varo", [130, 0, 1740, 924], [1.02, 1.04, 1.2], 1.16, 0.92],
-  ["4.jpg", "bejarat", [0, 120, 924, 1330], [1.02, 1.01, 1.02], 1.1, 1.05],
 ];
 for (const [file, name, [left, top, width, height], gain, gamma, saturation] of photos) {
   const { data, info } = await sharp(`${from}/${file}`).removeAlpha().extract({ left, top, width, height }).raw().toBuffer({ resolveWithObject: true });
