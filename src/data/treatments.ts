@@ -5,7 +5,7 @@ import nagyito from "../assets/photos/nagyito.jpg";
 import rontgen from "../assets/photos/rontgen.jpg";
 import mosoly from "../assets/photos/mosoly-utana.jpg";
 import fogmodell from "../assets/photos/fogmodell.jpg";
-import szek from "../assets/photos/vera-szek.jpg";
+import altatas from "../assets/photos/altatas.jpg";
 import modell from "../assets/photos/modellt-mutat.jpg";
 import paciens from "../assets/photos/vera-paciens.jpg";
 
@@ -106,7 +106,7 @@ export const TREATMENTS: Treatment[] = [
     slug: "altatasos-fogaszat", name: "Altatásos fogászat", line: "Ha fél a kezeléstől, vagy sok a tennivaló.",
     title: "Altatásos fogászat Budapesten", description: "Fogászati kezelés altatásban Dr. Hammersberg Verával a Medicare fogászaton, az Eiffel Klinikán. Előzetes vizsgálattal, altatóorvossal.",
     lead: "Altatóorvos felügyeli az alvását, amíg a fogait kezeljük. Egy alkalommal több kezelés is elvégezhető.",
-    photo: szek, alt: "Dr. Hammersberg Vera mosolyogva ül az üres kezelőszék mellett", prices: [],
+    photo: altatas, alt: "Dr. Hammersberg Vera védőruhában kezel, mellette az altatás figyelőmonitora", prices: [],
     sections: [
       { title: "Kinek való?", list: ["Aki nagyon fél a fogorvostól", "Akire nagyobb beavatkozás vár, például bölcsességfog-műtét", "Akinek erős a garatreflexe", "Akinek az egészségi állapota miatt fontos a nyugodt kezelés"] },
       { title: "Hogyan zajlik?", steps: ["Előzetes konzultáció és orvosi vizsgálat, ahol felmérjük a kockázatokat.", "Az altatást aneszteziológus végzi, és végig figyeli a légzését és a keringését.", "Amíg alszik, elvégezzük a szükséges kezeléseket.", "A megfigyelőben ébred, és ha jól van, általában néhány óra múlva kísérővel hazamehet."] },
