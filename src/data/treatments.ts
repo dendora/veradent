@@ -6,7 +6,7 @@ import rontgen from "../assets/photos/rontgen.jpg";
 import mosoly from "../assets/photos/mosoly-utana.jpg";
 import fogmodell from "../assets/photos/fogmodell.jpg";
 import szek from "../assets/photos/vera-szek.jpg";
-import viki from "../assets/photos/viki.jpg";
+import modell from "../assets/photos/modellt-mutat.jpg";
 import paciens from "../assets/photos/vera-paciens.jpg";
 
 /** Copy condensed from the practice's own site. No promises it did not make. */
@@ -98,7 +98,7 @@ export const TREATMENTS: Treatment[] = [
     slug: "harapasemelo-sin", name: "Harapásemelő sín", line: "Éjszakára, ha csikorgatja a fogát.",
     title: "Éjszakai harapásemelő sín fogcsikorgatásra", description: "Egyedi éjszakai harapásemelő sín fogcsikorgatásra (bruxizmus), 40 000 Ft. Vera Dent, Újpest.",
     lead: "Aki éjjel csikorgatja a fogát, koptatja is. Az egyedi sín ettől óvja a fogakat.",
-    photo: viki, alt: "Viki, az asszisztens, mögötte egy állkapocsröntgen a képernyőn", from: "harapasemelo", priceLabel: from("harapasemelo"),
+    photo: modell, alt: "Dr. Hammersberg Vera fogmodellt mutat a székben ülő páciensnek", from: "harapasemelo", priceLabel: from("harapasemelo"),
     prices: ["harapasemelo", "ellenorzes"],
     sections: [{ title: "Miről veheti észre?", text: "Reggelente fájó állkapocs, kopott fogélek, vagy ha a párja hallja éjszaka. Jelezze a vizsgálaton, és megnézzük." }],
   },
