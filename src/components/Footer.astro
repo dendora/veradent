@@ -33,7 +33,10 @@ const year = new Date().getFullYear();
       <a href="/cookie">Sütik</a>
       <a href="/impresszum">Impresszum</a>
     </nav>
-    <p>© {year} {clinic.name}</p>
+    <div class="foot-end">
+      <p>© {year} {clinic.name}</p>
+      <a class="maker" href="https://dendora.hu" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16" /></svg>dendora.hu</a>
+    </div>
   </div>
 </footer>
 <style>
@@ -47,6 +50,8 @@ const year = new Date().getFullYear();
   .foot-info nav { display: grid; align-content: start; }
   .foot-info a { padding-block: 0.22rem; display: inline-block; }
   .foot-info a:hover { color: var(--color-on-deep); text-decoration: underline; text-underline-offset: 0.25em; }
+  .foot-end { display: grid; align-content: start; justify-items: start; gap: 0.25rem; }
+  .foot-info .maker { display: inline-flex; align-items: center; gap: 0.4rem; }
   @media (width >= 48rem) { .foot-info { grid-template-columns: 2fr 1fr 1fr auto; } }
   @media (width >= 64rem) { .foot { padding-bottom: 3.5rem; } }
 </style>
