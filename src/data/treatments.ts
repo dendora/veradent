@@ -4,7 +4,7 @@ import kezeles from "../assets/photos/kezeles.jpg";
 import nagyito from "../assets/photos/nagyito.jpg";
 import rontgen from "../assets/photos/rontgen.jpg";
 import mosoly from "../assets/photos/mosoly-utana.jpg";
-import fogmodell from "../assets/photos/fogmodell.jpg";
+import magyaraz from "../assets/photos/magyaraz.jpg";
 import altatas from "../assets/photos/altatas.jpg";
 import modell from "../assets/photos/modellt-mutat.jpg";
 import paciens from "../assets/photos/vera-paciens.jpg";
@@ -69,7 +69,7 @@ export const TREATMENTS: Treatment[] = [
     slug: "fogsor", name: "Kivehető fogsor", line: "Részleges, teljes vagy fémlemezes.",
     title: "Kivehető fogsor készítése és javítása Újpesten", description: "Teljes kivehető fogsor 150 000 Ft, fogsorjavítás 20 000 Ft Újpesten. Részleges és fémlemezes fogsor egyedi ajánlattal.",
     lead: "Ha több foga vagy az összes hiányzik, kivehető fogsor pótolhatja őket. Fogsort javítunk is.",
-    photo: fogmodell, alt: "Dr. Hammersberg Vera egy fogmodellen magyaráz egy páciensnek", from: "fogsor-teljes", priceLabel: `Teljes: ${from("fogsor-teljes")}`,
+    photo: magyaraz, alt: "Dr. Hammersberg Vera egy fogmodellen magyaráz egy páciensnek", from: "fogsor-teljes", priceLabel: `Teljes: ${from("fogsor-teljes")}`,
     prices: ["fogsor-teljes", "regisztralas", "fogsor-reszleges", "fogsor-femlemez", "fogsorjavitas"],
     sections: [
       { title: "Melyik való Önnek?", text: "A kombinált pótlásnak rögzített és kivehető része is van, és a megmaradt fogakhoz kapcsolódik. Teljes fogsorra akkor van szükség, ha már nincs mihez rögzíteni. A vizsgálaton megnézzük, és ajánlatot adunk." },

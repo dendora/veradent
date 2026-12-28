@@ -14,7 +14,7 @@ Dental practice site, Hungarian only. Astro 7 (static) + Tailwind 4 tokens + Thr
 - Teeth: `src/lib/tooth-shape.ts` generates them (no model files), `mouth.ts` is the 3D ring, `answer.ts` turns a picked tooth into prices. The number of roots drawn must match the root canal price; a test guards it.
 - A picked tooth stays in the URL hash (`#fog-36`), never in the query: it is health data and must not reach logs. The Worker never logs form content.
 - No cookies, analytics or third-party requests. Adding one needs a consent banner and a new `/cookie` text.
-- Photos: from the practice's own shoot (2026-12-27), graded by `scripts/grade-photos.mjs` (crop, white balance, brightness; no retouching). Originals are outside this public repo in `../veradent-fotok/`. Number 36 (a child's framed photo and a dated X-ray in the background) is never published.
+- Photos: from the practice's own shoot (2026-12-27), placed by `scripts/grade-photos.mjs`. Vera had nine of them retouched with ChatGPT and asked for those (2026-12-28): use them as sent, cropped only, and never retouch before/after or X-ray case photos. Originals are outside this public repo in `../veradent-fotok/`. Number 36 (a child's framed photo and a dated X-ray in the background) is never published.
 - Medical copy: no "fájdalommentes" or result promises. Before/after photos need the patient's consent.
 - Preview another moment (opening hours): `/?most=2027-01-13T10:00:00%2B01:00`.
 - Search engines: any build whose `SITE_URL` is not `https://veradent.hu` is `noindex`.
